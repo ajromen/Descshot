@@ -29,7 +29,7 @@ function App() {
     }
 
     if (config == null || firstRun == null) {
-        return <div>Loading...</div>;
+        return <div className="bg-[#0b0614]">Loading...</div>;
     }
 
 
