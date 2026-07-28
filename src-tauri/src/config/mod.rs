@@ -4,6 +4,7 @@ pub mod color_mode;
 mod defaults;
 pub mod platform;
 pub mod theme;
+pub mod commands;
 
 use crate::config::button_config::ButtonConfig;
 use crate::config::color_mode::ColorMode;
@@ -14,8 +15,9 @@ use std::env;
 use std::fs::File;
 use std::io::{BufReader, BufWriter};
 use std::path::PathBuf;
+use std::sync::{OnceLock, RwLock};
 
-#[derive(Serialize, Deserialize, ts_rs::TS, Clone)]
+#[derive(Serialize, Deserialize, Debug, ts_rs::TS, Clone)]
 #[ts(export)]
 #[serde(rename_all = "lowercase")]
 pub struct Config {
@@ -24,15 +26,17 @@ pub struct Config {
     pub theme: Theme,
     pub color_mode: ColorMode,
     pub border_radius: i8,
+    pub onboarding_complete: bool,
 }
 
 impl Config {
-    /// Loads the config from disk, or writes and returns 
-    /// default if no config file exists (first run).
-    pub fn load_or_init() -> Result<Config, std::io::Error> {
+    /// Returns a tuple (Config, is_new_config)
+    /// If config already exists (Config, false)
+    fn load_or_init() -> Result<Config, std::io::Error> {
         let path = Self::get_default_save_path().join(defaults::CONFIG_FILE_NAME);
+        let first_run = !path.exists();
 
-        if !path.exists() {
+        if first_run {
             let config = defaults::default_config();
             config.save()?;
             return Ok(config);
@@ -40,8 +44,9 @@ impl Config {
 
         let file = File::open(path)?;
         let reader = BufReader::new(file);
-        serde_json::from_reader(reader)
-            .map_err(|err| std::io::Error::new(std::io::ErrorKind::InvalidData, err))
+        let config = serde_json::from_reader(reader)
+            .map_err(|err| std::io::Error::new(std::io::ErrorKind::InvalidData, err))?;
+        Ok(config)
     }
 
     pub fn save(&self) -> Result<(), std::io::Error> {
@@ -83,4 +88,20 @@ impl Config {
             }
         }
     }
+}
+
+static CONFIG: OnceLock<RwLock<Config>> = OnceLock::new();
+pub fn init() -> Result<bool, std::io::Error> {
+    let config = Config::load_or_init()?;
+    let onboarding_complete = config.onboarding_complete.clone();
+
+    CONFIG
+        .set(RwLock::new(config))
+        .expect("Config already initialized");
+
+    Ok(onboarding_complete)
+}
+
+pub fn config() -> &'static RwLock<Config> {
+    CONFIG.get().expect("Config not initialized")
 }

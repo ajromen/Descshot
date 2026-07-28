@@ -1,7 +1,7 @@
 use dark_light::Mode;
 use serde::{Deserialize, Serialize};
 
-#[derive(Serialize, Deserialize, ts_rs::TS, Clone, Copy, PartialEq)]
+#[derive(Serialize, Deserialize, Debug, ts_rs::TS, Clone, Copy, PartialEq)]
 #[ts(export)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum ColorMode {

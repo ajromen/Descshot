@@ -1,22 +1,50 @@
-import { useState } from "react";
-import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
+import {invoke} from "@tauri-apps/api/core";
+import {useEffect, useState} from "react";
+import {Config} from "../src-tauri/bindings/Config.ts";
+import {Setup} from "./setup/Setup.tsx";
 
 function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
+    const [config, setConfig] = useState<Config | null>();
+    const [firstRun, setFirstRun] = useState<boolean>();
 
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
-  }
+    useEffect(() => {
+        invoke<Config>("get_config").then((config) => {
+            setConfig(config);
+            setFirstRun(!config.onboarding_complete);
+        });
+    }, []);
 
-  return (
-    <main className="w-full h-screen bg-stone-100 justify-center flex items-center">
-      <h1>Welcome to Descshot</h1>
+    async function setFinalConfig(finalConfig: Config) {
+        try {
+            finalConfig.onboarding_complete = true
+            await invoke("set_config", {newConfig: finalConfig});
+            setConfig(finalConfig)
+            setFirstRun(false);
+        } catch (err) {
+            console.error("Failed to save config:", err);
+            // show a toast
+        }
 
+    }
+
+    if (config == null || firstRun == null) {
+        return <div>Loading...</div>;
+    }
+
+
+    if (firstRun) {
+        return (
+            <><Setup initialConfig={config!} onComplete={setFinalConfig}/>
+            </>
+        )
+    }
+
+    return (<>
+    <main className="bg-gray-950 w-screen h-screen flex items-center justify-center text-white">
+        Welcome to Descshot
     </main>
-  );
+    </>);
 }
 
 export default App;

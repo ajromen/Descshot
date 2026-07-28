@@ -12,7 +12,7 @@ pub(crate) fn default_theme_for(platform: Platform) -> Theme {
     match platform {
         Platform::Windows => Theme::Fluent,
         Platform::Macos => Theme::LiquidGlass,
-        Platform::Linux => Theme::Adwaita,
+        Platform::Linux => Theme::Material,
     }
 }
 
@@ -53,5 +53,6 @@ pub(crate) fn default_config() -> Config {
         buttons: default_buttons(),
         color_mode: ColorMode::get_system_color_mode(),
         border_radius: 20,
+        onboarding_complete: false,
     }
 }

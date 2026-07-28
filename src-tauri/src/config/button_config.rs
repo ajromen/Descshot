@@ -1,7 +1,7 @@
 use crate::config::action::Action;
 use serde::{Deserialize, Serialize};
 
-#[derive(Serialize, Deserialize, ts_rs::TS, Clone)]
+#[derive(Serialize, Deserialize, Debug, ts_rs::TS, Clone)]
 #[ts(export)]
 #[serde(rename_all = "lowercase")]
 pub struct ButtonConfig {
