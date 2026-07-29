@@ -3,6 +3,7 @@ import {invoke} from "@tauri-apps/api/core";
 import {useEffect, useState} from "react";
 import {Config} from "../src-tauri/bindings/Config.ts";
 import {Setup} from "./setup/Setup.tsx";
+import {useTheme} from "@/providers/ThemeProvider.tsx";
 
 function App() {
     const [config, setConfig] = useState<Config | null>();
@@ -12,18 +13,22 @@ function App() {
         invoke<Config>("get_config").then((config) => {
             setConfig(config);
             setFirstRun(!config.onboarding_complete);
+            if(firstRun)
+                return;
+            useTheme().setTheme(config.color_mode.type)
         });
     }, []);
 
     async function setFinalConfig(finalConfig: Config) {
         try {
             // finalConfig.onboarding_complete = true
+            finalConfig.color_mode = {type: useTheme().theme};
             await invoke("set_config", {newConfig: finalConfig});
             setConfig(finalConfig)
             setFirstRun(false);
         } catch (err) {
             console.error("Failed to save config:", err);
-            // show a toast
+            //show error
         }
 
     }

@@ -27,6 +27,7 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
         {
             label: "Theme",
             description: "Pick a color",
+            content: <ChooseModePanel/>,
         },
         {
             label: "Look & feel",
@@ -38,9 +39,11 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
     const [currentStep, setCurrentStep] = useState(0);
 
     function incrementStep() {
-        setCurrentStep((prev) =>
-            prev < steps.length - 1 ? prev + 1 : prev
-        );
+        if (currentStep >= steps.length - 1) {
+            onComplete(initialConfig)
+            return
+        }
+        setCurrentStep(currentStep + 1)
     }
 
     function decrementStep() {
@@ -90,10 +93,12 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
                             exit={{opacity: 0, y: 24}}
                             transition={{type: "spring", duration: 0.25, bounce: 0.15}}
                         >
-                            <Button variant="outline" className="px-8 py-3" onClick={decrementStep} disabled={currentStep === 0}>
+                            <Button variant="outline" className="px-8 py-3" onClick={decrementStep}
+                                    disabled={currentStep === 0}>
                                 Back
                             </Button>
-                            <Button className="px-8 py-3" onClick={incrementStep} disabled={currentStep === steps.length - 1}>
+                            <Button className="px-8 py-3" onClick={incrementStep}
+                                    disabled={currentStep === steps.length - 1}>
                                 Next
                             </Button>
                         </motion.div>
