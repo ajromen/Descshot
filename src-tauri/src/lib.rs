@@ -1,5 +1,6 @@
 mod config;
 mod overlay;
+mod image;
 
 use tauri::Manager;
 

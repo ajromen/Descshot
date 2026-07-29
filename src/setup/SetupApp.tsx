@@ -1,8 +1,8 @@
-import "./App.css";
+import "../App.css";
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
-import { Config } from "../src-tauri/bindings/Config.ts";
-import { Setup } from "./setup/Setup.tsx";
+import { Config } from "../../src-tauri/bindings/Config.ts";
+import { Setup } from "./Setup.tsx";
 import { useTheme } from "@/providers/ThemeProvider.tsx";
 
 function SetupApp() {
