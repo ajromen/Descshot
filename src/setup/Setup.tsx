@@ -1,5 +1,4 @@
 import {Config} from "../../src-tauri/bindings/Config";
-import {useState} from "react";
 import ColorBends from "../../components/ColorBends";
 import SplitText from "../../components/SplitText.tsx";
 import {Button} from "@/components/animate-ui/components/buttons/button.tsx";
@@ -9,13 +8,10 @@ interface SetupProps {
     onComplete: (finalConfig: Config) => Promise<void>;
 }
 
-// @ts-ignore
 export function Setup({initialConfig, onComplete}: SetupProps) {
-    // @ts-ignore
-    const [step, setStep] = useState<number>(0);
 
     return (
-        <div className="relative w-screen h-screen overflow-hidden bg-[#0b0614]">
+        <div className="relative w-screen h-screen overflow-hidden bg-background">
             {/* Background */}
             <div className="absolute inset-0 z-0">
                 <ColorBends
@@ -36,8 +32,8 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
             </div>
 
             {/* Content */}
-            <div className="relative z-10 flex h-full items-center justify-center px-20 text-gray-50">
-                <div className="flex max-w-3xl flex-col gap-6">
+            <div className="relative z-10 flex h-full items-center justify-center px-20 text-foreground">
+                <div className="flex max-w-3xl flex-col gap-3">
                     <SplitText
                         text="Welcome to Descshot!"
                         className="text-7xl font-semibold text-left"
@@ -58,9 +54,9 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
                         Cross platform Screenshot, OCR, WebSearch utility
                     </p>
 
-                    <div className="pt-4">
+                    <div className="pt-3">
                             <Button
-                                variant="accent"
+                                // variant="accent"
                                 className='px-8 py-3'
                                 onClick={()=>{onComplete(initialConfig)}}>
                                 Begin setup

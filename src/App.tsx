@@ -17,7 +17,7 @@ function App() {
 
     async function setFinalConfig(finalConfig: Config) {
         try {
-            finalConfig.onboarding_complete = true
+            // finalConfig.onboarding_complete = true
             await invoke("set_config", {newConfig: finalConfig});
             setConfig(finalConfig)
             setFirstRun(false);
@@ -29,7 +29,7 @@ function App() {
     }
 
     if (config == null || firstRun == null) {
-        return <div className="bg-[#0b0614]">Loading...</div>;
+        return <div className="bg-background"></div>;
     }
 
 
@@ -41,7 +41,7 @@ function App() {
     }
 
     return (<>
-    <main className="bg-gray-950 w-screen h-screen flex items-center justify-center text-white">
+    <main className="bg-background w-screen h-screen flex items-center justify-center text-foreground">
         Welcome to Descshot
     </main>
     </>);
