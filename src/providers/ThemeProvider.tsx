@@ -13,9 +13,8 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({children}: { children: React.ReactNode }) {
     const [theme, setThemeState] = useState<Theme>("system");
-    const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light");
+    const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("dark");
 
-    // Resolve theme (async now, since Tauri's theme() call is a promise)
     useEffect(() => {
         let cancelled = false;
 
@@ -39,20 +38,6 @@ export function ThemeProvider({children}: { children: React.ReactNode }) {
         document.documentElement.classList.toggle("dark", resolvedTheme === "dark");
     }, [resolvedTheme]);
 
-    // Listen for OS theme changes only in "system" mode
-    useEffect(() => {
-        if (theme !== "system") return;
-
-        let unlisten: (() => void) | undefined;
-
-        getCurrentWindow().onThemeChanged(({payload}) => {
-            setResolvedTheme(payload); // payload is 'light' | 'dark'
-        }).then((fn) => {
-            unlisten = fn;
-        });
-
-        return () => unlisten?.();
-    }, [theme]);
 
     const setTheme = (newTheme: Theme) => setThemeState(newTheme);
 

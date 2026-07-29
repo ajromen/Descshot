@@ -4,7 +4,13 @@ mod overlay;
 use tauri::Manager;
 
 use tauri::WebviewWindowBuilder;
+
+#[tauri::command]
 fn show_overlay(app: tauri::AppHandle) {
+    create_overlay(app.clone());
+}
+
+fn create_overlay(app: tauri::AppHandle) {
     println!("show_overlay called");
 
     // If overlay already exists, don't create another one
@@ -36,18 +42,29 @@ fn show_overlay(app: tauri::AppHandle) {
     window.set_focus().unwrap();
 }
 
-fn create_main(app: &tauri::AppHandle) {
-    let window = WebviewWindowBuilder::new(
-        app,
-        "main",
-        tauri::WebviewUrl::App("index.html".into()),
-    )
-        .title("descshot")
-        .inner_size(1100.0, 600.0).visible(false)
-        .build()
-        .expect("failed to create main window");
+fn create_setup(app: &tauri::AppHandle) {
+    let window =
+        WebviewWindowBuilder::new(app, "setup", tauri::WebviewUrl::App("index.html".into()))
+            .title("descshot")
+            .inner_size(1100.0, 600.0)
+            .visible(false)
+            .build()
+            .expect("failed to create main window");
+}
 
-    window.show().unwrap();
+#[tauri::command]
+fn show_setup(app: tauri::AppHandle) {
+    if let Some(window) = app.get_webview_window("setup") {
+        window.show().unwrap();
+        window.set_focus().unwrap();
+    }
+}
+
+#[tauri::command]
+fn close_setup(app: tauri::AppHandle) {
+    if let Some(window) = app.get_webview_window("setup") {
+        window.close().unwrap();
+    }
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -57,6 +74,9 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             config::commands::get_config,
             config::commands::set_config,
+            show_overlay,
+            show_setup,
+            close_setup
         ])
         .setup(|app| {
             config::init().expect("failed to initialize config");
@@ -69,17 +89,12 @@ pub fn run() {
                 }
             }
 
-            let onboarding_complete =
-                config::config()
-                    .read()
-                    .unwrap()
-                    .onboarding_complete;
-
+            let onboarding_complete = config::config().read().unwrap().onboarding_complete;
 
             if onboarding_complete {
-                show_overlay(app.handle().clone());
+                create_overlay(app.handle().clone());
             } else {
-                create_main(app.handle());
+                create_setup(app.handle());
             }
 
             Ok(())

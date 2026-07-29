@@ -9,33 +9,34 @@ function App() {
     const [config, setConfig] = useState<Config | null>(null);
     const { theme, setTheme } = useTheme();
 
+
     useEffect(() => {
-        invoke<Config>("get_config").then((cfg) => {
+        invoke<Config>("get_config").then(async (cfg) => {
             setConfig(cfg);
-            setTheme(cfg.color_mode.type);
+            setTheme(cfg.color_mode.type)
+
+            await invoke("show_setup");
         });
     }, []);
 
+
     async function setFinalConfig(finalConfig: Config) {
-        try {
-            finalConfig.onboarding_complete = true;
-            finalConfig.color_mode = { type: theme };
+        finalConfig.onboarding_complete = true;
+        finalConfig.color_mode = { type: theme };
 
-            await invoke("set_config", {
-                newConfig: finalConfig,
-            });
+        await invoke("set_config", {
+            newConfig: finalConfig,
+        });
 
-            setConfig(finalConfig);
-
-            await invoke("show_overlay");
-        } catch (err) {
-            console.error("Failed to save config:", err);
-        }
+        await invoke("show_overlay");
+        await invoke("close_setup");
     }
 
-    if (config == null) {
-        return <div className="bg-background" />;
+
+    if (!config) {
+        return null;
     }
+
 
     return (
         <Setup
