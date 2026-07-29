@@ -12,10 +12,13 @@
   "app": {
     "windows": [
       {
+        "label": "main",
         "title": "descshot",
         "width": 1100,
-        "height": 600
+        "height": 600,
+        "visible": false
       }
+
     ],
     "security": {
       "csp": null
@@ -33,3 +36,4 @@
     ]
   }
 }
+
