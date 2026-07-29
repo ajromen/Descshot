@@ -1,49 +1,35 @@
-import "./App.css";
-import { invoke } from "@tauri-apps/api/core";
-import { useEffect, useState } from "react";
-import { Config } from "../src-tauri/bindings/Config.ts";
-import { Setup } from "./setup/Setup.tsx";
-import { useTheme } from "@/providers/ThemeProvider.tsx";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import {useEffect} from "react";
 
-function App() {
-    const [config, setConfig] = useState<Config | null>(null);
-    const { theme, setTheme } = useTheme();
-
-
+export default function App() {
     useEffect(() => {
-        invoke<Config>("get_config").then(async (cfg) => {
-            setConfig(cfg);
-            setTheme(cfg.color_mode.type)
+        const win = getCurrentWindow();
 
-            await invoke("show_setup");
-        });
+        const handler = async (e: KeyboardEvent) => {
+            if (
+                e.key === "Escape" ||
+                e.key.toLowerCase() === "q"
+            ) {
+                await win.close();
+            }
+        };
+
+        window.addEventListener("keydown", handler);
+
+        return () => {
+            window.removeEventListener("keydown", handler);
+        };
     }, []);
 
-
-    async function setFinalConfig(finalConfig: Config) {
-        finalConfig.onboarding_complete = true;
-        finalConfig.color_mode = { type: theme };
-
-        await invoke("set_config", {
-            newConfig: finalConfig,
-        });
-
-        await invoke("show_overlay");
-        await invoke("close_setup");
-    }
-
-
-    if (!config) {
-        return null;
-    }
-
-
     return (
-        <Setup
-            initialConfig={config}
-            onComplete={setFinalConfig}
-        />
+        <div className="
+            w-screen h-screen
+            flex items-center justify-center
+            bg-black/20
+            backdrop-blur-3xl
+            text-foreground
+        ">
+            Descshot Overlay
+        </div>
     );
 }
-
-export default App;

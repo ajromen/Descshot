@@ -38,6 +38,19 @@ export function ThemeProvider({children}: { children: React.ReactNode }) {
         document.documentElement.classList.toggle("dark", resolvedTheme === "dark");
     }, [resolvedTheme]);
 
+    useEffect(() => {
+        if (theme !== "system") return;
+
+        let unlisten: (() => void) | undefined;
+
+        getCurrentWindow().onThemeChanged(({payload}) => {
+            setResolvedTheme(payload); // payload is 'light' | 'dark'
+        }).then((fn) => {
+            unlisten = fn;
+        });
+
+        return () => unlisten?.();
+    }, [theme]);
 
     const setTheme = (newTheme: Theme) => setThemeState(newTheme);
 
