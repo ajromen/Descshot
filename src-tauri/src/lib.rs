@@ -1,13 +1,9 @@
-use crate::config::{init, Config};
 mod config;
 mod overlay;
 
-use tauri::Listener;
 use tauri::Manager;
-use tauri::{PhysicalPosition, PhysicalSize};
 
 use tauri::WebviewWindowBuilder;
-#[tauri::command]
 fn show_overlay(app: tauri::AppHandle) {
     println!("show_overlay called");
 
@@ -39,6 +35,21 @@ fn show_overlay(app: tauri::AppHandle) {
     window.show().unwrap();
     window.set_focus().unwrap();
 }
+
+fn create_main(app: &tauri::AppHandle) {
+    let window = WebviewWindowBuilder::new(
+        app,
+        "main",
+        tauri::WebviewUrl::App("index.html".into()),
+    )
+        .title("descshot")
+        .inner_size(1100.0, 600.0).visible(false)
+        .build()
+        .expect("failed to create main window");
+
+    window.show().unwrap();
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -46,7 +57,6 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             config::commands::get_config,
             config::commands::set_config,
-            show_overlay
         ])
         .setup(|app| {
             config::init().expect("failed to initialize config");
@@ -59,14 +69,17 @@ pub fn run() {
                 }
             }
 
-            if let Some(window) = app.get_webview_window("main") {
-                let app_handle = app.handle().clone();
+            let onboarding_complete =
+                config::config()
+                    .read()
+                    .unwrap()
+                    .onboarding_complete;
 
-                window.listen("close-overlay", move |_| {
-                    if let Some(overlay) = app_handle.get_webview_window("overlay") {
-                        overlay.close().ok();
-                    }
-                });
+
+            if onboarding_complete {
+                show_overlay(app.handle().clone());
+            } else {
+                create_main(app.handle());
             }
 
             Ok(())

@@ -10,16 +10,7 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "windows": [
-      {
-        "label": "main",
-        "title": "descshot",
-        "width": 1100,
-        "height": 600,
-        "visible": false
-      }
-
-    ],
+    "windows": [    ],
     "security": {
       "csp": null
     }

@@ -1,6 +1,5 @@
-import { useEffect } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-
+import {useEffect} from "react";
 
 export default function Overlay() {
     useEffect(() => {
@@ -23,7 +22,13 @@ export default function Overlay() {
     }, []);
 
     return (
-        <div className="w-screen h-screen flex text-foreground items-center justify-center backdrop-blur-3xl">
+        <div className="
+            w-screen h-screen
+            flex items-center justify-center
+            bg-black/20
+            backdrop-blur-3xl
+            text-foreground
+        ">
             Descshot Overlay
         </div>
     );
