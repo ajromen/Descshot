@@ -4,9 +4,9 @@ import App from "./App";
 import {ThemeProvider} from "@/providers/ThemeProvider.tsx";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <React.StrictMode>
+//   <React.StrictMode>
       <ThemeProvider>
           <App />
       </ThemeProvider>
-  </React.StrictMode>,
+//   </React.StrictMode>,
 );

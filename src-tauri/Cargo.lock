@@ -821,6 +821,7 @@ name = "descshot"
 version = "0.1.0"
 dependencies = [
  "dark-light",
+ "glib",
  "gtk",
  "gtk-layer-shell",
  "serde",

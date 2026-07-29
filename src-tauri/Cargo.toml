@@ -27,6 +27,7 @@ dark-light = "2.0.0"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 gtk-layer-shell = { version = "0.8.2", features = ["v0_6"] }
+glib = "0.18"
 gtk = "0.18.2" # MUST match the gtk-rs version Tauri itself uses - check `cargo tree | grep gtk`
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
