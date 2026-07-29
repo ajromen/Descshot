@@ -1,14 +1,53 @@
-import {Config} from "../../src-tauri/bindings/Config";
-import ColorBends from "../../components/ColorBends";
-import SplitText from "../../components/SplitText.tsx";
-import {Button} from "@/components/animate-ui/components/buttons/button.tsx";
+import {Config} from "@/../src-tauri/bindings/Config";
+import ColorBends from "@/../components/ColorBends";
+
+import {useTheme} from "@/providers/ThemeProvider.tsx";
+import {WelcomePanel} from "@/setup/panels/WelcomePanel.tsx";
+import {useState} from "react";
+import AnimatedStepper from "@/components/smoothui/animated-stepper";
+import {Button} from "@/components/animate-ui/components/buttons/button";
+import {AnimatePresence, motion} from "motion/react";
+import {ChooseModePanel} from "@/setup/panels/ChooseModePanel.tsx";
 
 interface SetupProps {
     initialConfig: Config;
     onComplete: (finalConfig: Config) => Promise<void>;
 }
 
+// @ts-ignore
 export function Setup({initialConfig, onComplete}: SetupProps) {
+    let theme = useTheme()
+
+    const steps = [
+        {
+            label: "Welcome",
+            description: "Begin the setup",
+            content: <WelcomePanel onComplete={incrementStep}/>,
+        },
+        {
+            label: "Theme",
+            description: "Pick a color",
+        },
+        {
+            label: "Look & feel",
+            description: "Pick your style",
+            content: <WelcomePanel onComplete={incrementStep}/>,
+        },
+    ];
+
+    const [currentStep, setCurrentStep] = useState(0);
+
+    function incrementStep() {
+        setCurrentStep((prev) =>
+            prev < steps.length - 1 ? prev + 1 : prev
+        );
+    }
+
+    function decrementStep() {
+        setCurrentStep((prev) =>
+            prev > 0 ? prev - 1 : prev
+        );
+    }
 
     return (
         <div className="relative w-screen h-screen overflow-hidden bg-background">
@@ -17,7 +56,7 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
                 <ColorBends
                     rotation={90}
                     speed={0.15}
-                    colors={["#0f0730", "#090209"]}
+                    colors={theme.resolvedTheme === "light" ? ["#9d95cf", "#827582"] : ["#0f0730", "#090209"]}
                     autoRotate={0}
                     scale={1}
                     frequency={1.2}
@@ -32,37 +71,34 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
             </div>
 
             {/* Content */}
-            <div className="relative z-10 flex h-full items-center justify-center px-20 text-foreground">
-                <div className="flex max-w-3xl flex-col gap-3">
-                    <SplitText
-                        text="Welcome to Descshot!"
-                        className="text-7xl font-semibold text-left"
-                        delay={50}
-                        duration={1.25}
-                        ease="power3.out"
-                        splitType="chars"
-                        from={{opacity: 0, y: 40}}
-                        to={{opacity: 1, y: 0}}
-                        threshold={0.1}
-                        rootMargin="-100px"
-                        textAlign="left"
-                        onLetterAnimationComplete={() => {
-                        }}
+            <div className="relative z-10 h-full mx-auto max-w-5xl p-4 flex flex-col">
+                <div className="flex-1 min-h-0 ">
+                    <AnimatedStepper
+                        className="h-full items-center "
+                        currentStep={currentStep}
+                        onStepChange={setCurrentStep}
+                        steps={steps}
                     />
-
-                    <p className="text-2xl text-gray-400">
-                        Cross platform Screenshot, OCR, WebSearch utility
-                    </p>
-
-                    <div className="pt-3">
-                            <Button
-                                // variant="accent"
-                                className='px-8 py-3'
-                                onClick={()=>{onComplete(initialConfig)}}>
-                                Begin setup
-                            </Button>
-                    </div>
                 </div>
+
+                <AnimatePresence>
+                    {currentStep > 0 && (
+                        <motion.div
+                            className="flex shrink-0 justify-between px-24"
+                            initial={{opacity: 0, y: 24}}
+                            animate={{opacity: 1, y: 0}}
+                            exit={{opacity: 0, y: 24}}
+                            transition={{type: "spring", duration: 0.25, bounce: 0.15}}
+                        >
+                            <Button variant="outline" className="px-8 py-3" onClick={decrementStep} disabled={currentStep === 0}>
+                                Back
+                            </Button>
+                            <Button className="px-8 py-3" onClick={incrementStep} disabled={currentStep === steps.length - 1}>
+                                Next
+                            </Button>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </div>
         </div>)
 }

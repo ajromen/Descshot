@@ -1,4 +1,5 @@
 import {createContext, useContext, useEffect, useState} from "react";
+import {getCurrentWindow} from "@tauri-apps/api/window";
 
 type Theme = "light" | "dark" | "system";
 
@@ -10,48 +11,53 @@ type ThemeContextType = {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-function getSystemTheme(): "light" | "dark" {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
+export function ThemeProvider({children}: { children: React.ReactNode }) {
     const [theme, setThemeState] = useState<Theme>("system");
+    const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light");
 
-    const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">(
-        theme === "system" ? getSystemTheme() : theme
-    );
-
-    // Apply the class to <html>
+    // Resolve theme (async now, since Tauri's theme() call is a promise)
     useEffect(() => {
-        const root = document.documentElement;
-        root.classList.toggle("dark", resolvedTheme === "dark");
-    }, [resolvedTheme]);
+        let cancelled = false;
 
-    useEffect(() => {
-        if (theme === "system") {
-            setResolvedTheme(getSystemTheme());
-        } else {
-            setResolvedTheme(theme);
+        async function resolve() {
+            if (theme === "system") {
+                const osTheme = await getCurrentWindow().theme(); // 'light' | 'dark' | null
+                if (!cancelled) setResolvedTheme(osTheme ?? "light");
+            } else {
+                setResolvedTheme(theme);
+            }
         }
+
+        resolve();
+        return () => {
+            cancelled = true;
+        };
     }, [theme]);
 
-    // listen if system theme
+    // Apply class to <html>
+    useEffect(() => {
+        document.documentElement.classList.toggle("dark", resolvedTheme === "dark");
+    }, [resolvedTheme]);
+
+    // Listen for OS theme changes only in "system" mode
     useEffect(() => {
         if (theme !== "system") return;
 
-        const mql = window.matchMedia("(prefers-color-scheme: dark)");
-        const handler = () => setResolvedTheme(getSystemTheme());
+        let unlisten: (() => void) | undefined;
 
-        mql.addEventListener("change", handler);
-        return () => mql.removeEventListener("change", handler);
+        getCurrentWindow().onThemeChanged(({payload}) => {
+            setResolvedTheme(payload); // payload is 'light' | 'dark'
+        }).then((fn) => {
+            unlisten = fn;
+        });
+
+        return () => unlisten?.();
     }, [theme]);
 
-    const setTheme = (newTheme: Theme) => {
-        setThemeState(newTheme);
-    };
+    const setTheme = (newTheme: Theme) => setThemeState(newTheme);
 
     return (
-        <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme }}>
+        <ThemeContext.Provider value={{theme, setTheme, resolvedTheme}}>
             {children}
         </ThemeContext.Provider>
     );
