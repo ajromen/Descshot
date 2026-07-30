@@ -14,7 +14,6 @@ fn show_overlay(app: tauri::AppHandle) {
 fn create_overlay(app: tauri::AppHandle) {
     println!("show_overlay called");
 
-    // If overlay already exists, don't create another one
     if let Some(window) = app.get_webview_window("overlay") {
         println!("overlay already exists, showing existing one");
 
@@ -30,14 +29,44 @@ fn create_overlay(app: tauri::AppHandle) {
         "overlay",
         tauri::WebviewUrl::App("overlay.html".into()),
     )
-    .transparent(true)
-    .decorations(false)
-    .visible(false)
-    .build()
-    .expect("failed to create overlay");
+        .transparent(true)
+        .decorations(false)
+        .visible(false)
+        .build()
+        .expect("failed to create overlay");
+
 
     #[cfg(target_os = "linux")]
-    crate::overlay::linux::init_layer_shell(&window);
+    {
+        crate::overlay::linux::init_layer_shell(&window);
+    }
+
+
+    #[cfg(target_os = "windows")]
+    {
+        window.set_always_on_top(true).unwrap();
+        window.set_focus().unwrap();
+
+        if let Ok(Some(monitor)) = window.current_monitor() {
+
+            window
+                .set_position(
+                    tauri::Position::Physical(
+                        monitor.position()
+                    )
+                )
+                .unwrap();
+
+            window
+                .set_size(
+                    tauri::Size::Physical(
+                        monitor.size()
+                    )
+                )
+                .unwrap();
+        }
+    }
+
 
     window.show().unwrap();
     window.set_focus().unwrap();
