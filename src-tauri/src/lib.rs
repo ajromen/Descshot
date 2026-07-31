@@ -50,20 +50,20 @@ fn create_overlay(app: tauri::AppHandle) {
         if let Ok(Some(monitor)) = window.current_monitor() {
 
             window
-                .set_position(
-                    tauri::Position::Physical(
-                        monitor.position()
-                    )
-                )
-                .unwrap();
+    .set_position(
+        tauri::Position::Physical(
+            *monitor.position()
+        )
+    )
+    .unwrap();
 
-            window
-                .set_size(
-                    tauri::Size::Physical(
-                        monitor.size()
-                    )
-                )
-                .unwrap();
+window
+    .set_size(
+        tauri::Size::Physical(
+            *monitor.size()
+        )
+    )
+    .unwrap();
         }
     }
 
