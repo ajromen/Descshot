@@ -1,68 +1,32 @@
-import {createContext, useContext, useEffect, useState} from "react";
-import {getCurrentWindow} from "@tauri-apps/api/window";
+import { createContext, useContext, useState, ReactNode } from "react";
+import {UIKit} from "@/themes/themes.ts";
+import MaterialUI from "@/themes/MaterialUI.tsx";
 
-type Theme = "light" | "dark" | "system";
-
-type ThemeContextType = {
-    theme: Theme;
-    setTheme: (theme: Theme) => void;
-    resolvedTheme: "light" | "dark";
+const themes: Record<string, UIKit> = {
+    material: MaterialUI
 };
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export function ThemeProvider({children}: { children: React.ReactNode }) {
-    const [theme, setThemeState] = useState<Theme>("system");
-    const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("dark");
-
-    useEffect(() => {
-        let cancelled = false;
-
-        async function resolve() {
-            if (theme === "system") {
-                const osTheme = await getCurrentWindow().theme(); // 'light' | 'dark' | null
-                if (!cancelled) setResolvedTheme(osTheme ?? "light");
-            } else {
-                setResolvedTheme(theme);
-            }
-        }
-
-        resolve();
-        return () => {
-            cancelled = true;
-        };
-    }, [theme]);
-
-    // Apply class to <html>
-    useEffect(() => {
-        document.documentElement.classList.toggle("dark", resolvedTheme === "dark");
-    }, [resolvedTheme]);
-
-    useEffect(() => {
-        if (theme !== "system") return;
-
-        let unlisten: (() => void) | undefined;
-
-        getCurrentWindow().onThemeChanged(({payload}) => {
-            setResolvedTheme(payload); // payload is 'light' | 'dark'
-        }).then((fn) => {
-            unlisten = fn;
-        });
-
-        return () => unlisten?.();
-    }, [theme]);
-
-    const setTheme = (newTheme: Theme) => setThemeState(newTheme);
-
-    return (
-        <ThemeContext.Provider value={{theme, setTheme, resolvedTheme}}>
-            {children}
-        </ThemeContext.Provider>
-    );
+interface UIContextValue {
+    UI: UIKit;
+    themeName: string;
+    setThemeName: (name: string) => void;
 }
 
-export function useTheme() {
-    const ctx = useContext(ThemeContext);
-    if (!ctx) throw new Error("useTheme must be used within a ThemeProvider");
-    return ctx;
+const UIContext = createContext<UIContextValue>({
+    UI: MaterialUI,
+    themeName: "default",
+    setThemeName: () => {},
+});
+
+export const useUI = () => useContext(UIContext).UI;
+export function ThemeProvider({ children }: { children: ReactNode }) {
+    const [themeName, setThemeName] = useState("material");
+    const UI = themes[themeName];
+
+    return (
+        <UIContext.Provider value={{ UI, themeName, setThemeName }}>
+            {children}
+        </UIContext.Provider>
+    );
 }

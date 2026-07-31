@@ -1,7 +1,7 @@
 import {Config} from "@/../src-tauri/bindings/Config";
 import ColorBends from "@/../components/ColorBends";
 
-import {useTheme} from "@/providers/ThemeProvider.tsx";
+import {useColorMode} from "@/providers/ColorModeProvider.tsx";
 import {WelcomePanel} from "@/setup/panels/WelcomePanel.tsx";
 import {useState} from "react";
 import AnimatedStepper from "@/components/smoothui/animated-stepper";
@@ -16,7 +16,7 @@ interface SetupProps {
 
 // @ts-ignore
 export function Setup({initialConfig, onComplete}: SetupProps) {
-    let theme = useTheme()
+    let theme = useColorMode()
 
     const steps = [
         {
@@ -59,7 +59,7 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
                 <ColorBends
                     rotation={90}
                     speed={0.15}
-                    colors={theme.resolvedTheme === "light" ? ["#9d95cf", "#827582"] : ["#0f0730", "#090209"]}
+                    colors={theme.resolvedColorMode === "light" ? ["#9d95cf", "#827582"] : ["#0f0730", "#090209"]}
                     autoRotate={0}
                     scale={1}
                     frequency={1.2}

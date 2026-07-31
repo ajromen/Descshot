@@ -1,11 +1,11 @@
 import ReactDOM from "react-dom/client";
 import SetupApp from "./setup/SetupApp.tsx";
-import {ThemeProvider} from "@/providers/ThemeProvider.tsx";
+import {ColorModeProvider} from "@/providers/ColorModeProvider.tsx";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   // <React.StrictMode>
-      <ThemeProvider>
+      <ColorModeProvider>
           <SetupApp />
-      </ThemeProvider>
+      </ColorModeProvider>
   // </React.StrictMode>
 );

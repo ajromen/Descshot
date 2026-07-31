@@ -1,4 +1,4 @@
-import {useTheme} from "@/providers/ThemeProvider.tsx";
+import {useColorMode} from "@/providers/ColorModeProvider.tsx";
 import {cn} from "@/lib/utils";
 import {motion} from "motion/react";
 import {Check, Monitor, Moon, Sun} from "lucide-react";
@@ -17,7 +17,7 @@ const OPTIONS: {
 ];
 
 export function ChooseModePanel() {
-    const {theme, setTheme} = useTheme();
+    const {colorMode, setColorMode} = useColorMode();
 
     return (
         <div className="flex h-full items-center px-20">
@@ -31,14 +31,14 @@ export function ChooseModePanel() {
 
                 <div className="grid grid-cols-3 gap-4">
                     {OPTIONS.map((option) => {
-                        const isSelected = theme === option.value;
+                        const isSelected = colorMode === option.value;
                         const Icon = option.icon;
 
                         return (
                             <motion.button
                                 key={option.value}
                                 type="button"
-                                onClick={() => setTheme(option.value)}
+                                onClick={() => setColorMode(option.value)}
                                 whileTap={{scale: 0.96}}
                                 className={cn(
                                     "group relative flex flex-col items-center gap-4 overflow-hidden rounded-2xl border-2 p-6 text-left transition-colors",
