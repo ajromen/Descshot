@@ -1,5 +1,6 @@
 import {useMemo, useState} from "react";
 import {Rnd} from "react-rnd";
+import {resolveTheme} from "@/themes/themes.ts";
 
 
 function createHandle(r: number, w: number): string {
@@ -46,6 +47,7 @@ function HandleIcon({corner, r, w, size,}: { corner: string; r: number; w: numbe
 }
 
 export default function App() {
+
     // @ts-ignore
     const [box, setBox] = useState({x: 300, y: 200, width: 300, height: 200});
 
