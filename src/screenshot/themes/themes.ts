@@ -24,7 +24,7 @@ export interface ButtonsContainerProps {
 export interface UIKit {
     Button: React.FC<ButtonProps>;
     Handle: React.FC<HandleProps>;
-    ButtonsContainer: React.FC<ButtonsContainerProps>
+    // ButtonsContainer: React.FC<ButtonsContainerProps>
 }
 
 

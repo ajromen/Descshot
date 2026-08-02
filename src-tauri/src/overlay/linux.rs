@@ -58,3 +58,69 @@ pub fn init_layer_shell(window: &WebviewWindow) {
         }
     );
 }
+
+#[cfg(target_os = "linux")]
+pub fn capture_screen() -> Result<String, String> {
+    let tmp_path = "/tmp/circle_search_capture.png".to_string();
+
+    if std::env::var("WAYLAND_DISPLAY").is_ok() {
+        capture_wayland(&tmp_path)?;
+    } else if std::env::var("DISPLAY").is_ok() {
+        capture_x11(&tmp_path)?;
+    } else {
+        return Err("No display server detected".to_string());
+    }
+
+    Ok(tmp_path)
+}
+
+fn capture_x11(out_path: &str) -> Result<(), String> {
+    use x11rb::connection::Connection;
+    use x11rb::protocol::xproto::*;
+    use x11rb::rust_connection::RustConnection;
+
+    let (conn, screen_num) = RustConnection::connect(None)
+        .map_err(|e| e.to_string())?;
+    let screen = &conn.setup().roots[screen_num];
+
+    let width = screen.width_in_pixels;
+    let height = screen.height_in_pixels;
+    let root = screen.root;
+
+    let reply = conn.get_image(
+        ImageFormat::Z_PIXMAP,
+        root,
+        0, 0,
+        width, height,
+        u32::MAX,
+    )
+        .map_err(|e| e.to_string())?
+        .reply()
+        .map_err(|e| e.to_string())?;
+
+    let mut rgba = Vec::with_capacity((width as usize) * (height as usize) * 4);
+    for chunk in reply.data.chunks(4) {
+        rgba.push(chunk[2]);
+        rgba.push(chunk[1]);
+        rgba.push(chunk[0]);
+        rgba.push(255);      
+    }
+
+    image::save_buffer(out_path, &rgba, width as u32, height as u32, image::ColorType::Rgba8)
+        .map_err(|e| e.to_string())?;
+
+    Ok(())
+}
+
+fn capture_wayland(out_path: &str) -> Result<(), String> {
+    let status = std::process::Command::new("grim")
+        .arg(out_path)
+        .status()
+        .map_err(|_| "grim not found — install it with your package manager".to_string())?;
+
+    if !status.success() {
+        return Err("grim failed to capture screen".to_string());
+    }
+
+    Ok(())
+}

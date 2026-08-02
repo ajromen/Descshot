@@ -92,7 +92,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
 
             {!hidden && (<>
                     <div
-                        className={`absolute inset-0 pointer-events-none bg-black/30 ${showMenu ? "backdrop-blur-xs" : ""}`}
+                        className={`absolute inset-0 bg-black/30 ${showMenu ? "backdrop-blur-xs" : ""}`}
                         style={{
                             clipPath: `polygon(
                     0% 0%,
