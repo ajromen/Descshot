@@ -1,5 +1,6 @@
 import {Corner, getHandleIconPath} from "@/screenshot/themes/shared/handle.ts";
 import {Rnd} from "react-rnd";
+import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 
 interface ScreenshotAppProps {
     onComplete: () => void;
@@ -18,6 +19,8 @@ function HandleIcon({corner, r, w, size,}: { corner: Corner; r: number; w: numbe
 
 // @ts-ignore
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
+    const bounds = useResizableBounds();
+
     const r = 20;
     const w = 8;
     const w2 = w / 2;
@@ -42,6 +45,14 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             minHeight={handleSize*2}
             maxWidth={screen.width}
             maxHeight={screen.height}
+            onDrag={(_, data) => {
+                bounds.setPosition(data.x, data.y);
+            }}
+
+            onResize={(_, __, ref, ___, position) => {
+                bounds.setSize(ref.offsetWidth, ref.offsetHeight);
+                bounds.setPosition(position.x, position.y);
+            }}
             resizeHandleStyles={resizeHandleStyles}
             resizeHandleComponent={{
                 topLeft: <HandleIcon corner="topLeft" r={r} w={w} size={handleSize}/>,
