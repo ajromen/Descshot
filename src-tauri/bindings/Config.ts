@@ -4,4 +4,4 @@ import type { ColorMode } from "./ColorMode";
 import type { Platform } from "./Platform";
 import type { Theme } from "./Theme";
 
-export type Config = { platform: Platform, buttons: Array<ButtonConfig>, theme: Theme, color_mode: ColorMode, border_radius: number, onboarding_complete: boolean, };
+export type Config = { platform: Platform, buttons: Array<ButtonConfig>, theme: Theme, color_mode: ColorMode, border_radius: number, show_animations: boolean, onboarding_complete: boolean, };

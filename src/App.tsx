@@ -15,6 +15,7 @@ export interface ConfigContextType {
     buttons: Array<ButtonConfig>,
     theme: Theme,
     color_mode: ColorMode,
+    show_animations: boolean,
     border_radius: number,
 }
 
@@ -23,12 +24,13 @@ const defaultSettings: ConfigContextType = {
     buttons: [],
     theme: "material",
     color_mode: {type: "dark"},
+    show_animations: true,
     border_radius: 20,
 };
 export const ConfigContext = createContext<ConfigContextType>(defaultSettings);
 
 
-export default  function App() {
+export default function App() {
     const [config, setConfig] = useState<ConfigContextType | null>(null);
 
     useEffect(() => {
@@ -38,6 +40,7 @@ export default  function App() {
                 buttons: cfg.buttons,
                 theme: cfg.theme,
                 color_mode: cfg.color_mode,
+                show_animations: cfg.show_animations,
                 border_radius: cfg.border_radius,
             });
         });
@@ -55,6 +58,7 @@ export default  function App() {
     }
 
 
-    return <ScreenshotApp onComplete={()=>{}}/>
+    return <ScreenshotApp onComplete={() => {
+    }}/>
 
 }
