@@ -4,6 +4,8 @@ import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {useRef} from "react";
 import {Copy, Save, Search, SquareDashedText} from "lucide-react";
 
+import screenshot from "@/assets/debug.png";
+
 interface ScreenshotAppProps {
     onComplete: () => void;
 }
@@ -84,7 +86,30 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     return (
         <div className={`w-screen h-screen overflow-hidden relative ${hidden ? "cursor-crosshair" : "cursor-default"}`}
              onMouseDown={handleMouseDown}>
+            <img
+                src={screenshot}
+                className="absolute inset-0w-full h-full object-cover"/>
+
             {!hidden && (<>
+                    <div
+                        className={`absolute inset-0 pointer-events-none bg-black/30 ${showMenu ? "backdrop-blur-xs" : ""}`}
+                        style={{
+                            clipPath: `polygon(
+                    0% 0%,
+                    100% 0%,
+                    100% 100%,
+                    0% 100%,
+                    0% 0%,
+
+                    ${x}px ${y}px,
+                    ${x}px ${y + height}px,
+                    ${x + width}px ${y + height}px,
+                    ${x + width}px ${y}px,
+                    ${x}px ${y}px
+                )`,
+                            clipRule: "evenodd",
+                        }}
+                    />
                     <Rnd
                         position={{x, y}}
                         size={{width, height}}
@@ -108,38 +133,43 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
                         <div className="w-full h-full rounded-[20px] border-2 border-white/30"/>
                     </Rnd>
 
-                    {showMenu && <div
-                        className="absolute rounded-full bg-white/20 backdrop-blur-wxl border border-white/30 shadow-xl text-white"
-                        style={{
-                            left: x + width / 2,
-                            top: y + height + 20,
-                            transform: "translateX(-50%)",
-                        }}>
-                        <div className=" flex items-center gap-3 px-4 py-2">
+                    {showMenu &&
 
-                            <button className="flex items-center gap-2">
-                                <SquareDashedText /> Select Text
-                            </button>
+                        <div
+                            className="absolute rounded-full bg-white/40 backdrop-blur-wxl border border-white/30 shadow-xl text-white"
+                            style={{
+                                left: x + width / 2,
+                                top: y + height + 20,
+                                transform: "translateX(-50%)",
+                            }}>
+                            <div className=" flex items-center gap-3 px-4 py-2">
 
-                            <div className="h-5 w-px bg-white/30"/>
+                                <button className="flex items-center gap-2">
+                                    <SquareDashedText/> Select Text
+                                </button>
 
-                            <button className="flex items-center gap-2">
-                                <Search /> Web Search
-                            </button>
+                                <div className="h-5 w-px bg-white/30"/>
 
-                            <div className="h-5 w-px bg-white/30"/>
+                                <button className="flex items-center gap-2">
+                                    <Search/> Web Search
+                                </button>
 
-                            <button className="flex items-center gap-2">
-                                <Save /> Save
-                            </button>
+                                <div className="h-5 w-px bg-white/30"/>
 
-                            <div className="h-5 w-px bg-white/30"/>
+                                <button className="flex items-center gap-2">
+                                    <Save/> Save
+                                </button>
 
-                            <button className="flex items-center gap-2">
-                                <Copy /> Copy
-                            </button>
+                                <div className="h-5 w-px bg-white/30"/>
+
+                                <button className="flex items-center gap-2">
+                                    <Copy/> Copy
+                                </button>
+                            </div>
                         </div>
-                    </div>}
+                    }
+
+
                 </>
             )}
         </div>
