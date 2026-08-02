@@ -86,9 +86,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     return (
         <div className={`w-screen h-screen overflow-hidden relative ${hidden ? "cursor-crosshair" : "cursor-default"}`}
              onMouseDown={handleMouseDown}>
-            <img
-                src={screenshot}
-                className="absolute inset-0w-full h-full object-cover"/>
+{/* <img src={screenshot} className="absolute inset-0w-full h-full object-cover"/> */}
 
             {!hidden && (<>
                     <div

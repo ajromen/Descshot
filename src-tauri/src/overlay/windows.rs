@@ -9,6 +9,7 @@ pub fn capture_screen() -> Result<String, String> {
 fn capture_dxgi(out_path: &str) -> Result<(), String> {
     use windows::{
         core::*,
+        Win32::Foundation::HMODULE,
         Win32::Graphics::{
             Direct3D::D3D_DRIVER_TYPE_HARDWARE,
             Direct3D11::*,
@@ -25,7 +26,7 @@ fn capture_dxgi(out_path: &str) -> Result<(), String> {
         D3D11CreateDevice(
             None,
             D3D_DRIVER_TYPE_HARDWARE,
-            None,
+            HMODULE::default(),
             D3D11_CREATE_DEVICE_FLAG(0),
             None,
             D3D11_SDK_VERSION,
@@ -50,8 +51,7 @@ fn capture_dxgi(out_path: &str) -> Result<(), String> {
             .map_err(|e| e.to_string())?;
 
         // 4. Get output dimensions
-        let mut desc = DXGI_OUTPUT_DESC::default();
-        output.GetDesc(&mut desc).map_err(|e| e.to_string())?;
+        let desc = output.GetDesc().map_err(|e| e.to_string())?;
         let width = (desc.DesktopCoordinates.right - desc.DesktopCoordinates.left) as u32;
         let height = (desc.DesktopCoordinates.bottom - desc.DesktopCoordinates.top) as u32;
 
@@ -85,9 +85,9 @@ fn capture_dxgi(out_path: &str) -> Result<(), String> {
             Format: DXGI_FORMAT_B8G8R8A8_UNORM, // DXGI always gives you BGRA
             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
             Usage: D3D11_USAGE_STAGING,
-            BindFlags: D3D11_BIND_FLAG(0),
-            CPUAccessFlags: D3D11_CPU_ACCESS_READ,
-            MiscFlags: D3D11_RESOURCE_MISC_FLAG(0),
+            BindFlags: 0,
+            CPUAccessFlags: D3D11_CPU_ACCESS_READ.0 as u32,
+            MiscFlags: 0,
         };
 
         let mut staging: Option<ID3D11Texture2D> = None;
