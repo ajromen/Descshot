@@ -1,5 +1,7 @@
-use tauri::{Manager, WebviewWindow, WebviewWindowBuilder};
+use tauri::{Manager, WebviewWindowBuilder};
 
+
+/// Shows overlay window / create and shows it if it doesn't exist
 #[tauri::command]
 pub fn show_overlay(app: tauri::AppHandle) {
     if let Some(window) = app.get_webview_window("overlay") {
@@ -24,6 +26,8 @@ pub fn show_overlay(app: tauri::AppHandle) {
     show_overlay(app);
 }
 
+
+/// Windows specific aditional settings
 #[cfg(target_os = "windows")]
 fn fullscreen_window(window: WebviewWindow) {
     if let Ok(Some(monitor)) = window.current_monitor() {
@@ -39,15 +43,16 @@ fn fullscreen_window(window: WebviewWindow) {
 
 #[tauri::command]
 pub fn hide_overlay(app: tauri::AppHandle) {
-    if let Some(window) = app.get_webview_window("setup") {
+    if let Some(window) = app.get_webview_window("overlay") {
         window.hide().unwrap();
     }
 }
 
+/// Creates but doesnt show the overlay window
 pub fn create_overlay(app: tauri::AppHandle) {
     println!("create_overlay called");
 
-    if let Some(window) = app.get_webview_window("overlay") {
+    if let Some(_window) = app.get_webview_window("overlay") {
         println!("overlay already exists");
         return;
     }
@@ -76,5 +81,17 @@ pub fn create_overlay(app: tauri::AppHandle) {
         // window.set_focus().unwrap();
 
         fullscreen_window(window);
+    }
+}
+
+#[tauri::command]
+pub fn set_cursor_crosshair(app: tauri::AppHandle, enabled: bool) {
+    if let Some(window) = app.get_webview_window("overlay") {
+        let icon = if enabled {
+            tauri::CursorIcon::Crosshair
+        } else {
+            tauri::CursorIcon::Default
+        };
+        window.set_cursor_icon(icon).ok();
     }
 }

@@ -1,57 +1,60 @@
-import { useState} from "react";
-import {Rnd} from "react-rnd";
-import {getHandleIconPath,Corner} from "@/themes/shared/handle.ts";
+import {resolveTheme} from "@/screenshot/themes/themes.ts";
+import {Platform} from "../src-tauri/bindings/Platform.ts";
+import {ButtonConfig} from "../src-tauri/bindings/ButtonConfig.ts";
+import {Theme} from "../src-tauri/bindings/Theme.ts";
+import {ColorMode} from "../src-tauri/bindings/ColorMode.ts";
+import {createContext, useEffect, useState} from "react";
+import {ScreenshotApp} from "@/screenshot/ScreenshotApp.tsx";
+import {invoke} from "@tauri-apps/api/core";
+import {Config} from "../src-tauri/bindings/Config.ts";
 
+export const UI = resolveTheme("material");
 
-function HandleIcon({corner, r, w, size,}: { corner: Corner; r: number; w: number; size: number; }) {
-    const d = getHandleIconPath(corner,r,w);
-
-    return (<div style={{width: size, height: size}}>
-            <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size}>
-                <path d={d} fill="rgba(255,255,255,0.85)" strokeLinecap="round"/>
-            </svg>
-        </div>
-    );
+export interface ConfigContextType {
+    platform: Platform,
+    buttons: Array<ButtonConfig>,
+    theme: Theme,
+    color_mode: ColorMode,
+    border_radius: number,
 }
 
-export default function App() {
+const defaultSettings: ConfigContextType = {
+    platform: "linux",
+    buttons: [],
+    theme: "material",
+    color_mode: {type: "dark"},
+    border_radius: 20,
+};
+export const ConfigContext = createContext<ConfigContextType>(defaultSettings);
 
-    // @ts-ignore
-    const [box, setBox] = useState({x: 300, y: 200, width: 300, height: 200});
 
-    const r = 20;
-    const w = 8;
-    const w2 = w / 2;
-    const handleSize = r + w + 4;
+export default  function App() {
+    const [config, setConfig] = useState<ConfigContextType | null>(null);
 
-    const baseHandleStyle = {
-        width: `${handleSize}px`,
-        height: `${handleSize}px`,
-    };
+    useEffect(() => {
+        invoke<Config>("get_config").then((cfg) => {
+            setConfig({
+                platform: cfg.platform,
+                buttons: cfg.buttons,
+                theme: cfg.theme,
+                color_mode: cfg.color_mode,
+                border_radius: cfg.border_radius,
+            });
+        });
+    }, []);
 
-    const resizeHandleStyles = {
-        topLeft: {...baseHandleStyle, transform: `translate(${w2}px, ${w2}px)`},
-        topRight: {...baseHandleStyle, transform: `translate(-${w2}px, ${w2}px)`},
-        bottomLeft: {...baseHandleStyle, transform: `translate(${w2}px, -${w2}px)`},
-        bottomRight: {...baseHandleStyle, transform: `translate(-${w2}px, -${w2}px)`},
-    };
+    // if you want to show overlay only when ready
+    // useEffect(() => {
+    //     if (config) {
+    //         invoke("show_overlay");
+    //     }
+    // }, [config]);
 
-    return (
-        <Rnd
-            default={{x: 300, y: 200, width: 300, height: 200}}
-            minWidth={handleSize*2}
-            minHeight={handleSize*2}
-            maxWidth={screen.width}
-            maxHeight={screen.height}
-            resizeHandleStyles={resizeHandleStyles}
-            resizeHandleComponent={{
-                topLeft: <HandleIcon corner="topLeft" r={r} w={w} size={handleSize}/>,
-                topRight: <HandleIcon corner="topRight" r={r} w={w} size={handleSize}/>,
-                bottomLeft: <HandleIcon corner="bottomLeft" r={r} w={w} size={handleSize}/>,
-                bottomRight: <HandleIcon corner="bottomRight" r={r} w={w} size={handleSize}/>,
-            }}
-        >
-            <div className="w-full h-full rounded-[20px] border-2"/>
-        </Rnd>
-    );
+    if (!config) {
+        return null;//<div className="h-screen w-screen cursor-wait"/>;
+    }
+
+
+    return <ScreenshotApp onComplete={()=>{}}/>
+
 }

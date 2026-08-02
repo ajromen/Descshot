@@ -3,7 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
 import { Config } from "../../src-tauri/bindings/Config.ts";
 import { Setup } from "./Setup.tsx";
-import { useColorMode } from "@/providers/ColorModeProvider.tsx";
+import { useColorMode } from "@/setup/providers/ColorModeProvider.tsx";
 
 function SetupApp() {
     const [config, setConfig] = useState<Config | null>(null);

@@ -3,8 +3,6 @@ mod image;
 mod overlay;
 mod window;
 
-use tauri::Manager;
-use tauri::WebviewWindowBuilder;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -15,6 +13,7 @@ pub fn run() {
             config::commands::set_config,
             window::overlay::show_overlay,
             window::overlay::hide_overlay,
+            window::overlay::set_cursor_crosshair,
             window::setup::show_setup,
             window::setup::close_setup
         ])
@@ -33,6 +32,8 @@ pub fn run() {
 
             if onboarding_complete {
                 window::overlay::create_overlay(app.handle().clone());
+                window::overlay::show_overlay(app.handle().clone());
+                window::overlay::set_cursor_crosshair(app.handle().clone(), true);
             } else {
                 window::setup::create_setup(app.handle());
             }

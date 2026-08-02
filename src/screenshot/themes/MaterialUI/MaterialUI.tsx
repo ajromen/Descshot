@@ -1,4 +1,4 @@
-import {UIKit} from "@/themes/themes.ts";
+import {UIKit} from "@/screenshot/themes/themes.ts";
 
 const MaterialUI: UIKit = {
     Handle: ({}) => {

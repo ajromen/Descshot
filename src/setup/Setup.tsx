@@ -1,7 +1,7 @@
 import {Config} from "@/../src-tauri/bindings/Config";
 import ColorBends from "@/../components/ColorBends";
 
-import {useColorMode} from "@/providers/ColorModeProvider.tsx";
+import {useColorMode} from "@/setup/providers/ColorModeProvider.tsx";
 import {WelcomePanel} from "@/setup/panels/WelcomePanel.tsx";
 import {useState} from "react";
 import AnimatedStepper from "@/components/smoothui/animated-stepper";

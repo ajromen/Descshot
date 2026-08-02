@@ -1,4 +1,4 @@
-import {useColorMode} from "@/providers/ColorModeProvider.tsx";
+import {useColorMode} from "@/setup/providers/ColorModeProvider.tsx";
 import {cn} from "@/lib/utils";
 import {motion} from "motion/react";
 import {Check, Monitor, Moon, Sun} from "lucide-react";

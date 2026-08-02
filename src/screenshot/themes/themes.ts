@@ -1,5 +1,5 @@
 import React, { ReactNode} from "react";
-import MaterialUI from "@/themes/MaterialUI/MaterialUI.tsx";
+import MaterialUI from "@/screenshot/themes/MaterialUI/MaterialUI.tsx";
 
 
 export interface ButtonProps {

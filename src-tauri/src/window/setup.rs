@@ -1,7 +1,7 @@
 use tauri::{Manager, WebviewWindowBuilder};
 
 pub fn create_setup(app: &tauri::AppHandle) {
-    let window =
+    let _window =
         WebviewWindowBuilder::new(app, "setup", tauri::WebviewUrl::App("index.html".into()))
             .title("descshot")
             .inner_size(1100.0, 600.0)
