@@ -9,6 +9,8 @@ interface ResizableBoundsStore {
     setSize: (width: number, height: number) => void;
     hidden: boolean;
     setHidden: (hidden: boolean) => void;
+    showMenu: boolean
+    setMenuVisibility: (showMenu: boolean) => void;
 }
 
 export const useResizableBounds = create<ResizableBoundsStore>((set) => ({
@@ -19,5 +21,8 @@ export const useResizableBounds = create<ResizableBoundsStore>((set) => ({
     setPosition: (x, y) => set({x, y}),
     setSize: (width, height) => set({width, height}),
     hidden: true,
-    setHidden: (hidden) => set({hidden})
+    setHidden: (hidden) => set({hidden}),
+    showMenu: false,
+    setMenuVisibility: (showMenu) => set({showMenu})
+
 }));

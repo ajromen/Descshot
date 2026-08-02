@@ -2,6 +2,7 @@ import {Corner, getHandleIconPath} from "@/screenshot/themes/shared/handle.ts";
 import {Rnd} from "react-rnd";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {useRef} from "react";
+import {Copy, Save, Search, SquareDashedText} from "lucide-react";
 
 interface ScreenshotAppProps {
     onComplete: () => void;
@@ -37,7 +38,13 @@ function HandleIcon({corner, r, w, size, show}: { corner: Corner; r: number; w: 
 
 // @ts-ignore
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
-    const {x, y, setPosition, hidden, setHidden, width, height, setSize} = useResizableBounds();
+    const {
+        x, y, setPosition,
+        hidden, setHidden,
+        width, height, setSize,
+        showMenu, setMenuVisibility
+    } = useResizableBounds();
+
     const handlesFit = width >= handleSize * 2 - 8 && height >= handleSize * 2 - 8;
 
     const isDrawing = useRef(false);
@@ -69,33 +76,71 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
 
     function handleMouseUp() {
         isDrawing.current = false;
+        setMenuVisibility(true)
         window.removeEventListener("mousemove", handleMouseMove);
         window.removeEventListener("mouseup", handleMouseUp);
     }
 
     return (
-        <div className="w-screen h-screen overflow-hidden cursor-crosshair relative" onMouseDown={handleMouseDown}>
-            {!hidden && (
-                <Rnd
-                    position={{x, y}}
-                    size={{width, height}}
-                    maxWidth={screen.width}
-                    maxHeight={screen.height}
-                    onDrag={(_, data) => setPosition(data.x, data.y)}
-                    onResize={(_, __, ref, ___, position) => {
-                        setSize(ref.offsetWidth, ref.offsetHeight);
-                        setPosition(position.x, position.y);
-                    }}
-                    resizeHandleStyles={resizeHandleStyles}
-                    resizeHandleComponent={{
-                        topLeft: <HandleIcon corner="topLeft" r={r} w={w} size={handleSize} show={handlesFit}/>,
-                        topRight: <HandleIcon corner="topRight" r={r} w={w} size={handleSize} show={handlesFit}/>,
-                        bottomLeft: <HandleIcon corner="bottomLeft" r={r} w={w} size={handleSize} show={handlesFit}/>,
-                        bottomRight: <HandleIcon corner="bottomRight" r={r} w={w} size={handleSize} show={handlesFit}/>,
-                    }}
-                >
-                    <div className="w-full h-full rounded-[20px] border border-white"/>
-                </Rnd>
+        <div className={`w-screen h-screen overflow-hidden relative ${hidden ? "cursor-crosshair" : "cursor-default"}`}
+             onMouseDown={handleMouseDown}>
+            {!hidden && (<>
+                    <Rnd
+                        position={{x, y}}
+                        size={{width, height}}
+                        maxWidth={screen.width}
+                        maxHeight={screen.height}
+                        onDrag={(_, data) => setPosition(data.x, data.y)}
+                        onResize={(_, __, ref, ___, position) => {
+                            setSize(ref.offsetWidth, ref.offsetHeight);
+                            setPosition(position.x, position.y);
+                        }}
+                        resizeHandleStyles={resizeHandleStyles}
+                        resizeHandleComponent={{
+                            topLeft: <HandleIcon corner="topLeft" r={r} w={w} size={handleSize} show={handlesFit}/>,
+                            topRight: <HandleIcon corner="topRight" r={r} w={w} size={handleSize} show={handlesFit}/>,
+                            bottomLeft: <HandleIcon corner="bottomLeft" r={r} w={w} size={handleSize}
+                                                    show={handlesFit}/>,
+                            bottomRight: <HandleIcon corner="bottomRight" r={r} w={w} size={handleSize}
+                                                     show={handlesFit}/>,
+                        }}
+                    >
+                        <div className="w-full h-full rounded-[20px] border-2 border-white/30"/>
+                    </Rnd>
+
+                    {showMenu && <div
+                        className="absolute rounded-full bg-white/20 backdrop-blur-wxl border border-white/30 shadow-xl text-white"
+                        style={{
+                            left: x + width / 2,
+                            top: y + height + 20,
+                            transform: "translateX(-50%)",
+                        }}>
+                        <div className=" flex items-center gap-3 px-4 py-2">
+
+                            <button className="flex items-center gap-2">
+                                <SquareDashedText /> Select Text
+                            </button>
+
+                            <div className="h-5 w-px bg-white/30"/>
+
+                            <button className="flex items-center gap-2">
+                                <Search /> Web Search
+                            </button>
+
+                            <div className="h-5 w-px bg-white/30"/>
+
+                            <button className="flex items-center gap-2">
+                                <Save /> Save
+                            </button>
+
+                            <div className="h-5 w-px bg-white/30"/>
+
+                            <button className="flex items-center gap-2">
+                                <Copy /> Copy
+                            </button>
+                        </div>
+                    </div>}
+                </>
             )}
         </div>
     );
