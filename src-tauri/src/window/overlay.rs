@@ -1,8 +1,40 @@
-use tauri::{Manager, WebviewWindowBuilder};
+use tauri::{Manager, WebviewWindow, WebviewWindowBuilder};
 
 #[tauri::command]
 pub fn show_overlay(app: tauri::AppHandle) {
+    if let Some(window) = app.get_webview_window("overlay") {
+        println!("overlay already exists, showing existing one");
+
+        window.show().unwrap();
+        window.set_focus().unwrap();
+
+        #[cfg(target_os = "windows")]
+        {
+            window.set_always_on_top(true).unwrap();
+            window.set_focus().unwrap();
+
+            fullscreen_window(window);
+        }
+        return;
+    }
+    //fallback impossible to come to this
+    println!("overlay doesnt exists, creating new one");
+
     create_overlay(app.clone());
+    show_overlay(app);
+}
+
+#[cfg(target_os = "windows")]
+fn fullscreen_window(window: WebviewWindow) {
+    if let Ok(Some(monitor)) = window.current_monitor() {
+        window
+            .set_position(tauri::Position::Physical(*monitor.position()))
+            .unwrap();
+
+        window
+            .set_size(tauri::Size::Physical(*monitor.size()))
+            .unwrap();
+    }
 }
 
 #[tauri::command]
@@ -13,13 +45,10 @@ pub fn hide_overlay(app: tauri::AppHandle) {
 }
 
 pub fn create_overlay(app: tauri::AppHandle) {
-    println!("show_overlay called");
+    println!("create_overlay called");
 
     if let Some(window) = app.get_webview_window("overlay") {
-        println!("overlay already exists, showing existing one");
-
-        window.show().unwrap();
-        window.set_focus().unwrap();
+        println!("overlay already exists");
         return;
     }
 
@@ -30,11 +59,11 @@ pub fn create_overlay(app: tauri::AppHandle) {
         "overlay",
         tauri::WebviewUrl::App("overlay.html".into()),
     )
-        .transparent(true)
-        .decorations(false)
-        .visible(false)
-        .build()
-        .expect("failed to create overlay");
+    .transparent(true)
+    .decorations(false)
+    .visible(false)
+    .build()
+    .expect("failed to create overlay");
 
     #[cfg(target_os = "linux")]
     {
@@ -44,21 +73,8 @@ pub fn create_overlay(app: tauri::AppHandle) {
     #[cfg(target_os = "windows")]
     {
         window.set_always_on_top(true).unwrap();
-        window.set_focus().unwrap();
+        // window.set_focus().unwrap();
 
-        if let Ok(Some(monitor)) = window.current_monitor() {
-            window
-                .set_position(tauri::Position::Physical(*monitor.position()))
-                .unwrap();
-
-            window
-                .set_size(tauri::Size::Physical(*monitor.size()))
-                .unwrap();
-        }
+        fullscreen_window(window);
     }
-
-    window.show().unwrap();
-    window.set_focus().unwrap();
 }
-
-
