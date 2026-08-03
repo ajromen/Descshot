@@ -31,6 +31,8 @@ pub fn run() {
             let onboarding_complete = config::config().read().unwrap().onboarding_complete;
 
             if onboarding_complete {
+                overlay::capture_screen()?;
+
                 window::overlay::create_overlay(app.handle().clone());
                 window::overlay::show_overlay(app.handle().clone());
                 window::overlay::set_cursor_crosshair(app.handle().clone(), true);

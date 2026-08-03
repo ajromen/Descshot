@@ -1,5 +1,5 @@
 #[cfg(target_os = "windows")]
-pub fn capture_screen() -> Result<String, String> {
+pub(crate) fn capture_screen() -> Result<String, String> {
     let tmp_path = r"C:\Windows\Temp\circle_search_capture.png".to_string();
     capture_dxgi(&tmp_path)?;
     Ok(tmp_path)

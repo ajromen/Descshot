@@ -1,5 +1,4 @@
 use tauri::{Manager, WebviewWindowBuilder};
-use tauri::WebviewWindow;
 
 
 /// Shows overlay window / create and shows it if it doesn't exist

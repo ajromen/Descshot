@@ -4,7 +4,7 @@ extern "C" {
 }
 
 #[cfg(target_os = "macos")]
-pub fn capture_screen() -> Result<String, String> {
+pub(crate) fn capture_screen() -> Result<String, String> {
     use std::ffi::CString;
 
     let tmp_path = "/tmp/circle_search_capture.png".to_string();

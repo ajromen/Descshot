@@ -60,7 +60,7 @@ pub fn init_layer_shell(window: &WebviewWindow) {
 }
 
 #[cfg(target_os = "linux")]
-pub fn capture_screen() -> Result<String, String> {
+pub(crate) fn capture_screen() -> Result<String, String> {
     let tmp_path = "/tmp/circle_search_capture.png".to_string();
 
     if std::env::var("WAYLAND_DISPLAY").is_ok() {

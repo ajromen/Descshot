@@ -3,8 +3,8 @@ import {Rnd} from "react-rnd";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {useRef} from "react";
 import {Copy, Save, Search, SquareDashedText} from "lucide-react";
-
-import screenshot from "@/assets/debug.png";
+import {settings} from "./settings.ts";
+import { convertFileSrc } from "@tauri-apps/api/core";
 
 interface ScreenshotAppProps {
     onComplete: () => void;
@@ -38,6 +38,14 @@ function HandleIcon({corner, r, w, size, show}: { corner: Corner; r: number; w: 
     );
 }
 
+function getClipPath(x: number, y: number, width: number, height: number) {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const rad = Math.max(0, Math.min(r, width / 2, height / 2));
+
+    return `path(evenodd, "M0,0 H${W} V${H} H0 Z M${x + rad},${y} H${x + width - rad} A${rad},${rad} 0 0 1 ${x + width},${y + rad} V${y + height - rad} A${rad},${rad} 0 0 1 ${x + width - rad},${y + height} H${x + rad} A${rad},${rad} 0 0 1 ${x},${y + height - rad} V${y + rad} A${rad},${rad} 0 0 1 ${x + rad},${y} Z")`;
+}
+
 // @ts-ignore
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     const {
@@ -46,6 +54,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
         width, height, setSize,
         showMenu, setMenuVisibility
     } = useResizableBounds();
+
 
     const handlesFit = width >= handleSize * 2 - 8 && height >= handleSize * 2 - 8;
 
@@ -86,26 +95,28 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     return (
         <div className={`w-screen h-screen overflow-hidden relative ${hidden ? "cursor-crosshair" : "cursor-default"}`}
              onMouseDown={handleMouseDown}>
-{/* <img src={screenshot} className="absolute inset-0w-full h-full object-cover"/> */}
+
+            <img
+                src={settings ? convertFileSrc(settings.screenshot_tmp_location) : ""}
+                className="absolute inset-0 w-full h-full object-cover"
+            />
 
             {!hidden && (<>
-                    <div
-                        className={`absolute inset-0 bg-black/30 ${showMenu ? "backdrop-blur-xs" : ""}`}
-                        style={{
-                            clipPath: `polygon(
-                    0% 0%,
-                    100% 0%,
-                    100% 100%,
-                    0% 100%,
-                    0% 0%,
+                    {showMenu &&
+                        <img
+                            src={settings ? convertFileSrc(settings.screenshot_tmp_location) : ""}
+                            className="absolute inset-0 w-full h-full object-cover"
+                            style={{
+                                filter: "blur(4px)",
+                                clipPath: getClipPath(x, y, width, height),
+                            }}
+                        />
+                    }
 
-                    ${x}px ${y}px,
-                    ${x}px ${y + height}px,
-                    ${x + width}px ${y + height}px,
-                    ${x + width}px ${y}px,
-                    ${x}px ${y}px
-                )`,
-                            clipRule: "evenodd",
+                    <div
+                        className="absolute inset-0 bg-black/30"
+                        style={{
+                            clipPath: getClipPath(x, y, width, height),
                         }}
                     />
                     <Rnd
@@ -116,8 +127,12 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
                         onDrag={(_, data) => setPosition(data.x, data.y)}
                         onResize={(_, __, ref, ___, position) => {
                             setSize(ref.offsetWidth, ref.offsetHeight);
+                            setMenuVisibility(false);
                             setPosition(position.x, position.y);
                         }}
+                        onResizeStop={() => setMenuVisibility(true)}
+                        onDragStart={() => setMenuVisibility(false)}
+                        onDragStop={() => setMenuVisibility(true)}
                         resizeHandleStyles={resizeHandleStyles}
                         resizeHandleComponent={{
                             topLeft: <HandleIcon corner="topLeft" r={r} w={w} size={handleSize} show={handlesFit}/>,
@@ -130,44 +145,33 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
                     >
                         <div className="w-full h-full rounded-[20px] border-2 border-white/30"/>
                     </Rnd>
-
                     {showMenu &&
-
                         <div
-                            className="absolute rounded-full bg-white/40 backdrop-blur-wxl border border-white/30 shadow-xl text-white"
+                            className="absolute rounded-full bg-white/50  border border-white/30 shadow-xl text-black font-extralight"
                             style={{
                                 left: x + width / 2,
                                 top: y + height + 20,
                                 transform: "translateX(-50%)",
                             }}>
                             <div className=" flex items-center gap-3 px-4 py-2">
-
                                 <button className="flex items-center gap-2">
                                     <SquareDashedText/> Select Text
                                 </button>
-
                                 <div className="h-5 w-px bg-white/30"/>
-
                                 <button className="flex items-center gap-2">
                                     <Search/> Web Search
                                 </button>
-
                                 <div className="h-5 w-px bg-white/30"/>
-
                                 <button className="flex items-center gap-2">
                                     <Save/> Save
                                 </button>
-
                                 <div className="h-5 w-px bg-white/30"/>
-
                                 <button className="flex items-center gap-2">
                                     <Copy/> Copy
                                 </button>
                             </div>
                         </div>
                     }
-
-
                 </>
             )}
         </div>

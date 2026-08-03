@@ -10,9 +10,16 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "windows": [    ],
+    "windows": [],
     "security": {
-      "csp": null
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$TEMP/*",
+          "/tmp/*"
+        ]
+      }
     }
   },
   "bundle": {
@@ -27,4 +34,3 @@
     ]
   }
 }
-
