@@ -18,6 +18,7 @@
         "scope": [
           "$TEMP/*",
           "/tmp/circle_search_capture.png",
+ "C:/Windows/Temp/*",
           "$XDG_DATA_HOME/descshot/*",
           "$XDG_DATA_HOME/*"
         ]

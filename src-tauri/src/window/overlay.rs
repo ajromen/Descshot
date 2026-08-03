@@ -26,13 +26,11 @@ pub fn show_overlay(app: tauri::AppHandle) {
 }
 
 
-/// Windows specific aditional settings
-#[cfg(target_os = "windows")]
 #[cfg(target_os = "windows")]
 fn fullscreen_window(window: &tauri::WebviewWindow) {
     if let Ok(Some(monitor)) = window.current_monitor() {
 
-        let size = monitor.size();
+        let size = monitor.size().clone();
 
         window
             .set_position(
@@ -93,7 +91,7 @@ pub fn create_overlay(app: tauri::AppHandle) {
         window.set_always_on_top(true).unwrap();
         window.set_focus().unwrap();
 
-        fullscreen_window(window);
+        fullscreen_window(&window);
     }
 }
 
