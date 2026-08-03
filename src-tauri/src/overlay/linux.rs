@@ -51,7 +51,7 @@ pub fn init_layer_shell(window: &WebviewWindow) {
                 || key == gtk::gdk::keys::constants::q
                 || key == gtk::gdk::keys::constants::c
             {
-                window.close();
+                window.hide();
             }
 
             Propagation::Proceed

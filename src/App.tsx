@@ -1,12 +1,13 @@
-import {resolveTheme} from "@/screenshot/themes/themes.ts";
+import {resolveTheme, UIKit} from "@/screenshot/themes/themes.ts";
 import {useEffect, useState} from "react";
 import {ScreenshotApp} from "@/screenshot/ScreenshotApp.tsx";
 import {invoke} from "@tauri-apps/api/core";
 import {Config} from "../src-tauri/bindings/Config.ts";
 import {initializeSettings, getScreenshotTmp} from "@/screenshot/settings.ts";
+import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 
-export const UI = resolveTheme("material");
-
+export let UI: UIKit;
+UI = resolveTheme("material");
 
 
 export default function App() {
@@ -25,7 +26,20 @@ export default function App() {
             });
 
             setLoaded(true);
+            UI = resolveTheme(cfg.theme)
         });
+
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                restartVariablesAndHide();
+            }
+        };
+
+        window.addEventListener("keydown", onKeyDown);
+
+        return () => {
+            window.removeEventListener("keydown", onKeyDown);
+        };
     }, []);
 
     // if you want to show overlay only when ready
@@ -39,8 +53,15 @@ export default function App() {
         return null;//<div className="h-screen w-screen cursor-wait"/>;
     }
 
+    function restartVariablesAndHide() {
+        invoke("hide_overlay")
+        let store = useResizableBounds()
+        store.setMenuVisibility(false)
+        store.setHidden(true)
+        store.setSize(0, 0)
+    }
 
-    return <ScreenshotApp onComplete={() => {
-    }}/>
+
+    return <ScreenshotApp onComplete={() => restartVariablesAndHide}/>
 
 }
