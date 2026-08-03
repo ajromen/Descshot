@@ -12,11 +12,10 @@ pub fn show_overlay(app: tauri::AppHandle) {
 
         #[cfg(target_os = "windows")]
         {
+            fullscreen_window(&window);
             window.set_always_on_top(true).unwrap();
-            window.set_focus().unwrap();
-
-            fullscreen_window(window);
         }
+
         return;
     }
     //fallback impossible to come to this
@@ -29,14 +28,27 @@ pub fn show_overlay(app: tauri::AppHandle) {
 
 /// Windows specific aditional settings
 #[cfg(target_os = "windows")]
-fn fullscreen_window(window: WebviewWindow) {
+#[cfg(target_os = "windows")]
+fn fullscreen_window(window: &tauri::WebviewWindow) {
     if let Ok(Some(monitor)) = window.current_monitor() {
+
+        let size = monitor.size();
+
         window
-            .set_position(tauri::Position::Physical(*monitor.position()))
+            .set_position(
+                tauri::Position::Physical(
+                    tauri::PhysicalPosition {
+                        x: 0,
+                        y: 0,
+                    }
+                )
+            )
             .unwrap();
 
         window
-            .set_size(tauri::Size::Physical(*monitor.size()))
+            .set_size(
+                tauri::Size::Physical(size)
+            )
             .unwrap();
     }
 }
@@ -79,7 +91,7 @@ pub fn create_overlay(app: tauri::AppHandle) {
     #[cfg(target_os = "windows")]
     {
         window.set_always_on_top(true).unwrap();
-        // window.set_focus().unwrap();
+        window.set_focus().unwrap();
 
         fullscreen_window(window);
     }
