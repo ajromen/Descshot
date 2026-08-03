@@ -2,5 +2,9 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
+    // force wayland
+    #[cfg(target_os = "linux")]
+    std::env::set_var("GDK_BACKEND", "wayland");
+    
     descshot_lib::run()
 }

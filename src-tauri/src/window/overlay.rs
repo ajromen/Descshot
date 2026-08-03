@@ -5,7 +5,7 @@ use tauri::{Manager, WebviewWindowBuilder};
 #[tauri::command]
 pub fn show_overlay(app: tauri::AppHandle) {
     if let Some(window) = app.get_webview_window("overlay") {
-        println!("overlay already exists, showing existing one");
+        // println!("overlay already exists, showing existing one");
 
         window.show().unwrap();
         window.set_focus().unwrap();
@@ -20,7 +20,7 @@ pub fn show_overlay(app: tauri::AppHandle) {
         return;
     }
     //fallback impossible to come to this
-    println!("overlay doesnt exists, creating new one");
+    // println!("overlay doesnt exists, creating new one");
 
     create_overlay(app.clone());
     show_overlay(app);
@@ -50,14 +50,14 @@ pub fn hide_overlay(app: tauri::AppHandle) {
 
 /// Creates but doesnt show the overlay window
 pub fn create_overlay(app: tauri::AppHandle) {
-    println!("create_overlay called");
+    // println!("create_overlay called");
 
     if let Some(_window) = app.get_webview_window("overlay") {
-        println!("overlay already exists");
+        // println!("overlay already exists");
         return;
     }
 
-    println!("creating new overlay");
+    // println!("creating new overlay");
 
     let window = WebviewWindowBuilder::new(
         &app,
@@ -73,6 +73,7 @@ pub fn create_overlay(app: tauri::AppHandle) {
     #[cfg(target_os = "linux")]
     {
         crate::overlay::linux::init_layer_shell(&window);
+        return;
     }
 
     #[cfg(target_os = "windows")]

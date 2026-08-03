@@ -17,7 +17,9 @@
         "enable": true,
         "scope": [
           "$TEMP/*",
-          "/tmp/*"
+          "/tmp/circle_search_capture.png",
+          "$XDG_DATA_HOME/descshot/*",
+          "$XDG_DATA_HOME/*"
         ]
       }
     }

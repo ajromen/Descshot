@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import path from "node:path";
+import path, {resolve} from "node:path";
 import process from "node:process";
 
 const host = process.env.TAURI_DEV_HOST;
@@ -16,6 +16,15 @@ export default defineConfig(() => ({
     },
 
     clearScreen: false,
+
+    build: {
+        rollupOptions: {
+            input: {
+                main: resolve(__dirname, "index.html"),
+                overlay: resolve(__dirname, "overlay.html"),
+            },
+        },
+    },
 
     server: {
         port: 1420,
