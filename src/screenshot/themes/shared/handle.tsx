@@ -51,6 +51,42 @@ export function createHandle(corner: Corner, r: number, w: number): string {
     ].join(" ");
 }
 
-export function getHandleIconPath(corner: Corner,r: number,w: number): string {
+export function getHandleIconPath(corner: Corner, r: number, w: number): string {
     return useMemo(() => createHandle(corner, r, w), [corner, r, w]);
+}
+
+export function HandleIcon({corner, r, w, size, show}: { corner: Corner; r: number; w: number; size: number; show: boolean }) {
+    if (!show) return null;
+    const d = getHandleIconPath(corner, r, w);
+    return (
+        <div style={{width: size, height: size}}>
+            <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size}>
+                <path d={d} fill="rgba(255,255,255,0.50)" strokeLinecap="round"/>
+            </svg>
+        </div>
+    );
+}
+
+
+export interface resizeHandleStylesType {
+    topLeft: {
+        transform: string
+        width: string
+        height: string
+    }
+    topRight: {
+        transform: string
+        width: string
+        height: string
+    }
+    bottomLeft: {
+        transform: string
+        width: string
+        height: string
+    }
+    bottomRight: {
+        transform: string
+        width: string
+        height: string
+    }
 }

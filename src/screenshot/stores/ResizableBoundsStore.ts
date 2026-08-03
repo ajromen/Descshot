@@ -23,6 +23,5 @@ export const useResizableBounds = create<ResizableBoundsStore>((set) => ({
     hidden: true,
     setHidden: (hidden) => set({hidden}),
     showMenu: false,
-    setMenuVisibility: (showMenu) => set({showMenu})
-
+    setMenuVisibility: (showMenu) => set({showMenu}),
 }));

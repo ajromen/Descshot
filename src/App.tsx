@@ -1,4 +1,4 @@
-import {resolveTheme, UIKit} from "@/screenshot/themes/themes.ts";
+import {resolveTheme, UIKit} from "@/screenshot/themes/UIKit.ts";
 import {useEffect, useState} from "react";
 import {ScreenshotApp} from "@/screenshot/ScreenshotApp.tsx";
 import {invoke} from "@tauri-apps/api/core";

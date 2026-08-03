@@ -56,11 +56,12 @@ fn fullscreen_window(window: &tauri::WebviewWindow) {
 #[tauri::command]
 pub fn hide_overlay(app: tauri::AppHandle) {
     if let Some(window) = app.get_webview_window("overlay") {
-        window.hide().unwrap();
+        // window.hide().unwrap();
+        window.close().unwrap();//swap when deamon created
     }
 }
 
-/// Creates but doesnt show the overlay window
+/// Creates but doesn't show the overlay window
 pub fn create_overlay(app: tauri::AppHandle) {
     // println!("create_overlay called");
 
@@ -79,8 +80,7 @@ pub fn create_overlay(app: tauri::AppHandle) {
     .transparent(true)
     .decorations(false)
     .visible(false)
-    .build()
-    .expect("failed to create overlay");
+    .build().expect("failed to create overlay");
 
     #[cfg(target_os = "linux")]
     {
