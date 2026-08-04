@@ -1,6 +1,7 @@
 import {Material} from "./variables.ts";
 import {UIKit} from "@/screenshot/themes/UIKit.ts";
 import {Corner, HandleIcon} from "@/screenshot/themes/shared/handle.tsx";
+import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 
 
 const MaterialUI: UIKit = {
@@ -15,7 +16,7 @@ const MaterialUI: UIKit = {
     },
 
     // components
-    Handle: ({corner,show}: { corner: Corner, show: boolean }) => {
+    Handle: ({corner, show}: { corner: Corner, show: boolean }) => {
         return <HandleIcon corner={corner} r={Material.r} w={Material.w} size={Material.handleSize} show={show}/>
     },
     Button: ({onClick, children, disabled}) => (
@@ -23,9 +24,21 @@ const MaterialUI: UIKit = {
             {children}
         </button>
     ),
-    ButtonsContainer: ({children}) => (
-        <>{children}</>
-    )
+    ButtonsContainer: ({children}) => {
+        const {x, y, width, height} = useResizableBounds();
+
+        return <div
+            className="absolute rounded-full bg-white/50  border border-white/30 shadow-xl text-black font-light"
+            style={{
+                left: x + width / 2,
+                top: y + height + 20,
+                transform: "translateX(-50%)",
+            }}>
+            <div className=" flex items-center gap-3 px-4 py-2">
+            {children}
+            </div>
+        </div>
+    }
 };
 
 export default MaterialUI;

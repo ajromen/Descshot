@@ -7,6 +7,7 @@ export interface ButtonProps {
     onClick?: () => void;
     children: ReactNode;
     disabled?: boolean;
+    position: number;
 }
 
 export type HandleType = { "type": "circle" } | { "type": "handle" } | { "type": "none" };
