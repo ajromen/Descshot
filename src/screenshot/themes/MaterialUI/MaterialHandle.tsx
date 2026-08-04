@@ -1,5 +1,6 @@
 import {Corner, HandleIcon} from "@/screenshot/themes/shared/handle.tsx";
 import {Material} from "@/screenshot/themes/MaterialUI/variables.ts";
+import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 
 const edgeCorners: Corner[] = ["top", "right", "bottom", "left"];
 const isEdge = (corner: Corner) => edgeCorners.includes(corner);
@@ -11,6 +12,12 @@ export function MaterialHandle({corner, show}: { corner: Corner, show: boolean }
     if (isEdge(corner)) {
         if (!Material.allAxesResize) return null;
         const vertical = isVertical(corner);
+        if(vertical && useResizableBounds().height<4*Material.r+Material.w*2){
+            return null;
+        }
+        if(!vertical && useResizableBounds().width<4*Material.r+Material.w*2){
+            return null;
+        }
         return (
             <div
                 className="bg-white/50 shadow-md"
@@ -29,8 +36,8 @@ export function MaterialHandle({corner, show}: { corner: Corner, show: boolean }
     if (Material.handleType == "circle")
         return <div className="rounded-full bg-white/50 shadow-md"
                     style={{
-                        width: Material.r+Material.w,
-                        height: Material.r+ Material.w,
+                        width: Material.r + Material.w,
+                        height: Material.r + Material.w,
                     }}/>
     return null;
 }

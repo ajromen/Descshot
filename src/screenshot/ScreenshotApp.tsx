@@ -18,14 +18,15 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
         <OverlayBackground borderRadius={UI.borderRadius}/>
 
         <ResizableSelection Handle={UI.Handle} borderRadius={UI.borderRadius} handleSettings={UI.handleSettings}>
-            <div className="w-full h-full rounded-[20px] border-2 border-white/30"/>
+            <UI.InnerContainer/>
         </ResizableSelection>
 
 
         {showMenu && (
             <UI.ButtonsContainer>
                 {settings?.buttons.map((bc, i, arr) => (
-                    <UI.Button key={bc.title} position={i} icon={bc.icon} isLast={i === arr.length - 1} title={bc.title}/>
+                    <UI.Button key={bc.title} position={i} icon={bc.icon} isLast={i === arr.length - 1}
+                               title={bc.title}/>
                 ))}
             </UI.ButtonsContainer>
         )}

@@ -4,7 +4,7 @@ export namespace Material {
     const w2 = w / 2;
     const r2 = r / 2;
     export const handleSize = r + w + 4;
-    export const handleType: "circle" | "handle" | "none" = "pill"
+    export const handleType: "circle" | "handle" | "none" = "handle"
     export const allAxesResize = true
 
     export const pillLength = r*2 ;

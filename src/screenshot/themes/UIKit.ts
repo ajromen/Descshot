@@ -30,7 +30,8 @@ export interface UIKit {
     borderRadius: number;
     Button: React.FC<ButtonProps>;
     Handle: React.FC<{ corner: Corner, show: boolean }>;
-    ButtonsContainer: React.FC<ButtonsContainerProps>
+    ButtonsContainer: React.FC<ButtonsContainerProps>;
+    InnerContainer: React.FC<{ children?: ReactNode }>
 }
 
 
