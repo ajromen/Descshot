@@ -1,24 +1,22 @@
 import {Material} from "./variables.ts";
 import {UIKit} from "@/screenshot/themes/UIKit.ts";
-import {Corner, HandleIcon} from "@/screenshot/themes/shared/handle.tsx";
 import {MaterialButton} from "@/screenshot/themes/MaterialUI/MaterialButton.tsx";
 import {MaterialButtonsContainer} from "@/screenshot/themes/MaterialUI/MaterialButtonsContainer.tsx";
+import {MaterialHandle} from "@/screenshot/themes/MaterialUI/MaterialHandle.tsx";
+import handleType = Material.handleType;
 
 const MaterialUI: UIKit = {
         borderRadius: Material.r,
         handleSettings: {
-            handleType: {
-                type: "handle"
-            },
+            handleType: handleType,
             handleWidth: Material.w,
             handleSize: Material.handleSize,
-            resizeHandleStyles: Material.resizeHandleStyles
+            resizeHandleStyles: Material.resizeHandleStyles,
+            allAxesResize: Material.allAxesResize
         },
 
         // components
-        Handle: ({corner, show}: { corner: Corner, show: boolean }) => {
-            return <HandleIcon corner={corner} r={Material.r} w={Material.w} size={Material.handleSize} show={show}/>
-        },
+        Handle: MaterialHandle,
         Button: MaterialButton,
         ButtonsContainer: MaterialButtonsContainer
     }

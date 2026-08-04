@@ -56,6 +56,10 @@ export function ResizableSelection({Handle, borderRadius, handleSettings, childr
                 topRight: <Handle corner="topRight" r={r} w={w} size={s} show={handlesFit}/>,
                 bottomLeft: <Handle corner="bottomLeft" r={r} w={w} size={s} show={handlesFit}/>,
                 bottomRight: <Handle corner="bottomRight" r={r} w={w} size={s} show={handlesFit}/>,
+                top: <Handle corner="top" r={r} w={w} size={s} show={handlesFit}/>,
+                right: <Handle corner="right" r={r} w={w} size={s} show={handlesFit}/>,
+                bottom: <Handle corner="bottom" r={r} w={w} size={s} show={handlesFit}/>,
+                left: <Handle corner="left" r={r} w={w} size={s} show={handlesFit}/>
             }}>
             {children}
         </Rnd>}

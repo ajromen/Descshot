@@ -3,7 +3,7 @@ import {MaterialIcon} from "@/screenshot/themes/MaterialUI/MaterialIcon.tsx";
 import {ButtonProps} from "@/screenshot/themes/UIKit.ts";
 
 
-export function MaterialButton({onClick, isLast, disabled, icon, title, position}: ButtonProps) {
+export function MaterialButton({onClick, isLast, icon, title, position}: ButtonProps) {
     let rounding = ""
     if (position == 0) {
         rounding = " rounded-l-[20px]!"

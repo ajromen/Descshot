@@ -5,14 +5,11 @@ import {Corner, resizeHandleStylesType} from "@/screenshot/themes/shared/handle.
 
 export interface ButtonProps {
     onClick?: () => void;
-    disabled?: boolean;
     icon: string;
     isLast: boolean;
     title: string;
     position: number;
 }
-
-export type HandleType = { "type": "circle" } | { "type": "handle" } | { "type": "none" };
 
 
 export interface ButtonsContainerProps {
@@ -21,7 +18,7 @@ export interface ButtonsContainerProps {
 }
 
 export interface HandleSettings {
-    handleType: HandleType,
+    handleType: "circle" | "handle" | "none",
     handleWidth: number,
     handleSize: number,
     resizeHandleStyles: resizeHandleStylesType,
