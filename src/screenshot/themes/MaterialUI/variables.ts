@@ -7,6 +7,8 @@ export namespace Material {
     export const handleType: "circle" | "handle" | "none" = "handle"
     export const allAxesResize = true
 
+    export const menuVertical = false
+
     export const pillLength = r * 2;
     export const pillThickness = w;
 
@@ -67,6 +69,7 @@ export namespace Material {
 
         ...pillHandleStyle
     };
+
 
 
 }

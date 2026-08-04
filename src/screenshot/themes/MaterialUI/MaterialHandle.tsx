@@ -46,7 +46,7 @@ export function MaterialHandle({corner, show}: { corner: Corner, show: boolean }
         }
         return (
             <div
-                className="bg-white/50 shadow-md"
+                className="bg-white shadow-md"
                 style={{
                     width: vertical ? Material.pillThickness : Material.pillLength,
                     height: vertical ? Material.pillLength : Material.pillThickness,
@@ -58,9 +58,9 @@ export function MaterialHandle({corner, show}: { corner: Corner, show: boolean }
 
     if (Material.handleType == "handle")
         return <HandleIcon corner={corner} r={Material.r} w={Material.w} size={Material.handleSize} show={show}
-                           fill="rgba(255,255,255,0.5)"/>
+                           fill="rgba(255,255,255)"/>
     if (Material.handleType == "circle")
-        return <div className="rounded-full bg-white/50 shadow-md"
+        return <div className="rounded-full bg-white shadow-md"
                     style={{
                         width: Material.r + Material.w,
                         height: Material.r + Material.w,

@@ -19,28 +19,28 @@ pub(crate) fn default_theme_for(platform: Platform) -> Theme {
 pub(crate) fn default_buttons() -> Vec<ButtonConfig> {
     vec![
         ButtonConfig {
-            id: "save".into(),
-            title: "Save".into(),
-            icon: "download".into(),
-            action: Action::Save,
-        },
-        ButtonConfig {
             id: "copy".into(),
             title: "Copy".into(),
             icon: "content_copy".into(),
             action: Action::Copy,
         },
         ButtonConfig {
-            id: "ocr".into(),
-            title: "Text".into(),
-            icon: "article".into(),
-            action: Action::Ocr,
+            id: "save".into(),
+            title: "Save".into(),
+            icon: "download".into(),
+            action: Action::Save,
         },
         ButtonConfig {
             id: "search".into(),
             title: "Search".into(),
             icon: "image_search".into(),
             action: Action::WebSearch,
+        },
+        ButtonConfig {
+            id: "ocr".into(),
+            title: "Text".into(),
+            icon: "article".into(),
+            action: Action::Ocr,
         },
     ]
 }

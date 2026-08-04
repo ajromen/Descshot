@@ -13,7 +13,6 @@ export interface ButtonProps {
 
 
 export interface ButtonsContainerProps {
-    vertical?: boolean
     children?: ReactNode
 }
 
@@ -28,6 +27,7 @@ export interface HandleSettings {
 export interface UIKit {
     handleSettings: HandleSettings
     borderRadius: number;
+    menuVertical: boolean;
     Button: React.FC<ButtonProps>;
     Handle: React.FC<{ corner: Corner, show: boolean }>;
     ButtonsContainer: React.FC<ButtonsContainerProps>;

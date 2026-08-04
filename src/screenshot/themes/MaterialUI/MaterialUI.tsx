@@ -8,6 +8,8 @@ import {MaterialInnerContainer} from "@/screenshot/themes/MaterialUI/MaterialInn
 
 const MaterialUI: UIKit = {
         borderRadius: Material.r,
+        menuVertical: Material.menuVertical,
+
         handleSettings: {
             handleType: handleType,
             handleWidth: Material.w,
