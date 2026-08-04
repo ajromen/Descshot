@@ -27,6 +27,10 @@ export function OverlayBackground({borderRadius}: ResizableSelectionProps) {
         <img
             src={settings ? convertFileSrc(settings.screenshot_tmp_location) : ""}
             className="absolute inset-0 w-full h-full object-cover"
+            draggable={false}
+            onDragStart={(e) => e.preventDefault()}
+            onMouseDown={(e) => e.preventDefault()}
+            onContextMenu={(e) => e.preventDefault()}
         />
 
         {!hidden && (<>

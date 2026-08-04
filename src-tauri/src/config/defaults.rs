@@ -21,25 +21,25 @@ pub(crate) fn default_buttons() -> Vec<ButtonConfig> {
         ButtonConfig {
             id: "save".into(),
             title: "Save".into(),
-            icon: "save".into(),
+            icon: "download".into(),
             action: Action::Save,
         },
         ButtonConfig {
             id: "copy".into(),
             title: "Copy".into(),
-            icon: "copy".into(),
+            icon: "content_copy".into(),
             action: Action::Copy,
         },
         ButtonConfig {
             id: "ocr".into(),
-            title: "OCR".into(),
-            icon: "text-recognition".into(),
+            title: "Text".into(),
+            icon: "article".into(),
             action: Action::Ocr,
         },
         ButtonConfig {
             id: "search".into(),
             title: "Search".into(),
-            icon: "search".into(),
+            icon: "image_search".into(),
             action: Action::WebSearch,
         },
     ]

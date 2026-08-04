@@ -5,8 +5,10 @@ import {Corner, resizeHandleStylesType} from "@/screenshot/themes/shared/handle.
 
 export interface ButtonProps {
     onClick?: () => void;
-    children: ReactNode;
     disabled?: boolean;
+    icon: string;
+    isLast: boolean;
+    title: string;
     position: number;
 }
 
