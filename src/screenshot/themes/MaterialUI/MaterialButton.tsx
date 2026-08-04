@@ -22,11 +22,12 @@ const compactMenuVars = {
     "--md-menu-item-leading-icon-size": "20px",
     "--md-menu-item-trailing-icon-size": "20px",
 } as React.CSSProperties;
-export function MaterialButton({onClick, isLast, icon, title, position}: ButtonProps) {
+
+export function MaterialButton({onAction, isLast, icon, title, action, position}: ButtonProps) {
 
     if (Material.menuVertical) {
         return <Menu style={compactMenuVars}>
-            <MenuItem onAction={onClick} textValue={title}>
+            <MenuItem onClick={() => onAction(action)} textValue={title}>
                 <MaterialIcon name={icon}/>
                 {title}
             </MenuItem>
@@ -40,7 +41,8 @@ export function MaterialButton({onClick, isLast, icon, title, position}: ButtonP
     if (isLast) {
         rounding += " rounded-r-[20px]!"
     }
-    return <Button onClick={onClick} variant="filled" color="secondary" className={"rounded-[8px]! " + rounding}>
+    return <Button onClick={() => onAction(action)} variant="filled" color="secondary"
+                   className={"rounded-[8px]! " + rounding}>
         <MaterialIcon name={icon}/>
         {title}
     </Button>

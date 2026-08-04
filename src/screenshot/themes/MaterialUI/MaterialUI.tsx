@@ -5,6 +5,7 @@ import {MaterialButtonsContainer} from "@/screenshot/themes/MaterialUI/MaterialB
 import {MaterialHandle} from "@/screenshot/themes/MaterialUI/MaterialHandle.tsx";
 import handleType = Material.handleType;
 import {MaterialInnerContainer} from "@/screenshot/themes/MaterialUI/MaterialInnerContainer.tsx";
+import {Action} from "../../../../src-tauri/bindings/Action.ts";
 
 const MaterialUI: UIKit = {
         borderRadius: Material.r,

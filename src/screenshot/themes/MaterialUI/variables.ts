@@ -5,7 +5,7 @@ export namespace Material {
     const r2 = r / 2;
     export const handleSize = r + w + 4;
     export const handleType: "circle" | "handle" | "none" = "handle"
-    export const allAxesResize = true
+    export const allAxesResize = false
 
     export const menuVertical = true
 

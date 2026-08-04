@@ -1,10 +1,11 @@
 pub mod action;
 pub mod button_config;
 pub mod color_mode;
+pub mod commands;
 mod defaults;
 pub mod platform;
 pub mod theme;
-pub mod commands;
+pub mod themes;
 
 use crate::config::button_config::ButtonConfig;
 use crate::config::color_mode::ColorMode;
@@ -28,13 +29,14 @@ pub struct Config {
     pub border_radius: i8,
     pub show_animations: bool,
     pub onboarding_complete: bool,
+    pub screenshot_save_path: String,
 }
 
 impl Config {
     /// Returns a tuple (Config, is_new_config)
     /// If config already exists (Config, false)
     fn load_or_init() -> Result<Config, std::io::Error> {
-        let path = Self::get_default_save_path().join(defaults::CONFIG_FILE_NAME);
+        let path = Self::get_default_config_path().join(defaults::CONFIG_FILE_NAME);
         let first_run = !path.exists();
 
         if first_run {
@@ -51,21 +53,21 @@ impl Config {
     }
 
     pub fn save(&self) -> Result<(), std::io::Error> {
-        let dir = Self::get_default_save_path();
+        let dir = Self::get_default_config_path();
         std::fs::create_dir_all(&dir)?;
         let file = File::create(dir.join(defaults::CONFIG_FILE_NAME))?;
         let writer = BufWriter::new(file);
         serde_json::to_writer_pretty(writer, &self).map_err(|err| err.into())
     }
 
-    fn get_default_save_path() -> PathBuf {
+    fn get_default_config_path() -> PathBuf {
         match Platform::detect() {
             // %APPDATA%\descshot
             Platform::Windows => PathBuf::from(
                 env::var("APPDATA")
                     .unwrap_or_else(|_| String::from(r"C:\Users\Default\AppData\Roaming")),
             )
-                .join(defaults::APP_NAME),
+            .join(defaults::APP_NAME),
 
             // ~/Library/Preferences/descshot
             Platform::Macos => {
@@ -82,9 +84,7 @@ impl Config {
                     PathBuf::from(config_home).join(defaults::APP_NAME)
                 } else {
                     let home = env::var("HOME").expect("HOME environment variable not set");
-                    PathBuf::from(home)
-                        .join(".config")
-                        .join(defaults::APP_NAME)
+                    PathBuf::from(home).join(".config").join(defaults::APP_NAME)
                 }
             }
         }

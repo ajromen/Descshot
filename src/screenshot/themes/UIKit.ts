@@ -1,10 +1,12 @@
 import React, {ReactNode} from "react";
 import MaterialUI from "@/screenshot/themes/MaterialUI/MaterialUI.tsx";
 import {Corner, resizeHandleStylesType} from "@/screenshot/themes/shared/handle.tsx";
+import {Action} from "../../../src-tauri/bindings/Action.ts";
 
 
 export interface ButtonProps {
-    onClick?: () => void;
+    onAction: (action: Action) => void;
+    action: Action,
     icon: string;
     isLast: boolean;
     title: string;
@@ -28,6 +30,7 @@ export interface UIKit {
     handleSettings: HandleSettings
     borderRadius: number;
     menuVertical: boolean;
+
     Button: React.FC<ButtonProps>;
     Handle: React.FC<{ corner: Corner, show: boolean }>;
     ButtonsContainer: React.FC<ButtonsContainerProps>;

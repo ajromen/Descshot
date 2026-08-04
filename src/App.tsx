@@ -12,6 +12,7 @@ UI = resolveTheme("material");
 
 export default function App() {
     const [loaded, setLoaded] = useState(false);
+    const boundsStore = useResizableBounds()
 
     useEffect(() => {
         invoke<Config>("get_config").then((cfg) => {
@@ -54,14 +55,13 @@ export default function App() {
     }
 
     function restartVariablesAndHide() {
-        invoke("hide_overlay")
-        let store = useResizableBounds()
-        store.setMenuVisibility(false)
-        store.setHidden(true)
-        store.setSize(0, 0)
+        invoke("hide_overlay");
+        boundsStore.setMenuVisibility(false);
+        boundsStore.setHidden(true);
+        boundsStore.setSize(0, 0);
     }
 
 
-    return <ScreenshotApp onComplete={() => restartVariablesAndHide}/>
+    return <ScreenshotApp onComplete={restartVariablesAndHide}/>
 
 }

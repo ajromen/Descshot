@@ -1,12 +1,11 @@
+mod actions;
 mod config;
 mod image;
 mod overlay;
 mod window;
 
-
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
@@ -16,7 +15,9 @@ pub fn run() {
             window::overlay::hide_overlay,
             window::overlay::set_cursor_crosshair,
             window::setup::show_setup,
-            window::setup::close_setup
+            window::setup::close_setup,
+            actions::commands::copy,
+            actions::commands::save,
         ])
         .setup(|app| {
             config::init().expect("failed to initialize config");

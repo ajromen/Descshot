@@ -4,6 +4,8 @@ import {UI} from "@/App.tsx";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {SelectionCreator} from "@/screenshot/components/SelectionCreator.tsx";
 import {settings} from "@/screenshot/settings.ts";
+import {executeAction} from "@/screenshot/actions";
+import {Action} from "../../src-tauri/bindings/Action.ts";
 
 interface ScreenshotAppProps {
     onComplete: () => void;
@@ -11,7 +13,12 @@ interface ScreenshotAppProps {
 
 // @ts-ignore
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
-    const {showMenu} = useResizableBounds();
+    const {x, y, width, height, showMenu} = useResizableBounds();
+
+    async function runAction(action: Action) {
+        await executeAction(action, {imagePath: settings?.screenshot_tmp_location ?? "", x, y, width, height,});
+        onComplete()
+    }
 
 
     return <SelectionCreator>
@@ -26,7 +33,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             <UI.ButtonsContainer>
                 {settings?.buttons.slice().reverse().map((bc, i, arr) => (
                     <UI.Button key={bc.title} position={i} icon={bc.icon} isLast={i === arr.length - 1}
-                               title={bc.title}/>
+                               title={bc.title} onAction={runAction} action={bc.action}/>
                 ))}
             </UI.ButtonsContainer>
         )}
