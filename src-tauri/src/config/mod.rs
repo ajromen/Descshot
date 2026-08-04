@@ -60,30 +60,30 @@ impl Config {
 
     fn get_default_save_path() -> PathBuf {
         match Platform::detect() {
-            // C:\ProgramData\descshot
+            // %APPDATA%\descshot
             Platform::Windows => PathBuf::from(
-                env::var("ProgramData").unwrap_or_else(|_| String::from(r"C:\ProgramData")),
+                env::var("APPDATA")
+                    .unwrap_or_else(|_| String::from(r"C:\Users\Default\AppData\Roaming")),
             )
-            .join(defaults::APP_NAME),
+                .join(defaults::APP_NAME),
 
-            // ~/Library/Application Support/descshot
+            // ~/Library/Preferences/descshot
             Platform::Macos => {
                 let home = env::var("HOME").expect("HOME environment variable not set");
                 PathBuf::from(home)
                     .join("Library")
-                    .join("Application Support")
+                    .join("Preferences")
                     .join(defaults::APP_NAME)
             }
 
-            // ~/.local/share/descshot (or $XDG_DATA_HOME/descshot)
+            // ~/.config/descshot (or $XDG_CONFIG_HOME/descshot)
             Platform::Linux => {
-                if let Ok(xdg) = env::var("XDG_DATA_HOME") {
-                    PathBuf::from(xdg).join(defaults::APP_NAME)
+                if let Ok(config_home) = env::var("XDG_CONFIG_HOME") {
+                    PathBuf::from(config_home).join(defaults::APP_NAME)
                 } else {
                     let home = env::var("HOME").expect("HOME environment variable not set");
                     PathBuf::from(home)
-                        .join(".local")
-                        .join("share")
+                        .join(".config")
                         .join(defaults::APP_NAME)
                 }
             }

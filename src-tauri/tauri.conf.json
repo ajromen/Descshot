@@ -17,10 +17,16 @@
         "enable": true,
         "scope": [
           "$TEMP/*",
+          "C:/Windows/Temp/*",
+
+          "%APPDATA%/*",
+
+          "~/Library/Preferences/*",
+
           "/tmp/circle_search_capture.png",
- "C:/Windows/Temp/*",
-          "$XDG_DATA_HOME/descshot/*",
-          "$XDG_DATA_HOME/*"
+          "$XDG_DATA_HOME/*",
+          "$XDG_CONFIG_HOME/*",
+          " ~/.config/*"
         ]
       }
     }
