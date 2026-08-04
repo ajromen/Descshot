@@ -24,7 +24,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
 
         {showMenu && (
             <UI.ButtonsContainer>
-                {settings?.buttons.map((bc, i, arr) => (
+                {settings?.buttons.slice().reverse().map((bc, i, arr) => (
                     <UI.Button key={bc.title} position={i} icon={bc.icon} isLast={i === arr.length - 1}
                                title={bc.title}/>
                 ))}

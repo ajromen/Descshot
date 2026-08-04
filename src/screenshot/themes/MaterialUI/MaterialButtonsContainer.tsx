@@ -10,7 +10,8 @@ export function MaterialButtonsContainer({children}: ButtonsContainerProps) {
         const MENU_WIDTH = 120;// could be dynamically calculated
         const fitsRight = x + width + OFFSET + MENU_WIDTH <= window.innerWidth;
         const fitsLeft = x - OFFSET - MENU_WIDTH >= 0;
-        let transform = "translateY(-50%)"
+        let transform = "translateY(-100%)"
+        let top = y + height
 
         let left: number;
         if (fitsRight) {
@@ -21,6 +22,7 @@ export function MaterialButtonsContainer({children}: ButtonsContainerProps) {
         } else {
             left = x + width  - OFFSET;
             transform+=" translateX(-100%)"
+            top-=OFFSET
 
         }
 
@@ -29,7 +31,7 @@ export function MaterialButtonsContainer({children}: ButtonsContainerProps) {
                 className="absolute z-10 rounded-[16px] bg-white"
                 style={{
                     left,
-                    top: y + height / 2,
+                    top: top,
                     transform: transform,
                 }}
             >
