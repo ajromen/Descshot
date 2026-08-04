@@ -7,7 +7,7 @@ export namespace Material {
     export const handleType: "circle" | "handle" | "none" = "handle"
     export const allAxesResize = true
 
-    export const pillLength = r*2 ;
+    export const pillLength = r * 2;
     export const pillThickness = w;
 
     const baseHandleStyle = {
@@ -21,7 +21,7 @@ export namespace Material {
             width: `${pillLength}px`,
             height: `${pillThickness}px`,
             left: "50%",
-            top: `${-pillThickness +2}px`,
+            top: `${-pillThickness + 2}px`,
             transform: "translateX(-50%)",
         },
         bottom: {
@@ -29,7 +29,7 @@ export namespace Material {
             width: `${pillLength}px`,
             height: `${pillThickness}px`,
             left: "50%",
-            bottom: `${-pillThickness +2}px`,
+            bottom: `${-pillThickness + 2}px`,
             transform: "translateX(-50%)",
         },
         left: {
@@ -37,7 +37,7 @@ export namespace Material {
             width: `${pillThickness}px`,
             height: `${pillLength}px`,
             top: "50%",
-            left: `${-pillThickness +2}px`,
+            left: `${-pillThickness + 2}px`,
             transform: "translateY(-50%)",
         },
         right: {
@@ -45,7 +45,7 @@ export namespace Material {
             width: `${pillThickness}px`,
             height: `${pillLength}px`,
             top: "50%",
-            right: `${-pillThickness +2}px`,
+            right: `${-pillThickness + 2}px`,
             transform: "translateY(-50%)",
         },
     }
@@ -61,7 +61,7 @@ export namespace Material {
 
     export const circleResizeHandleStyles = {
         topLeft: {...baseHandleStyle, transform: `translate(${r2 - 5}px, ${r2 - 5}px)`},
-        topRight: {...baseHandleStyle, transform: `translate(${0 }px, ${r2 - 5}px)`},
+        topRight: {...baseHandleStyle, transform: `translate(${0}px, ${r2 - 5}px)`},
         bottomLeft: {...baseHandleStyle, transform: `translate(${r2 - 5}px, ${0}px)`},
         bottomRight: {...baseHandleStyle, transform: `translate(${0}px, ${0}px)`},
 
