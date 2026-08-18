@@ -7,5 +7,6 @@ use ts_rs::TS;
 pub enum HandleType {
     Circle,
     Handle,
+    Pacman,
     None,
 }

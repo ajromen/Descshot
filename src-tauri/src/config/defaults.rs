@@ -91,8 +91,6 @@ pub(crate) fn default_config() -> Config {
         platform,
         buttons: default_buttons(),
         color_mode: ColorMode::get_system_color_mode(),
-        border_radius: 20,
-        show_animations: true,
         onboarding_complete: false,
         screenshot_save_path: "".to_string(),
     }

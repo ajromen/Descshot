@@ -10,13 +10,14 @@ pub struct BaseThemeConfig {
     pub accent_color: String,
     pub wallpaper_path: String,
     pub wallpaper_changed: bool,
-    pub r: i32,
+    pub border_radius: i32,
     pub handle_width: i32,
     pub handle_type: HandleType,
     pub all_axes_resize: bool,
     pub menu_vertical: bool,
     pub pill_length: i32,
     pub pill_thickness: i32,
+    pub show_animations: bool,
 }
 
 use std::path::PathBuf;
@@ -51,13 +52,14 @@ impl MaterialThemeConfig {
                 accent_color: "#f2f2f2".to_string(),
                 wallpaper_path: "".to_string(),
                 wallpaper_changed: false,
-                r: 20,
+                border_radius: 20,
                 handle_width: 8,
                 handle_type: HandleType::Handle,
                 all_axes_resize: false,
                 menu_vertical: false,
                 pill_length: 40,
                 pill_thickness: 8,
+                show_animations: true,
             },
         }
     }
