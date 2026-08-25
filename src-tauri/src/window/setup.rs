@@ -1,4 +1,5 @@
 use tauri::{Manager, WebviewWindowBuilder};
+use crate::overlay;
 
 pub fn create_setup(app: &tauri::AppHandle) {
     let _window =
@@ -23,4 +24,5 @@ pub fn close_setup(app: tauri::AppHandle) {
     if let Some(window) = app.get_webview_window("setup") {
         window.close().unwrap();
     }
+    overlay::capture_screen().expect("Screenshot failed");
 }
