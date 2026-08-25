@@ -4,7 +4,7 @@ import {ActionHandler} from "./types";
 export const copyAction: ActionHandler<{ type: "copy" }> =
     async (_, ctx) => {
         await invoke("copy", {
-            image_path: ctx.imagePath,
+            imagePath: ctx.imagePath,
             x: ctx.x,
             y: ctx.y,
             width: ctx.width,

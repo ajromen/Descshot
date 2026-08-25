@@ -13,8 +13,6 @@ pub fn copy_image(image_path: String, x: i64, y: i64, width: i64, height: i64) -
 
     let rgba = cropped.to_rgba8();
 
-    let rgba = cropped.to_rgba8();
-
     let image_data = ImageData {
         width: rgba.width() as usize,
         height: rgba.height() as usize,

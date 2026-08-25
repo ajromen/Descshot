@@ -1,8 +1,8 @@
 import {Action} from "../../../src-tauri/bindings/Action.ts";
 import {copyAction} from "@/screenshot/actions/copy.ts";
+import { saveAction } from "./save.ts";
 
 
-let saveAction;
 const handlers = {
     copy: copyAction,
     save: saveAction,

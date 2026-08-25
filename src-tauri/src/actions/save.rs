@@ -19,7 +19,7 @@ pub fn save_image(image_path: String, x: i64, y: i64, width: i64, height: i64) -
     std::fs::create_dir_all(&save_dir)?;
 
     let file_name = format!(
-        "Screenshot_{}.png",
+        "descshot_{}.png",
         chrono::Local::now().format("%Y-%m-%d_%H-%M-%S")
     );
 

@@ -92,6 +92,6 @@ pub(crate) fn default_config() -> Config {
         buttons: default_buttons(),
         color_mode: ColorMode::get_system_color_mode(),
         onboarding_complete: false,
-        screenshot_save_path: "".to_string(),
+        screenshot_save_path: default_screenshot_save_path(platform).into_string().unwrap(),
     }
 }
