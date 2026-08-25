@@ -24,7 +24,7 @@ const compactMenuVars = {
 } as React.CSSProperties;
 
 export function MaterialButton({onAction, isLast, icon, title, action, position}: ButtonProps) {
-    
+
     if (Material.menuVertical) {
         return <Menu style={compactMenuVars}>
             <MenuItem onPress={() => onAction(action)} textValue={title}>

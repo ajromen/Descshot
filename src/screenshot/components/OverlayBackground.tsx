@@ -35,10 +35,9 @@ export function OverlayBackground({borderRadius}: ResizableSelectionProps) {
 
         {!hidden && (<>
             {showMenu && <img
-                src={settings ? convertFileSrc(settings.screenshot_tmp_location) : ""}
+                src={settings ? convertFileSrc(settings.screenshot_blurred_tmp_location) : ""}
                 className="absolute inset-0 w-full h-full object-cover"
                 style={{
-                    filter: "blur(4px)",
                     clipPath: getClipPath(x, y, width, height, borderRadius),
                 }}
             />}

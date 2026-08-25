@@ -11,6 +11,7 @@ export interface SettingsContextType {
     show_animations: boolean;
     border_radius: number;
     screenshot_tmp_location: string;
+    screenshot_blurred_tmp_location: string;
 }
 
 export let settings: SettingsContextType | null = null;
@@ -22,9 +23,9 @@ export function initializeSettings(settingsValue: SettingsContextType) {
 export function getScreenshotTmp(platform: Platform) {
     switch (platform) {
         case "windows":
-            return "C:\\Windows\\Temp\\circle_search_capture.png";
+            return "C:\\Windows\\Temp\\";
         case "linux":
         case "macos":
-            return "/tmp/circle_search_capture.png";
+            return "/tmp/";
     }
 }
