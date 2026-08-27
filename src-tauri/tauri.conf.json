@@ -18,11 +18,8 @@
         "scope": [
           "$TEMP/*",
           "C:/Windows/Temp/*",
-
           "%APPDATA%/*",
-
           "~/Library/Preferences/*",
-
           "/tmp/circle_search_capture.png",
           "$XDG_DATA_HOME/*",
           "$XDG_CONFIG_HOME/*",
@@ -40,6 +37,15 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
+    ],
+    "resources": [
+      "models/PP-OCRv6_small_det.mnn",
+      "models/PP-OCRv6_small_rec.mnn",
+      "models/ppocr_keys_v6_small.txt",
+
+      "models/PP-OCRv6_tiny_det.mnn",
+      "models/PP-OCRv6_tiny_rec.mnn",
+      "models/ppocr_keys_v6_tiny.txt"
     ]
   }
 }
