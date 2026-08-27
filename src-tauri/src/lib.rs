@@ -1,7 +1,7 @@
 mod actions;
 mod config;
 mod image;
-mod overlay;
+mod screenshot;
 mod window;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -18,6 +18,7 @@ pub fn run() {
             window::setup::close_setup,
             actions::commands::copy,
             actions::commands::save,
+            actions::commands::ocr,
         ])
         .setup(|app| {
             config::init().expect("failed to initialize config");
@@ -34,9 +35,9 @@ pub fn run() {
 
             if onboarding_complete {
                 window::overlay::create_overlay(app.handle().clone());
-                overlay::capture_screen()?;
+                screenshot::capture_screen()?;
                 window::overlay::show_overlay(app.handle().clone());
-                // window::overlay::set_cursor_crosshair(app.handle().clone(), true);
+                // window::screenshot::set_cursor_crosshair(app.handle().clone(), true);
             } else {
                 window::setup::create_setup(app.handle());
             }

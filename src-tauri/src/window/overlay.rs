@@ -82,7 +82,7 @@ pub fn create_overlay(app: tauri::AppHandle) {
 
     #[cfg(target_os = "linux")]
     {
-        crate::overlay::linux::init_layer_shell(&window);
+        crate::screenshot::linux::init_layer_shell(&window);
         return;
     }
 

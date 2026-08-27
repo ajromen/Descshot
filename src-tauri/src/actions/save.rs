@@ -3,10 +3,10 @@ use std::path::PathBuf;
 
 use crate::config::config;
 
-pub fn save_image(image_path: String, x: i64, y: i64, width: i64, height: i64) -> Result<(), std::io::Error> {
+pub fn save_image(image_path: String, x: u32, y: u32, width: u32, height: u32) -> Result<(), std::io::Error> {
     let img = image::open(&image_path).map_err(|e| Error::new(std::io::ErrorKind::Other, e))?;
 
-    let cropped = img.crop_imm(x as u32, y as u32, width as u32, height as u32);
+    let cropped = img.crop_imm(x,y,width,height);
 
     let save_dir: PathBuf = {
         let cfg = config()
