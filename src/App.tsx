@@ -21,8 +21,6 @@ export default function App() {
                 buttons: cfg.buttons,
                 theme: cfg.theme,
                 color_mode: cfg.color_mode,
-                show_animations: cfg.show_animations,
-                border_radius: cfg.border_radius,
                 screenshot_tmp_location: getScreenshotTmp(cfg.platform)+"circle_search_capture.png",
                 screenshot_blurred_tmp_location: getScreenshotTmp(cfg.platform)+"circle_search_capture_blurred.png",
             });

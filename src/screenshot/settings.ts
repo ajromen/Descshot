@@ -8,8 +8,6 @@ export interface SettingsContextType {
     buttons: ButtonConfig[];
     theme: Theme;
     color_mode: ColorMode;
-    show_animations: boolean;
-    border_radius: number;
     screenshot_tmp_location: string;
     screenshot_blurred_tmp_location: string;
 }

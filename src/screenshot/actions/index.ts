@@ -18,7 +18,7 @@ const handlers = {
     },
 };
 
-export function executeAction(
+export async function executeAction(
     action: Action,
     context: Parameters<typeof copyAction>[1]
 ) {

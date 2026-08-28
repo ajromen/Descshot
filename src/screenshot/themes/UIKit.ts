@@ -19,7 +19,7 @@ export interface ButtonsContainerProps {
 }
 
 export interface HandleSettings {
-    handleType: "circle" | "handle" | "none",
+    handleType: "circle" | "handle" | "pacman" | "none",
     handleWidth: number,
     handleSize: number,
     resizeHandleStyles: resizeHandleStylesType,

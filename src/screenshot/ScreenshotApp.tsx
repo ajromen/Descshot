@@ -16,8 +16,15 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     const {x, y, width, height, showMenu} = useResizableBounds();
 
     async function runAction(action: Action) {
-        await executeAction(action, {imagePath: settings?.screenshot_tmp_location ?? "", x, y, width, height,});
-        onComplete()
+        
+        void executeAction(action, {
+            imagePath: settings?.screenshot_tmp_location ?? "",
+            x,
+            y,
+            width,
+            height,
+        });
+        // onComplete() //  restarts overlay window
     }
 
 
