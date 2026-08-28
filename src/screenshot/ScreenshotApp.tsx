@@ -6,6 +6,7 @@ import {SelectionCreator} from "@/screenshot/components/SelectionCreator.tsx";
 import {settings} from "@/screenshot/settings.ts";
 import {executeAction} from "@/screenshot/actions";
 import {Action} from "../../src-tauri/bindings/Action.ts";
+import {OcrResultsOverlay} from "@/screenshot/components/OcrResultsOverlay.tsx";
 
 interface ScreenshotAppProps {
     onComplete: () => void;
@@ -14,9 +15,8 @@ interface ScreenshotAppProps {
 // @ts-ignore
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     const {x, y, width, height, showMenu} = useResizableBounds();
-
     async function runAction(action: Action) {
-        
+
         void executeAction(action, {
             imagePath: settings?.screenshot_tmp_location ?? "",
             x,
@@ -30,6 +30,8 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
 
     return <SelectionCreator>
         <OverlayBackground borderRadius={UI.borderRadius}/>
+
+        <OcrResultsOverlay/>
 
         <ResizableSelection Handle={UI.Handle} borderRadius={UI.borderRadius} handleSettings={UI.handleSettings}>
             <UI.InnerContainer/>

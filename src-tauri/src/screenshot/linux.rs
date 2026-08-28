@@ -10,53 +10,40 @@ use glib::Propagation;
 #[cfg(target_os = "linux")]
 use gtk_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 
-
 #[cfg(target_os = "linux")]
 pub fn init_layer_shell(window: &WebviewWindow) {
-    let gtk_window = window
-        .gtk_window()
-        .expect("Expected GTK window");
-
+    let gtk_window = window.gtk_window().expect("Expected GTK window");
 
     // MUST happen before the window is shown
     gtk_window.init_layer_shell();
 
-
     gtk_window.set_layer(Layer::Overlay);
-
 
     gtk_window.set_anchor(Edge::Top, true);
     gtk_window.set_anchor(Edge::Bottom, true);
     gtk_window.set_anchor(Edge::Left, true);
     gtk_window.set_anchor(Edge::Right, true);
 
-
     gtk_window.set_exclusive_zone(-1);
 
-
     // This allows keyboard events
-    gtk_window.set_keyboard_mode(
-
-        KeyboardMode::Exclusive
-    );
+    gtk_window.set_keyboard_mode(KeyboardMode::Exclusive);
     gtk_window.set_can_focus(true);
 
+    gtk_window.connect_key_press_event(|window, event| {
+        let key = event.keyval();
+        let state = event.state();
+        let ctrl_pressed = state.contains(gtk::gdk::ModifierType::CONTROL_MASK);
 
-    gtk_window.connect_key_press_event(
-        |window, event| {
-
-            let key = event.keyval();
-
-            if key == gtk::gdk::keys::constants::Escape
+        if !ctrl_pressed
+            && (key == gtk::gdk::keys::constants::Escape
                 || key == gtk::gdk::keys::constants::q
-                || key == gtk::gdk::keys::constants::c
-            {
-                window.hide();
-            }
-
-            Propagation::Proceed
+                || key == gtk::gdk::keys::constants::c)
+        {
+            window.hide();
         }
-    );
+        Propagation::Proceed
+    });
 }
 
 #[cfg(target_os = "linux")]
@@ -79,21 +66,15 @@ fn capture_x11(out_path: &str) -> Result<(), String> {
     use x11rb::protocol::xproto::*;
     use x11rb::rust_connection::RustConnection;
 
-    let (conn, screen_num) = RustConnection::connect(None)
-        .map_err(|e| e.to_string())?;
+    let (conn, screen_num) = RustConnection::connect(None).map_err(|e| e.to_string())?;
     let screen = &conn.setup().roots[screen_num];
 
     let width = screen.width_in_pixels;
     let height = screen.height_in_pixels;
     let root = screen.root;
 
-    let reply = conn.get_image(
-        ImageFormat::Z_PIXMAP,
-        root,
-        0, 0,
-        width, height,
-        u32::MAX,
-    )
+    let reply = conn
+        .get_image(ImageFormat::Z_PIXMAP, root, 0, 0, width, height, u32::MAX)
         .map_err(|e| e.to_string())?
         .reply()
         .map_err(|e| e.to_string())?;
@@ -103,11 +84,17 @@ fn capture_x11(out_path: &str) -> Result<(), String> {
         rgba.push(chunk[2]);
         rgba.push(chunk[1]);
         rgba.push(chunk[0]);
-        rgba.push(255);      
+        rgba.push(255);
     }
 
-    image::save_buffer(out_path, &rgba, width as u32, height as u32, image::ColorType::Rgba8)
-        .map_err(|e| e.to_string())?;
+    image::save_buffer(
+        out_path,
+        &rgba,
+        width as u32,
+        height as u32,
+        image::ColorType::Rgba8,
+    )
+    .map_err(|e| e.to_string())?;
 
     Ok(())
 }

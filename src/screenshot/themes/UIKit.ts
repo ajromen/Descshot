@@ -34,7 +34,8 @@ export interface UIKit {
     Button: React.FC<ButtonProps>;
     Handle: React.FC<{ corner: Corner, show: boolean }>;
     ButtonsContainer: React.FC<ButtonsContainerProps>;
-    InnerContainer: React.FC<{ children?: ReactNode }>
+    InnerContainer: React.FC<{ children?: ReactNode }>;
+    OcrBoxContainer:  React.FC<{ children?: ReactNode }>;
 }
 
 

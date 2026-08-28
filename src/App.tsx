@@ -32,6 +32,7 @@ export default function App() {
         const onKeyDown = (e: KeyboardEvent) => {
             if (e.key === "Escape") {
                 restartVariablesAndHide();
+                return;
             }
         };
 

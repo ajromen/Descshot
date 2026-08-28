@@ -1,12 +1,9 @@
 use tauri::{Manager, WebviewWindowBuilder};
 
-
 /// Shows overlay window / create and shows it if it doesn't exist
 #[tauri::command]
 pub fn show_overlay(app: tauri::AppHandle) {
     if let Some(window) = app.get_webview_window("overlay") {
-        // println!("overlay already exists, showing existing one");
-
         window.show().unwrap();
         window.set_focus().unwrap();
 
@@ -18,36 +15,24 @@ pub fn show_overlay(app: tauri::AppHandle) {
 
         return;
     }
-    //fallback impossible to come to this
-    // println!("overlay doesnt exists, creating new one");
 
     create_overlay(app.clone());
     show_overlay(app);
 }
 
-
 #[cfg(target_os = "windows")]
 fn fullscreen_window(window: &tauri::WebviewWindow) {
     if let Ok(Some(monitor)) = window.current_monitor() {
-
         let size = monitor.size().clone();
 
         window
-            .set_position(
-                tauri::Position::Physical(
-                    tauri::PhysicalPosition {
-                        x: 0,
-                        y: 0,
-                    }
-                )
-            )
+            .set_position(tauri::Position::Physical(tauri::PhysicalPosition {
+                x: 0,
+                y: 0,
+            }))
             .unwrap();
 
-        window
-            .set_size(
-                tauri::Size::Physical(size)
-            )
-            .unwrap();
+        window.set_size(tauri::Size::Physical(size)).unwrap();
     }
 }
 
@@ -55,20 +40,15 @@ fn fullscreen_window(window: &tauri::WebviewWindow) {
 pub fn hide_overlay(app: tauri::AppHandle) {
     if let Some(window) = app.get_webview_window("overlay") {
         // window.hide().unwrap();
-        window.close().unwrap();//swap when deamon created
+        window.close().unwrap(); //swap when deamon created
     }
 }
 
 /// Creates but doesn't show the overlay window
 pub fn create_overlay(app: tauri::AppHandle) {
-    // println!("create_overlay called");
-
     if let Some(_window) = app.get_webview_window("overlay") {
-        // println!("overlay already exists");
         return;
     }
-
-    // println!("creating new overlay");
 
     let window = WebviewWindowBuilder::new(
         &app,
@@ -78,7 +58,8 @@ pub fn create_overlay(app: tauri::AppHandle) {
     .transparent(true)
     .decorations(false)
     .visible(false)
-    .build().expect("failed to create overlay");
+    .build()
+    .expect("failed to create overlay");
 
     #[cfg(target_os = "linux")]
     {

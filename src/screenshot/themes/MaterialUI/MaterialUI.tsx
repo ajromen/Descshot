@@ -5,6 +5,7 @@ import {MaterialButtonsContainer} from "@/screenshot/themes/MaterialUI/MaterialB
 import {MaterialHandle} from "@/screenshot/themes/MaterialUI/MaterialHandle.tsx";
 import handleType = Material.handleType;
 import {MaterialInnerContainer} from "@/screenshot/themes/MaterialUI/MaterialInnerContainer.tsx";
+import {MaterialOcrBoxContainer} from "@/screenshot/themes/MaterialUI/MaterialOcrBoxContainer.tsx";
 
 const MaterialUI: UIKit = {
         borderRadius: Material.r,
@@ -22,7 +23,8 @@ const MaterialUI: UIKit = {
         Handle: MaterialHandle,
         Button: MaterialButton,
         ButtonsContainer: MaterialButtonsContainer,
-        InnerContainer: MaterialInnerContainer
+        InnerContainer: MaterialInnerContainer,
+        OcrBoxContainer: MaterialOcrBoxContainer,
     }
 ;
 
