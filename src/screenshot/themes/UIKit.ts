@@ -31,6 +31,7 @@ export interface UIKit {
     borderRadius: number;
     menuVertical: boolean;
 
+    Toast: React.FC;
     Button: React.FC<ButtonProps>;
     Handle: React.FC<{ corner: Corner, show: boolean }>;
     ButtonsContainer: React.FC<ButtonsContainerProps>;

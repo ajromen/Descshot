@@ -2,6 +2,8 @@ import {MaterialIcon} from "@/screenshot/themes/MaterialUI/MaterialIcon.tsx";
 import {ButtonProps} from "@/screenshot/themes/UIKit.ts";
 import {Material} from "@/screenshot/themes/MaterialUI/variables.ts";
 import {Menu, Button, MenuItem} from "actify"
+import "./MaterialUI.css";
+
 
 
 const compactMenuVars = {

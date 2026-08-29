@@ -10,6 +10,8 @@ const isVertical = (corner: Corner) => corner === "left" || corner === "right";
 export function MaterialHandle({corner, show}: { corner: Corner, show: boolean }) {
     if (!show) return null;
 
+    const handleColor = "var( --md-ref-palette-primary-98)"
+
     const {x, y, width, height} = useResizableBounds()
 
     const touching = {
@@ -46,11 +48,13 @@ export function MaterialHandle({corner, show}: { corner: Corner, show: boolean }
         }
         return (
             <div
-                className="bg-white shadow-md"
+                className=" shadow-md"
                 style={{
                     width: vertical ? Material.pillThickness : Material.pillLength,
                     height: vertical ? Material.pillLength : Material.pillThickness,
                     borderRadius: Material.pillThickness / 2,
+                    backgroundColor: handleColor,
+
                 }}
             />
         );
@@ -58,12 +62,14 @@ export function MaterialHandle({corner, show}: { corner: Corner, show: boolean }
 
     if (Material.handleType == "handle")
         return <HandleIcon corner={corner} r={Material.r} w={Material.w} size={Material.handleSize} show={show}
-                           fill="rgba(255,255,255)"/>
+                           fill={handleColor}/>
     if (Material.handleType == "circle")
-        return <div className="rounded-full bg-white shadow-md"
+        return <div className="rounded-full  shadow-md"
                     style={{
                         width: Material.r + Material.w,
                         height: Material.r + Material.w,
+                        backgroundColor: handleColor,
+
                     }}/>
     return null;
 }

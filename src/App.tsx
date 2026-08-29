@@ -5,6 +5,7 @@ import {invoke} from "@tauri-apps/api/core";
 import {Config} from "../src-tauri/bindings/Config.ts";
 import {initializeSettings, getScreenshotTmp} from "@/screenshot/settings.ts";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
+import {NotificationListener} from "@/NotificationListener.ts";
 
 export let UI: UIKit;
 UI = resolveTheme("material");
@@ -21,12 +22,13 @@ export default function App() {
                 buttons: cfg.buttons,
                 theme: cfg.theme,
                 color_mode: cfg.color_mode,
-                screenshot_tmp_location: getScreenshotTmp(cfg.platform)+"circle_search_capture.png",
-                screenshot_blurred_tmp_location: getScreenshotTmp(cfg.platform)+"circle_search_capture_blurred.png",
+                screenshot_tmp_location: getScreenshotTmp(cfg.platform) + "circle_search_capture.png",
+                screenshot_blurred_tmp_location: getScreenshotTmp(cfg.platform) + "circle_search_capture_blurred.png",
             });
 
             setLoaded(true);
             UI = resolveTheme(cfg.theme)
+
         });
 
         const onKeyDown = (e: KeyboardEvent) => {
@@ -62,6 +64,8 @@ export default function App() {
     }
 
 
-    return <ScreenshotApp onComplete={restartVariablesAndHide}/>
-
+    return (<>
+        <NotificationListener/>
+        <ScreenshotApp onComplete={restartVariablesAndHide}/>
+    </>)
 }

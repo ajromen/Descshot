@@ -6,10 +6,14 @@ import {MaterialHandle} from "@/screenshot/themes/MaterialUI/MaterialHandle.tsx"
 import handleType = Material.handleType;
 import {MaterialInnerContainer} from "@/screenshot/themes/MaterialUI/MaterialInnerContainer.tsx";
 import {MaterialOcrBoxContainer} from "@/screenshot/themes/MaterialUI/MaterialOcrBoxContainer.tsx";
+import {MaterialToast} from "@/screenshot/themes/MaterialUI/MaterialToast.tsx";
+import "./MaterialUI.css";
+
 
 const MaterialUI: UIKit = {
         borderRadius: Material.r,
         menuVertical: Material.menuVertical,
+
 
         handleSettings: {
             handleType: handleType,
@@ -20,6 +24,7 @@ const MaterialUI: UIKit = {
         },
 
         // components
+        Toast: MaterialToast,
         Handle: MaterialHandle,
         Button: MaterialButton,
         ButtonsContainer: MaterialButtonsContainer,

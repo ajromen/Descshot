@@ -15,6 +15,7 @@ interface ScreenshotAppProps {
 // @ts-ignore
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     const {x, y, width, height, showMenu} = useResizableBounds();
+
     async function runAction(action: Action) {
 
         void executeAction(action, {
@@ -28,23 +29,27 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     }
 
 
-    return <SelectionCreator>
-        <OverlayBackground borderRadius={UI.borderRadius}/>
+    return (<>
+        <SelectionCreator>
+            <OverlayBackground borderRadius={UI.borderRadius}/>
 
-        <OcrResultsOverlay/>
+            <OcrResultsOverlay/>
 
-        <ResizableSelection Handle={UI.Handle} borderRadius={UI.borderRadius} handleSettings={UI.handleSettings}>
-            <UI.InnerContainer/>
-        </ResizableSelection>
+            <ResizableSelection Handle={UI.Handle} borderRadius={UI.borderRadius} handleSettings={UI.handleSettings}>
+                <UI.InnerContainer/>
+            </ResizableSelection>
 
 
-        {showMenu && (
-            <UI.ButtonsContainer>
-                {settings?.buttons.slice().reverse().map((bc, i, arr) => (
-                    <UI.Button key={bc.title} position={i} icon={bc.icon} isLast={i === arr.length - 1}
-                               title={bc.title} onAction={runAction} action={bc.action}/>
-                ))}
-            </UI.ButtonsContainer>
-        )}
-    </SelectionCreator>
+            {showMenu && (
+                <UI.ButtonsContainer>
+                    {settings?.buttons.slice().reverse().map((bc, i, arr) => (
+                        <UI.Button key={bc.title} position={i} icon={bc.icon} isLast={i === arr.length - 1}
+                                   title={bc.title} onAction={runAction} action={bc.action}/>
+                    ))}
+                </UI.ButtonsContainer>
+            )}
+        </SelectionCreator>
+        <UI.Toast/>
+    </>)
+
 }
