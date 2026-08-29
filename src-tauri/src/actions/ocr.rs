@@ -91,15 +91,24 @@ pub fn ocr_image(
             .points
             .map(|pts| std::array::from_fn(|i| [pts[i].x + x as f32, pts[i].y + y as f32]));
 
-        let characters: Vec<Character> = item
-            .characters
-            .iter()
-            .map(|ch| Character {
+        let mut characters: Vec<Character> = Vec::with_capacity(item.characters.len());
+
+        if let Some(first) = item.characters.first() { // lib error first char has 5px left padding
+            characters.push(Character {
+                character: first.character,
+                confidence: first.confidence,
+                points: Some(first.points.map(|p| [p.x + x as f32 + 5.0, p.y + y as f32])),
+            });
+        }
+
+        for i in 1..item.characters.len() {
+            let ch = &item.characters[i];
+            characters.push(Character {
                 character: ch.character,
                 confidence: ch.confidence,
                 points: Some(ch.points.map(|p| [p.x + x as f32, p.y + y as f32])),
-            })
-            .collect();
+            });
+        }
 
         let result = OcrResult {
             text: item.text,
