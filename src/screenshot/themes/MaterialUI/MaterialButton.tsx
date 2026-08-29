@@ -2,8 +2,6 @@ import {MaterialIcon} from "@/screenshot/themes/MaterialUI/MaterialIcon.tsx";
 import {ButtonProps} from "@/screenshot/themes/UIKit.ts";
 import {Material} from "@/screenshot/themes/MaterialUI/variables.ts";
 import {Menu, Button, MenuItem} from "actify"
-import "./MaterialUI.css";
-
 
 
 const compactMenuVars = {
@@ -31,7 +29,9 @@ export function MaterialButton({onAction, isLast, icon, title, action, position}
         return <Menu style={compactMenuVars}>
             <MenuItem onPress={() => onAction(action)} textValue={title}>
                 <MaterialIcon name={icon}/>
-                {title}
+                <div style={{color: "var(--md-sys-color-on-primary)"}}>
+                    {title}
+                </div>
             </MenuItem>
         </Menu>
     }
@@ -43,7 +43,7 @@ export function MaterialButton({onAction, isLast, icon, title, action, position}
     if (isLast) {
         rounding += " rounded-r-[20px]!"
     }
-    return <Button onPress={() => onAction(action)} variant="filled" color="secondary"
+    return <Button onPress={() => onAction(action)} variant="filled"
                    className={"rounded-[8px]! " + rounding}>
         <MaterialIcon name={icon}/>
         {title}

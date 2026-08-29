@@ -28,11 +28,13 @@ export function MaterialButtonsContainer({children}: ButtonsContainerProps) {
 
         return (
             <div
-                className="absolute z-10 rounded-[16px] bg-white"
+                className="absolute z-10 rounded-[16px]"
                 style={{
                     left,
                     top: top,
                     transform: transform,
+                    backgroundColor: "var(--md-sys-color-primary)",
+                    color: "var(--md-sys-color-on-primary)"
                 }}
             >
                 <div className="">

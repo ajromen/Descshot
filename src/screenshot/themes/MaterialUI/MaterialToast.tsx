@@ -1,4 +1,3 @@
-// MaterialToast.tsx
 import React, {useEffect, useRef} from "react";
 import {SnackbarProvider} from "actify";
 import type {ToastState} from "react-stately";
@@ -11,16 +10,8 @@ export function MaterialToast() {
         return subscribeToast((toast) => {
             if (!toast) return;
             stateRef.current?.add(
-                <span
-                    // style={{
-                    //     color: toast.success
-                    //         ? "var(--md-sys-color-on-secondary-container)"
-                    //         : "var(--md-sys-color-on-error-container)",
-                    // }}
-                >
-                    {toast.message}
-                </span>,
-                {timeout: 4000},
+                <span> {toast.message} </span>,
+                {timeout: 2000},
             );
         });
     }, []);
