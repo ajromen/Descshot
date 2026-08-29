@@ -6,7 +6,7 @@ import {SelectionCreator} from "@/screenshot/components/SelectionCreator.tsx";
 import {settings} from "@/screenshot/settings.ts";
 import {executeAction} from "@/screenshot/actions";
 import {Action} from "../../src-tauri/bindings/Action.ts";
-import {OcrResultsOverlay} from "@/screenshot/components/OcrResultsOverlay.tsx";
+import {OcrResultsOverlay} from "@/screenshot/components/OcrResultsOverlay/OcrResultsOverlay.tsx";
 
 interface ScreenshotAppProps {
     onComplete: () => void;
