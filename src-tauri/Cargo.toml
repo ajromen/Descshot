@@ -33,6 +33,7 @@ chrono = "0.4.45"
 
 ocr-rs = { git = "https://github.com/zibo-chen/rust-paddle-ocr.git", rev = "f838a085c39beb722a315727ec13a90eed496f2c" }
 imageproc = "0.25"
+names = "0.14.0"
 
 
 [target.'cfg(target_os = "linux")'.dependencies]

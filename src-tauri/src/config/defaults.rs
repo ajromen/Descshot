@@ -62,24 +62,32 @@ pub(crate) fn default_buttons() -> Vec<ButtonConfig> {
             title: "Copy".into(),
             icon: "content_copy".into(),
             action: Action::Copy,
+            success_message: "Image successfully copied to clipboard!".into(),
+            fail_message: "Failed to copy image".into(),
         },
         ButtonConfig {
             id: "save".into(),
             title: "Save".into(),
             icon: "download".into(),
             action: Action::Save,
+            success_message: "Image successfully saved at {}!".into(),
+            fail_message: "Failed to save image at {}".into(),
         },
         ButtonConfig {
             id: "search".into(),
             title: "Search".into(),
             icon: "image_search".into(),
             action: Action::WebSearch,
+            success_message: "".into(),
+            fail_message: "Failed to search image.".into(),
         },
         ButtonConfig {
             id: "ocr".into(),
             title: "Text".into(),
             icon: "article".into(),
             action: Action::Ocr,
+            success_message: "Image OCR completed successfully!".into(),
+            fail_message: "OCR failed".into(),
         },
     ]
 }

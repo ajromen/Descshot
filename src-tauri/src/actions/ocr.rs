@@ -1,5 +1,4 @@
-use imageproc::point::Point;
-use ocr_rs::{AlignedOcrResult, DetOptions, OcrCharacter, OcrEngine, OcrEngineConfig};
+use ocr_rs::{  OcrEngine,};
 
 
 use serde::{Deserialize, Serialize};
@@ -41,27 +40,7 @@ pub struct BoundingBox {
     pub points: Option<[[f32; 2]; 4]>,
 }
 
-fn dist(a: Point<f32>, b: Point<f32>) -> f32 {
-    ((a.x - b.x).powi(2) + (a.y - b.y).powi(2)).sqrt()
-}
 
-/// Checks each char quadrilateral and takes median height
-fn estimate_char_height(result: &AlignedOcrResult) -> Option<f32> {
-    if result.characters.is_empty() {
-        return None;
-    }
-    let mut heights: Vec<f32> = result
-        .characters
-        .iter()
-        .map(|ch| {
-            let left = dist(ch.points[0], ch.points[3]);
-            let right = dist(ch.points[1], ch.points[2]);
-            (left + right) / 2.0
-        })
-        .collect();
-    heights.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    Some(heights[heights.len() / 2])
-}
 
 pub fn ocr_image(
     image_path: String,

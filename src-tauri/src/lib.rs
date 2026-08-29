@@ -1,8 +1,8 @@
 mod actions;
 mod config;
-mod image;
 mod screenshot;
 mod window;
+mod events;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
