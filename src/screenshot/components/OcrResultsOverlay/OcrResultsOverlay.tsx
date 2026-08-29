@@ -8,6 +8,7 @@ import {
     SpanEntry
 } from "@/screenshot/components/OcrResultsOverlay/ocrSelection.ts";
 import {quadBounds,} from "./ocrGeometry.ts";
+import {OcrTextBoxes} from "@/screenshot/components/OcrResultsOverlay/OcrTextBoxes.tsx";
 
 export function OcrResultsOverlay() {
     const {showMenu, ocrResults,} = useResizableBounds();
@@ -68,6 +69,9 @@ export function OcrResultsOverlay() {
     }
 
     return (<div ref={containerRef} className="absolute inset-0 pointer-events-none z-20">
+
+            <OcrTextBoxes ocrResults={ocrResults}/>
+
             {ocrResults.map((result, ri) =>
                 result.characters.map((ch, ci) => {
                         if (!ch.points) {
