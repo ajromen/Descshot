@@ -1,7 +1,7 @@
 import {MaterialIcon} from "@/screenshot/themes/MaterialUI/MaterialIcon.tsx";
 import {ButtonProps} from "@/screenshot/themes/UIKit.ts";
-import {Material} from "@/screenshot/themes/MaterialUI/variables.ts";
 import {Menu, Button, MenuItem} from "actify"
+import React from "react";
 
 
 const compactMenuVars = {
@@ -23,9 +23,9 @@ const compactMenuVars = {
     "--md-menu-item-trailing-icon-size": "20px",
 } as React.CSSProperties;
 
-export function MaterialButton({onAction, isLast, icon, title, action, position}: ButtonProps) {
+export function MaterialButton({onAction, isLast, icon, title, action, position, menuVertical}: ButtonProps) {
 
-    if (Material.menuVertical) {
+    if (menuVertical) {
         return <Menu style={compactMenuVars}>
             <MenuItem onPress={() => onAction(action)} textValue={title}>
                 <MaterialIcon name={icon}/>
@@ -44,7 +44,7 @@ export function MaterialButton({onAction, isLast, icon, title, action, position}
         rounding += " rounded-r-[20px]!"
     }
     return <Button onPress={() => onAction(action)} variant="filled"
-                   className={"rounded-[8px]! " + rounding}>
+                   className={"rounded-[8px]! font-light " + rounding}>
         <MaterialIcon name={icon}/>
         {title}
     </Button>

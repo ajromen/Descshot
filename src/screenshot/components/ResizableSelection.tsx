@@ -1,38 +1,23 @@
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {Rnd} from "react-rnd";
-import {Corner} from "@/screenshot/themes/shared/handle.tsx";
 import React, {ReactNode} from "react";
-import {HandleSettings} from "@/screenshot/themes/UIKit.ts";
-
-export interface HandleProps {
-    corner: Corner;
-    r: number;
-    w: number;
-    size: number;
-    show: boolean
-}
+import {HandleSettings, UIHandleProps} from "@/screenshot/themes/UIKit.ts";
 
 interface ResizableSelectionProps {
-    Handle: React.FC<HandleProps>,
+    Handle: React.FC<UIHandleProps>,
     borderRadius: number,
     handleSettings: HandleSettings,
     children: ReactNode
 }
 
-
-export function ResizableSelection({Handle, borderRadius, handleSettings, children,}: ResizableSelectionProps) {
+export function ResizableSelection({Handle, handleSettings, children,}: ResizableSelectionProps) {
     const {
         x, y, setPosition,
         hidden,
         width, height, setSize,
         setMenuVisibility,
     } = useResizableBounds();
-
     const handlesFit = width >= handleSettings.handleSize * 2 - 8 && height >= handleSettings.handleSize * 2 - 8;
-
-    const r = borderRadius;
-    const w = handleSettings.handleWidth;
-    const s = handleSettings.handleSize;
 
     return <>{!hidden &&
         <Rnd
@@ -52,14 +37,14 @@ export function ResizableSelection({Handle, borderRadius, handleSettings, childr
             onDragStop={() => setMenuVisibility(true)}
             resizeHandleStyles={handleSettings.resizeHandleStyles}
             resizeHandleComponent={{
-                topLeft: <Handle corner="topLeft" r={r} w={w} size={s} show={handlesFit}/>,
-                topRight: <Handle corner="topRight" r={r} w={w} size={s} show={handlesFit}/>,
-                bottomLeft: <Handle corner="bottomLeft" r={r} w={w} size={s} show={handlesFit}/>,
-                bottomRight: <Handle corner="bottomRight" r={r} w={w} size={s} show={handlesFit}/>,
-                top: <Handle corner="top" r={r} w={w} size={s} show={handlesFit}/>,
-                right: <Handle corner="right" r={r} w={w} size={s} show={handlesFit}/>,
-                bottom: <Handle corner="bottom" r={r} w={w} size={s} show={handlesFit}/>,
-                left: <Handle corner="left" r={r} w={w} size={s} show={handlesFit}/>
+                topLeft: <Handle corner="topLeft" handleSettings={handleSettings} show={handlesFit}/>,
+                topRight: <Handle corner="topRight" handleSettings={handleSettings} show={handlesFit}/>,
+                bottomLeft: <Handle corner="bottomLeft" handleSettings={handleSettings} show={handlesFit}/>,
+                bottomRight: <Handle corner="bottomRight" handleSettings={handleSettings} show={handlesFit}/>,
+                top: <Handle corner="top" handleSettings={handleSettings} show={handlesFit}/>,
+                right: <Handle corner="right" handleSettings={handleSettings} show={handlesFit}/>,
+                bottom: <Handle corner="bottom" handleSettings={handleSettings} show={handlesFit}/>,
+                left: <Handle corner="left" handleSettings={handleSettings} show={handlesFit}/>
             }}>
             {children}
         </Rnd>}

@@ -19,9 +19,13 @@ pub fn run() {
             actions::commands::copy,
             actions::commands::save,
             actions::commands::ocr,
+            config::themes::get_theme_config,
+            config::themes::load_material_theme,
+            config::themes::save_material_theme,
         ])
         .setup(|app| {
             config::init().expect("failed to initialize config");
+            config::themes::init_theme_config().expect("failed to initialize theme config");
 
             #[cfg(target_os = "macos")]
             {

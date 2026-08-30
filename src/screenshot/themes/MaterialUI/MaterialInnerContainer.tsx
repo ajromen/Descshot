@@ -1,11 +1,12 @@
 import {ReactNode} from "react";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
-import {Material} from "@/screenshot/themes/MaterialUI/variables.ts";
+import {HandleSettings} from "@/screenshot/themes/UIKit.ts";
 
-
-export function MaterialInnerContainer({children}: { children?: ReactNode }) {
+export function MaterialInnerContainer({children, borderRadius, showGuides, handleType}: {
+    children?: ReactNode; borderRadius: number; showGuides: boolean; handleType: HandleSettings["handleType"];
+}) {
     const {width, height, x, y} = useResizableBounds();
-    const borderColor: string = Material.handleType == "none" ?
+    const borderColor: string = handleType == "none" ?
         "var(--md-sys-color-secondary)"
         : "color-mix(in srgb, var(--md-ref-palette-primary-95) 20%, transparent)"
 
@@ -19,12 +20,12 @@ export function MaterialInnerContainer({children}: { children?: ReactNode }) {
                 borderRadius:
                     width === window.innerWidth && height === window.innerHeight
                         ? 0
-                        : Material.r,
+                        : borderRadius,
                 borderColor,
             }}
         >
             {/* Guides */}
-            {Material.showGuides && (<div
+            {showGuides && (<div
                 className="absolute pointer-events-none "
                 style={{
                     left: -x,
@@ -36,12 +37,12 @@ export function MaterialInnerContainer({children}: { children?: ReactNode }) {
 
                 <div
                     className="absolute top-0 bottom-0 border-l border-dashed"
-                    style={{left: x , borderColor: guidesColor}}
+                    style={{left: x, borderColor: guidesColor}}
                 />
 
                 <div
                     className="absolute top-0 bottom-0 border-l border-dashed"
-                    style={{left: x + width,borderColor: guidesColor}}
+                    style={{left: x + width, borderColor: guidesColor}}
                 />
 
                 <div
@@ -51,7 +52,7 @@ export function MaterialInnerContainer({children}: { children?: ReactNode }) {
 
                 <div
                     className="absolute left-0 right-0 border-t border-dashed"
-                    style={{top: y + height,borderColor: guidesColor}}
+                    style={{top: y + height, borderColor: guidesColor}}
                 />
             </div>)}
 

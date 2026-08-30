@@ -6,6 +6,8 @@ import {Config} from "../src-tauri/bindings/Config.ts";
 import {initializeSettings, getScreenshotTmp} from "@/screenshot/settings.ts";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {NotificationListener} from "@/NotificationListener.ts";
+import {ThemeConfig} from "@/../src-tauri/bindings/ThemeConfig.ts";
+import {buildTheme} from "@/screenshot/themes/ThemeProvider.tsx";
 
 export let UI: UIKit;
 UI = resolveTheme("material");
@@ -26,8 +28,13 @@ export default function App() {
                 screenshot_blurred_tmp_location: getScreenshotTmp(cfg.platform) + "circle_search_capture_blurred.png",
             });
 
-            setLoaded(true);
-            UI = resolveTheme(cfg.theme)
+            invoke<ThemeConfig>("get_theme_config").then((themeCfg) => {
+                UI = buildTheme(themeCfg);
+                setLoaded(true);
+            });
+
+            // setLoaded(true);
+            // UI = resolveTheme(cfg.theme)
 
         });
 
@@ -64,8 +71,8 @@ export default function App() {
     }
 
 
-    return (<>
+    return (<div>
         <NotificationListener/>
         <ScreenshotApp onComplete={restartVariablesAndHide}/>
-    </>)
+    </div>)
 }

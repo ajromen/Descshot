@@ -58,7 +58,7 @@ impl Config {
         serde_json::to_writer_pretty(writer, &self).map_err(|err| err.into())
     }
 
-    fn get_default_config_path() -> PathBuf {
+    pub fn get_default_config_path() -> PathBuf {
         match Platform::detect() {
             // %APPDATA%\descshot
             Platform::Windows => PathBuf::from(

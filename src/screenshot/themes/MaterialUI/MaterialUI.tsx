@@ -1,36 +1,97 @@
-import {Material} from "./variables.ts";
-import {UIKit} from "@/screenshot/themes/UIKit.ts";
+import {HandleSettings, UIKit} from "@/screenshot/themes/UIKit.ts";
 import {MaterialButton} from "@/screenshot/themes/MaterialUI/MaterialButton.tsx";
 import {MaterialButtonsContainer} from "@/screenshot/themes/MaterialUI/MaterialButtonsContainer.tsx";
 import {MaterialHandle} from "@/screenshot/themes/MaterialUI/MaterialHandle.tsx";
-import handleType = Material.handleType;
 import {MaterialInnerContainer} from "@/screenshot/themes/MaterialUI/MaterialInnerContainer.tsx";
 import {MaterialOcrBoxContainer} from "@/screenshot/themes/MaterialUI/MaterialOcrBoxContainer.tsx";
 import {MaterialToast} from "@/screenshot/themes/MaterialUI/MaterialToast.tsx";
 import "./MaterialUI.css";
+import {MaterialThemeConfig} from "../../../../src-tauri/bindings/MaterialThemeConfig.ts";
+
+const MaterialUI = {
+    Toast: MaterialToast,
+    Handle: MaterialHandle,
+    Button: MaterialButton,
+    ButtonsContainer: MaterialButtonsContainer,
+    InnerContainer: MaterialInnerContainer,
+    OcrBoxContainer: MaterialOcrBoxContainer,
+};
 
 
-const MaterialUI: UIKit = {
-        borderRadius: Material.r,
-        menuVertical: Material.menuVertical,
+export function buildMaterialTheme(config: MaterialThemeConfig): UIKit {
+    const {borderRadius: r, handleWidth: w, pillLength, pillThickness, showGuides, handleType} = config;
+    const w2 = w / 2;
+    const r2 = r / 2;
+    const handleSize = r + w + 4;
+    const baseHandleStyle = {width: `${handleSize}px`, height: `${handleSize}px`};
 
-
-        handleSettings: {
-            handleType: handleType,
-            handleWidth: Material.w,
-            handleSize: Material.handleSize,
-            resizeHandleStyles: Material.resizeHandleStyles,
-            allAxesResize: Material.allAxesResize
+    const pillHandleStyle = {
+        top: {
+            position: "absolute" as const,
+            width: `${pillLength}px`,
+            height: `${pillThickness}px`,
+            left: "50%",
+            top: `${-pillThickness + 2}px`,
+            transform: "translateX(-50%)"
         },
+        bottom: {
+            position: "absolute" as const,
+            width: `${pillLength}px`,
+            height: `${pillThickness}px`,
+            left: "50%",
+            bottom: `${-pillThickness + 2}px`,
+            transform: "translateX(-50%)"
+        },
+        left: {
+            position: "absolute" as const,
+            width: `${pillThickness}px`,
+            height: `${pillLength}px`,
+            top: "50%",
+            left: `${-pillThickness + 2}px`,
+            transform: "translateY(-50%)"
+        },
+        right: {
+            position: "absolute" as const,
+            width: `${pillThickness}px`,
+            height: `${pillLength}px`,
+            top: "50%",
+            right: `${-pillThickness + 2}px`,
+            transform: "translateY(-50%)"
+        },
+    };
 
-        // components
-        Toast: MaterialToast,
-        Handle: MaterialHandle,
-        Button: MaterialButton,
-        ButtonsContainer: MaterialButtonsContainer,
-        InnerContainer: MaterialInnerContainer,
-        OcrBoxContainer: MaterialOcrBoxContainer,
-    }
-;
+    const pillResizeHandleStyles = {
+        topLeft: {...baseHandleStyle, transform: `translate(${w2}px, ${w2}px)`},
+        topRight: {...baseHandleStyle, transform: `translate(-${w2}px, ${w2}px)`},
+        bottomLeft: {...baseHandleStyle, transform: `translate(${w2}px, -${w2}px)`},
+        bottomRight: {...baseHandleStyle, transform: `translate(-${w2}px, -${w2}px)`},
+        ...pillHandleStyle,
+    };
 
-export default MaterialUI;
+    const circleResizeHandleStyles = {
+        topLeft: {...baseHandleStyle, transform: `translate(${r2 - 5}px, ${r2 - 5}px)`},
+        topRight: {...baseHandleStyle, transform: `translate(0px, ${r2 - 5}px)`},
+        bottomLeft: {...baseHandleStyle, transform: `translate(${r2 - 5}px, 0px)`},
+        bottomRight: {...baseHandleStyle, transform: `translate(0px, 0px)`},
+        ...pillHandleStyle,
+    };
+
+    const handleSettings: HandleSettings = {
+        handleType,
+        r,
+        w,
+        handleSize,
+        pillLength,
+        pillThickness,
+        resizeHandleStyles: handleType === "circle" ? circleResizeHandleStyles : pillResizeHandleStyles,
+        allAxesResize: config.allAxesResize,
+    };
+
+    return {
+        ...MaterialUI,
+        showGuides,
+        handleSettings,
+        borderRadius: r,
+        menuVertical: config.menuVertical,
+    };
+}

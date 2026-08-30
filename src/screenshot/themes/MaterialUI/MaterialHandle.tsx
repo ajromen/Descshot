@@ -1,18 +1,18 @@
 import {Corner, HandleIcon} from "@/screenshot/themes/shared/handle.tsx";
-import {Material} from "@/screenshot/themes/MaterialUI/variables.ts";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
+import {UIHandleProps} from "@/screenshot/themes/UIKit.ts";
 
 const edgeCorners: Corner[] = ["top", "right", "bottom", "left"];
 const isEdge = (corner: Corner) => edgeCorners.includes(corner);
 const isVertical = (corner: Corner) => corner === "left" || corner === "right";
 
 
-export function MaterialHandle({corner, show}: { corner: Corner, show: boolean }) {
+export function MaterialHandle({corner, show, handleSettings}: UIHandleProps) {
     if (!show) return null;
-    if (Material.handleType == "none") return null;
+    if (handleSettings.handleType == "none") return null;
 
 
-    const handleColor = "var( --md-ref-palette-primary-98)"
+    const handleColor = "var(--md-sys-color-secondary)"
 
     const {x, y, width, height} = useResizableBounds()
 
@@ -40,21 +40,21 @@ export function MaterialHandle({corner, show}: { corner: Corner, show: boolean }
     }
 
     if (isEdge(corner)) {
-        if (!Material.allAxesResize) return null;
+        if (!handleSettings.allAxesResize) return null;
         const vertical = isVertical(corner);
-        if (vertical && width < 4 * Material.r + Material.w * 2) {
+        if (vertical && width < 4 * handleSettings.r + handleSettings.w * 2) {
             return null;
         }
-        if (!vertical && width < 4 * Material.r + Material.w * 2) {
+        if (!vertical && width < 4 * handleSettings.r + handleSettings.w * 2) {
             return null;
         }
         return (
             <div
                 className=" shadow-md"
                 style={{
-                    width: vertical ? Material.pillThickness : Material.pillLength,
-                    height: vertical ? Material.pillLength : Material.pillThickness,
-                    borderRadius: Material.pillThickness / 2,
+                    width: vertical ? handleSettings.pillThickness : handleSettings.pillLength,
+                    height: vertical ? handleSettings.pillLength : handleSettings.pillThickness,
+                    borderRadius: handleSettings.pillThickness / 2,
                     backgroundColor: handleColor,
 
                 }}
@@ -62,14 +62,14 @@ export function MaterialHandle({corner, show}: { corner: Corner, show: boolean }
         );
     }
 
-    if (Material.handleType == "handle")
-        return <HandleIcon corner={corner} r={Material.r} w={Material.w} size={Material.handleSize} show={show}
+    if (handleSettings.handleType == "handle")
+        return <HandleIcon corner={corner} r={handleSettings.r} w={handleSettings.w} size={handleSettings.handleSize} show={show}
                            fill={handleColor}/>
-    if (Material.handleType == "circle")
+    if (handleSettings.handleType == "circle")
         return <div className="rounded-full  shadow-md"
                     style={{
-                        width: Material.r + Material.w,
-                        height: Material.r + Material.w,
+                        width: handleSettings.r + handleSettings.w,
+                        height: handleSettings.r + handleSettings.w,
                         backgroundColor: handleColor,
 
                     }}/>

@@ -1,12 +1,11 @@
 import {ButtonsContainerProps} from "@/screenshot/themes/UIKit.ts";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
-import {Material} from "@/screenshot/themes/MaterialUI/variables.ts";
 
-export function MaterialButtonsContainer({children}: ButtonsContainerProps) {
+export function MaterialButtonsContainer({children, menuVertical}: ButtonsContainerProps) {
     const {x, y, width, height} = useResizableBounds();
     const OFFSET = 20;
 
-    if (Material.menuVertical) {
+    if (menuVertical) {
         const MENU_WIDTH = 120;// could be dynamically calculated
         const fitsRight = x + width + OFFSET + MENU_WIDTH <= window.innerWidth;
         const fitsLeft = x - OFFSET - MENU_WIDTH >= 0;

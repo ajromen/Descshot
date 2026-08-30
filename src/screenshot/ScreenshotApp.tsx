@@ -36,18 +36,22 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             <OcrResultsOverlay/>
 
             <ResizableSelection Handle={UI.Handle} borderRadius={UI.borderRadius} handleSettings={UI.handleSettings}>
-                <UI.InnerContainer/>
+                <UI.InnerContainer
+                    borderRadius={UI.borderRadius}
+                    showGuides={UI.showGuides}
+                    handleType={UI.handleSettings.handleType}
+                />
             </ResizableSelection>
-
-
             {showMenu && (
-                <UI.ButtonsContainer>
+                <UI.ButtonsContainer menuVertical={UI.menuVertical}>
                     {settings?.buttons.slice().reverse().map((bc, i, arr) => (
                         <UI.Button key={bc.title} position={i} icon={bc.icon} isLast={i === arr.length - 1}
-                                   title={bc.title} onAction={runAction} action={bc.action}/>
+                                   title={bc.title} onAction={runAction} action={bc.action}
+                                   menuVertical={UI.menuVertical}/>
                     ))}
                 </UI.ButtonsContainer>
             )}
+            
         </SelectionCreator>
         <UI.Toast/>
     </>)
