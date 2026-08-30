@@ -5,15 +5,22 @@ import {Material} from "@/screenshot/themes/MaterialUI/variables.ts";
 
 export function MaterialInnerContainer({children}: { children?: ReactNode }) {
     const {width, height, x, y} = useResizableBounds();
+    const borderColor: string = Material.handleType == "none" ?
+        "var(--md-sys-color-secondary)"
+        : "color-mix(in srgb, var(--md-ref-palette-primary-95) 20%, transparent)"
+
+    const guidesColor: string = "color-mix(in srgb, var(--md-sys-color-secondary) 20%, transparent)"
+
 
     return (
         <div
-            className="relative w-full h-full rounded-[20px] border-2 border-white/30"
+            className="relative w-full h-full rounded-[20px] border-2"
             style={{
                 borderRadius:
                     width === window.innerWidth && height === window.innerHeight
                         ? 0
                         : Material.r,
+                borderColor,
             }}
         >
             {/* Guides */}
@@ -28,23 +35,23 @@ export function MaterialInnerContainer({children}: { children?: ReactNode }) {
             >
 
                 <div
-                    className="absolute top-0 bottom-0 border-l border-dashed border-white/20"
-                    style={{left: x}}
+                    className="absolute top-0 bottom-0 border-l border-dashed"
+                    style={{left: x , borderColor: guidesColor}}
                 />
 
                 <div
-                    className="absolute top-0 bottom-0 border-l border-dashed border-white/20"
-                    style={{left: x + width}}
+                    className="absolute top-0 bottom-0 border-l border-dashed"
+                    style={{left: x + width,borderColor: guidesColor}}
                 />
 
                 <div
-                    className="absolute left-0 right-0 border-t border-dashed border-white/20"
-                    style={{top: y}}
+                    className="absolute left-0 right-0 border-t border-dashed"
+                    style={{top: y, borderColor: guidesColor}}
                 />
 
                 <div
-                    className="absolute left-0 right-0 border-t border-dashed border-white/20"
-                    style={{top: y + height}}
+                    className="absolute left-0 right-0 border-t border-dashed"
+                    style={{top: y + height,borderColor: guidesColor}}
                 />
             </div>)}
 

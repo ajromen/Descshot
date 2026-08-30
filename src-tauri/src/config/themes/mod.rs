@@ -1,6 +1,6 @@
+use crate::config::themes::handle_type::HandleType;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
-use crate::config::themes::handle_type::HandleType;
 
 pub mod handle_type;
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
@@ -15,6 +15,7 @@ pub struct BaseThemeConfig {
     pub handle_type: HandleType,
     pub all_axes_resize: bool,
     pub menu_vertical: bool,
+    pub show_guides: bool,
     pub pill_length: i32,
     pub pill_thickness: i32,
     pub show_animations: bool,
@@ -47,7 +48,7 @@ pub struct MaterialThemeConfig {
 
 impl MaterialThemeConfig {
     pub fn new_default_theme() -> Self {
-        MaterialThemeConfig{
+        MaterialThemeConfig {
             base: BaseThemeConfig {
                 accent_color: "#f2f2f2".to_string(),
                 wallpaper_path: "".to_string(),
@@ -57,6 +58,7 @@ impl MaterialThemeConfig {
                 handle_type: HandleType::Handle,
                 all_axes_resize: false,
                 menu_vertical: false,
+                show_guides: false,
                 pill_length: 40,
                 pill_thickness: 8,
                 show_animations: true,

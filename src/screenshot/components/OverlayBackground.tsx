@@ -42,9 +42,10 @@ export function OverlayBackground({borderRadius}: ResizableSelectionProps) {
                 }}
             />}
 
-            <div className="absolute inset-0 bg-black/30"
+            <div className="absolute inset-0 bg-black/50"
                  style={{
                      clipPath: getClipPath(x, y, width, height, borderRadius),
+                     backgroundColor: "var(--theme-overlay-bg)"
                  }}/>
         </>)}
     </>;

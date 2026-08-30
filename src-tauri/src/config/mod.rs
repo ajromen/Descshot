@@ -26,8 +26,6 @@ pub struct Config {
     pub buttons: Vec<ButtonConfig>,
     pub theme: Theme,
     pub color_mode: ColorMode,
-    // pub border_radius: i8 ///should be theme specific
-    // pub show_animations: bool, should be theme specific
     pub onboarding_complete: bool,
     pub screenshot_save_path: String,
 }

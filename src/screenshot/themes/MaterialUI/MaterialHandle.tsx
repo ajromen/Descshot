@@ -9,6 +9,8 @@ const isVertical = (corner: Corner) => corner === "left" || corner === "right";
 
 export function MaterialHandle({corner, show}: { corner: Corner, show: boolean }) {
     if (!show) return null;
+    if (Material.handleType == "none") return null;
+
 
     const handleColor = "var( --md-ref-palette-primary-98)"
 

@@ -152,3 +152,6 @@ html, body {
 }
 
 
+:root {
+    --theme-overlay-bg: rgb(0 0 0 / 0.5);
+}
