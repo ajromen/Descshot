@@ -4,6 +4,7 @@ use crate::config::action::Action;
 use crate::config::button_config::ButtonConfig;
 use crate::config::color_mode::ColorMode;
 use crate::config::platform::Platform;
+use crate::config::search_engine::SearchEngine;
 use crate::config::theme::Theme;
 use crate::config::Config;
 
@@ -77,8 +78,8 @@ pub(crate) fn default_buttons() -> Vec<ButtonConfig> {
             id: "search".into(),
             title: "Search".into(),
             icon: "image_search".into(),
-            action: Action::WebSearch,
-            success_message: "".into(),
+            action: Action::WebSearch { search_engine: SearchEngine::GoogleLens },
+            success_message: "Image opened successfully in external browser".into(),
             fail_message: "Failed to search image.".into(),
         },
         ButtonConfig {
@@ -88,6 +89,14 @@ pub(crate) fn default_buttons() -> Vec<ButtonConfig> {
             action: Action::Ocr,
             success_message: "Image OCR completed successfully!".into(),
             fail_message: "OCR failed".into(),
+        },
+        ButtonConfig {
+            id: "custom".into(),
+            title: "Open".into(),
+            icon: "brush".into(),
+            action: Action::CustomCommand { command: "open".parse().unwrap() },
+            success_message: "Image action completed".into(),
+            fail_message: "Failed to complete action.".into(),
         },
     ]
 }

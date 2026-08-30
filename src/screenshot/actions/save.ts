@@ -4,6 +4,7 @@ import {ActionHandler} from "./types";
 export const saveAction: ActionHandler<{ type: "save" }> =
     async (_, ctx) => {
         await invoke("save", {
+            id: ctx.id,
             imagePath: ctx.imagePath,
             x: ctx.x,
             y: ctx.y,

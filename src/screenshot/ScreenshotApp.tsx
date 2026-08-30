@@ -16,9 +16,10 @@ interface ScreenshotAppProps {
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     const {x, y, width, height, showMenu} = useResizableBounds();
 
-    async function runAction(action: Action) {
+    async function runAction(action: Action, id: string) {
 
         void executeAction(action, {
+            id,
             imagePath: settings?.screenshot_tmp_location ?? "",
             x,
             y,
@@ -45,13 +46,13 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             {showMenu && (
                 <UI.ButtonsContainer menuVertical={UI.menuVertical}>
                     {settings?.buttons.slice().reverse().map((bc, i, arr) => (
-                        <UI.Button key={bc.title} position={i} icon={bc.icon} isLast={i === arr.length - 1}
+                        <UI.Button key={bc.title} id={bc.id} position={i} icon={bc.icon} isLast={i === arr.length - 1}
                                    title={bc.title} onAction={runAction} action={bc.action}
                                    menuVertical={UI.menuVertical}/>
                     ))}
                 </UI.ButtonsContainer>
             )}
-            
+
         </SelectionCreator>
         <UI.Toast/>
     </>)

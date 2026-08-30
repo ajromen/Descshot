@@ -1,4 +1,5 @@
 use serde::{Deserialize, Serialize};
+use crate::config::search_engine::SearchEngine;
 
 #[derive(Serialize, Deserialize, Debug, ts_rs::TS, Clone)]
 #[ts(export)]
@@ -7,6 +8,6 @@ pub enum Action {
     Copy,
     Ocr,
     Save,
-    WebSearch,
-    CustomCommand { command: String, args: Vec<String> },
+    WebSearch{ search_engine: SearchEngine},
+    CustomCommand { command: String },
 }

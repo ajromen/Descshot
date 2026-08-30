@@ -6,6 +6,7 @@ mod defaults;
 pub mod platform;
 pub mod theme;
 pub mod themes;
+pub mod search_engine;
 
 use crate::config::button_config::ButtonConfig;
 use crate::config::color_mode::ColorMode;

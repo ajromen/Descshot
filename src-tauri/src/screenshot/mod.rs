@@ -5,8 +5,8 @@ pub mod windows;
 
 pub fn capture_screen() -> Result<(), String> {
 
-    let original_path="/tmp/circle_search_capture.png".to_string();
-    let blurred_path= "/tmp/circle_search_capture_blurred.png".to_string();
+    let original_path=std::env::temp_dir().join("circle_search_capture.png");
+    let blurred_path= std::env::temp_dir().join("circle_search_capture_blurred.png");
 
     #[cfg(target_os = "linux")]
     {
@@ -16,8 +16,6 @@ pub fn capture_screen() -> Result<(), String> {
     #[cfg(target_os = "windows")]
     {
         windows::capture_screen()?;
-        original_path = r"C:\Windows\Temp\circle_search_capture.png".to_string();
-        blurred_path = r"C:\Windows\Temp\circle_search_capture_blurred.png".to_string();
     }
 
     #[cfg(target_os = "macos")]

@@ -5,7 +5,8 @@ import { Action } from "../../../src-tauri/bindings/Action.ts";
 import type { MaterialThemeConfig } from "../../../src-tauri/bindings/MaterialThemeConfig.ts";
 
 export interface ButtonProps {
-    onAction: (action: Action) => void;
+    onAction: (action: Action, id: string) => void;
+    id: string;
     action: Action;
     icon: string;
     isLast: boolean;

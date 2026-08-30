@@ -19,6 +19,8 @@ pub fn run() {
             actions::commands::copy,
             actions::commands::save,
             actions::commands::ocr,
+            actions::commands::custom_command,
+            actions::commands::web_search,
             config::themes::get_theme_config,
             config::themes::load_material_theme,
             config::themes::save_material_theme,

@@ -12,6 +12,8 @@ pub enum Notification {
     OcrDone { message: String, success: bool },
     SaveDone { message: String, success: bool },
     CopyDone { message: String, success: bool },
+    CustomCommandDone { message: String, success: bool },
+    WebSearchDone { message: String, success: bool },
 }
 
 pub fn send_notification(app: &tauri::AppHandle, notification: Notification) {

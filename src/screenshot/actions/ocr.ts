@@ -6,6 +6,7 @@ import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 export const ocrAction: ActionHandler<{ type: "ocr" }> =
     async (_, ctx) => {
         const results = await invoke<OcrResult[]>("ocr", {
+            id: ctx.id,
             imagePath: ctx.imagePath,
             x: ctx.x,
             y: ctx.y,

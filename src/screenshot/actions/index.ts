@@ -1,21 +1,17 @@
 import {Action} from "../../../src-tauri/bindings/Action.ts";
 import {copyAction} from "@/screenshot/actions/copy.ts";
-import { saveAction } from "./save.ts";
+import {saveAction} from "./save.ts";
 import {ocrAction} from "@/screenshot/actions/ocr.ts";
+import {webSearchAction} from "@/screenshot/actions/webSearch.ts";
+import {customAction} from "@/screenshot/actions/customAction.ts";
 
 
 const handlers = {
     copy: copyAction,
     save: saveAction,
     ocr: ocrAction,
-
-    web_search: async () => {
-        throw new Error("Web search not implemented");
-    },
-
-    custom_command: async () => {
-        throw new Error("Custom command not implemented");
-    },
+    web_search: webSearchAction,
+    custom_command: customAction,
 };
 
 export async function executeAction(

@@ -1,6 +1,7 @@
 import {Action} from "../../../src-tauri/bindings/Action.ts";
 
 export interface ActionContext {
+    id: string;
     imagePath: string;
     x: number;
     y: number;
