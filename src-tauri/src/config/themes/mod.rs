@@ -6,6 +6,9 @@ use material_colors::{
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
+pub mod css;
+pub mod handle_type;
+
 use std::sync::{OnceLock, RwLock};
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
@@ -18,7 +21,6 @@ pub enum ThemeConfig {
 }
 pub static THEME_CONFIG: OnceLock<RwLock<ThemeConfig>> = OnceLock::new();
 
-pub mod handle_type;
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
@@ -37,21 +39,19 @@ pub struct BaseThemeConfig {
     pub show_animations: bool,
 }
 
+use crate::config::themes::css::{generate_material_css, write_material_css};
 use std::path::PathBuf;
 
 fn theme_config_path(theme_name: &str) -> Result<PathBuf, String> {
-    Ok(crate::config::Config::get_default_config_path()
-        .join(format!("{theme_name}.json")))
+    Ok(crate::config::Config::get_default_config_path().join(format!("{theme_name}.json")))
 }
 #[tauri::command]
 pub fn load_material_theme() -> Result<MaterialThemeConfig, String> {
     let path = theme_config_path("material")?;
 
-    let raw = std::fs::read_to_string(path)
-        .map_err(|e| e.to_string())?;
+    let raw = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
 
-    serde_json::from_str(&raw)
-        .map_err(|e| e.to_string())
+    serde_json::from_str(&raw).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -59,15 +59,12 @@ pub fn save_material_theme(config: MaterialThemeConfig) -> Result<(), String> {
     let path = theme_config_path("material")?;
 
     if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent)
-            .map_err(|e| e.to_string())?;
+        std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
     }
 
-    let json = serde_json::to_string_pretty(&config)
-        .map_err(|e| e.to_string())?;
+    let json = serde_json::to_string_pretty(&config).map_err(|e| e.to_string())?;
 
-    std::fs::write(path, json)
-        .map_err(|e| e.to_string())
+    std::fs::write(path, json).map_err(|e| e.to_string())
 }
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -98,20 +95,25 @@ impl MaterialThemeConfig {
     }
 }
 
-fn regenerate_accent_from_wallpaper(base: &mut BaseThemeConfig) -> Result<(), String> {
+fn regenerate_accent_from_wallpaper(
+    app: &tauri::AppHandle,
+    base: &mut BaseThemeConfig,
+) -> Result<(), String> {
     let bytes = std::fs::read(&base.wallpaper_path).map_err(|e| e.to_string())?;
     let mut data = ImageReader::read(bytes).map_err(|e| e.to_string())?;
     data.resize(128, 128, FilterType::Lanczos3);
-
     let source = ImageReader::extract_color(&data);
     let theme = ThemeBuilder::with_source(source).build();
 
     base.accent_color = theme.schemes.light.primary.to_string();
     base.wallpaper_changed = false;
+
+    let css = generate_material_css(theme);
+    write_material_css(app, &css)?;
+
     Ok(())
 }
-
-pub fn init_theme_config() -> Result<(), String> {
+pub fn init_theme_config(app: tauri::AppHandle) -> Result<(), String> {
     let path = theme_config_path("material")?;
 
     let mut config = if path.exists() {
@@ -125,7 +127,7 @@ pub fn init_theme_config() -> Result<(), String> {
     };
 
     if config.base.wallpaper_changed {
-        regenerate_accent_from_wallpaper(&mut config.base)?;
+        regenerate_accent_from_wallpaper(&app, &mut config.base)?;
         save_material_theme(config.clone())?;
     }
 

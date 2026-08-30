@@ -8,6 +8,7 @@ import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {NotificationListener} from "@/NotificationListener.ts";
 import {ThemeConfig} from "@/../src-tauri/bindings/ThemeConfig.ts";
 import {buildTheme} from "@/screenshot/themes/ThemeProvider.tsx";
+import {loadThemeCss} from "@/screenshot/themes/loadThemeCss.ts";
 
 export let UI: UIKit;
 UI = resolveTheme("material");
@@ -28,8 +29,9 @@ export default function App() {
                 screenshot_blurred_tmp_location: getScreenshotTmp(cfg.platform) + "circle_search_capture_blurred.png",
             });
 
-            invoke<ThemeConfig>("get_theme_config").then((themeCfg) => {
+            invoke<ThemeConfig>("get_theme_config").then(async (themeCfg) => {
                 UI = buildTheme(themeCfg);
+                await loadThemeCss(themeCfg);
                 setLoaded(true);
             });
 

@@ -68,7 +68,7 @@ export function OcrResultsOverlay() {
         return null;
     }
 
-    return (<div ref={containerRef} className="absolute inset-0 pointer-events-none z-20">
+    return (<div ref={containerRef} className="absolute inset-0 pointer-events-none z-5">
 
             <OcrTextBoxes ocrResults={ocrResults}/>
 

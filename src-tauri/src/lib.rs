@@ -1,8 +1,8 @@
 mod actions;
 mod config;
+mod events;
 mod screenshot;
 mod window;
-mod events;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -22,10 +22,12 @@ pub fn run() {
             config::themes::get_theme_config,
             config::themes::load_material_theme,
             config::themes::save_material_theme,
+            config::themes::css::read_theme_css
         ])
         .setup(|app| {
             config::init().expect("failed to initialize config");
-            config::themes::init_theme_config().expect("failed to initialize theme config");
+            config::themes::init_theme_config(app.handle().clone())
+                .expect("failed to initialize theme config");
 
             #[cfg(target_os = "macos")]
             {

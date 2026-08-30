@@ -42,7 +42,7 @@ export function MaterialInnerContainer({children, borderRadius, showGuides, hand
 
                 <div
                     className="absolute top-0 bottom-0 border-l border-dashed"
-                    style={{left: x + width, borderColor: guidesColor}}
+                    style={{left: x + width-5, borderColor: guidesColor}}
                 />
 
                 <div
@@ -52,7 +52,7 @@ export function MaterialInnerContainer({children, borderRadius, showGuides, hand
 
                 <div
                     className="absolute left-0 right-0 border-t border-dashed"
-                    style={{top: y + height, borderColor: guidesColor}}
+                    style={{top: y + height-5, borderColor: guidesColor}}
                 />
             </div>)}
 
