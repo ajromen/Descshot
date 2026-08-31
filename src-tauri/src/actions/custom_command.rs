@@ -18,16 +18,28 @@ pub fn custom_command_image(
 
     let button = get_button_by_id(command_name.clone())?;
 
-    println!("CUSTOM COMMAND ID: {:?}", command_name);
-
     match &button.action {
         Action::CustomCommand { command } => {
-            Command::new(command).arg(&save_path).spawn().map_err(|e| {
-                Error::new(
-                    std::io::ErrorKind::Other,
-                    format!("Failed to execute '{}': {}", command, e),
-                )
-            })?;
+            if which::which(command).is_err() {
+                return Err(Error::new(
+                    std::io::ErrorKind::NotFound,
+                    format!("Command '{}' not found", command),
+                ));
+            }
+
+            Command::new("setsid")
+                .arg(command)
+                .arg(&save_path)
+                .stdin(std::process::Stdio::null())
+                .stdout(std::process::Stdio::null())
+                .stderr(std::process::Stdio::null())
+                .spawn()
+                .map_err(|e| {
+                    Error::new(
+                        std::io::ErrorKind::Other,
+                        format!("Failed to execute '{}': {}", command, e),
+                    )
+                })?;
         }
 
         _ => {

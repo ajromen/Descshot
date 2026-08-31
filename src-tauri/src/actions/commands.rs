@@ -2,41 +2,10 @@ use crate::actions::copy::copy_image;
 use crate::actions::custom_command::custom_command_image;
 use crate::actions::ocr::{ocr_image, OcrResult};
 use crate::actions::save::save_image;
+use crate::actions::send_message;
 use crate::actions::web_search::web_search_image;
-use crate::config::config;
-use crate::events::{send_notification, Notification};
-
-fn get_message_text(id: &str, success: bool) -> String {
-    let config = config().read().unwrap();
-    let button = config
-        .buttons
-        .iter()
-        .find(|button| button.id == id)
-        .expect("Button not found");
-
-    if success {
-        button.success_message.clone()
-    } else {
-        button.fail_message.clone()
-    }
-}
-
-fn send_message(app: &tauri::AppHandle, id: &str, success: bool) {
-    let message = get_message_text(id, success);
-    if message.is_empty() {
-        return;
-    }
-
-    let notification = match id {
-        "save" => Notification::SaveDone { message, success },
-        "copy" => Notification::CopyDone { message, success },
-        "ocr" => Notification::OcrDone { message, success },
-        "custom_command" => Notification::CustomCommandDone { message, success },
-        "web_search" => Notification::WebSearchDone { message, success },
-        _ => return,
-    };
-    send_notification(app, notification);
-}
+use crate::config::action::Action;
+use crate::config::search_engine::SearchEngine;
 
 #[tauri::command]
 pub async fn save(
@@ -55,10 +24,10 @@ pub async fn save(
     .map_err(|e| e.to_string());
 
     if !result.is_ok() {
-        send_message(&app, "save", false);
+        send_message(&app, id.as_str(), Action::Save, false);
         return Err(result.unwrap_err().to_string());
     }
-    send_message(&app, "save", true);
+    send_message(&app, id.as_str(), Action::Save, true);
 
     Ok(())
 }
@@ -80,10 +49,10 @@ pub async fn copy(
     .map_err(|e| e.to_string())?;
 
     if !result.is_ok() {
-        send_message(&app, "copy", false);
+        send_message(&app, id.as_str(), Action::Copy, false);
         return Err(result.unwrap_err().to_string());
     }
-    send_message(&app, "copy", true);
+    send_message(&app, id.as_str(), Action::Copy, true);
 
     Ok(())
 }
@@ -105,10 +74,10 @@ pub async fn ocr(
     .map_err(|e| e.to_string())?;
 
     if !result.is_ok() {
-        send_message(&app, "ocr", false);
+        send_message(&app, id.as_str(), Action::Ocr, false);
         return Err(result.unwrap_err().to_string());
     }
-    send_message(&app, "ocr", true);
+    send_message(&app, id.as_str(), Action::Ocr, true);
 
     Ok(result?)
 }
@@ -123,20 +92,34 @@ pub async fn custom_command(
     width: u32,
     height: u32,
 ) -> Result<(), String> {
+    let id_copy = id.clone();
     let result = tauri::async_runtime::spawn_blocking(move || {
-        custom_command_image(id, image_path, x, y, width, height)
-            .map_err(|e| e.to_string())
+        custom_command_image(id_copy, image_path, x, y, width, height).map_err(|e| e.to_string())
     })
     .await
     .map_err(|e| e.to_string())?;
 
     if !result.is_ok() {
-        send_message(&app, "custom_command", false);
+        send_message(
+            &app,
+            id.as_str(),
+            Action::CustomCommand {
+                command: "".to_string(),
+            },
+            false,
+        );
         return Err(result.unwrap_err().to_string());
     }
-    send_message(&app, "custom_command", true);
+    send_message(
+        &app,
+        id.as_str(),
+        Action::CustomCommand {
+            command: "".to_string(),
+        },
+        true,
+    );
 
-    Ok(result?)
+    Ok(())
 }
 
 #[tauri::command]
@@ -149,17 +132,32 @@ pub async fn web_search(
     width: u32,
     height: u32,
 ) -> Result<(), String> {
+    let id_copy = id.clone();
     let result = tauri::async_runtime::spawn_blocking(move || {
-        web_search_image(id, image_path, x, y, width, height).map_err(|e| e.to_string())
+        web_search_image(id_copy, image_path, x, y, width, height).map_err(|e| e.to_string())
     })
     .await
     .map_err(|e| e.to_string())?;
 
     if !result.is_ok() {
-        send_message(&app, "web_search", false);
+        send_message(
+            &app,
+            id.as_str(),
+            Action::WebSearch {
+                search_engine: SearchEngine::GoogleLens,
+            },
+            false,
+        );
         return Err(result.unwrap_err().to_string());
     }
-    send_message(&app, "web_search", true);
+    send_message(
+        &app,
+        id.as_str(),
+        Action::WebSearch {
+            search_engine: SearchEngine::GoogleLens,
+        },
+        true,
+    );
 
     Ok(())
 }

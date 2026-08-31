@@ -7,6 +7,7 @@ import {settings} from "@/screenshot/settings.ts";
 import {executeAction} from "@/screenshot/actions";
 import {Action} from "../../src-tauri/bindings/Action.ts";
 import {OcrResultsOverlay} from "@/screenshot/components/OcrResultsOverlay/OcrResultsOverlay.tsx";
+import {ButtonConfig} from "../../src-tauri/bindings/ButtonConfig.ts";
 
 interface ScreenshotAppProps {
     onComplete: () => void;
@@ -16,8 +17,8 @@ interface ScreenshotAppProps {
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     const {x, y, width, height, showMenu} = useResizableBounds();
 
-    async function runAction(action: Action, id: string) {
-
+    async function runAction(action: Action, button: ButtonConfig) {
+        let id = button.id;
         void executeAction(action, {
             id,
             imagePath: settings?.screenshot_tmp_location ?? "",
@@ -26,7 +27,10 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             width,
             height,
         });
-        // onComplete() //  restarts overlay window
+
+        // TODO fix closing too soon
+        // if (button.close_on_action_completed)
+        //     onComplete() //  restarts overlay window
     }
 
 
@@ -46,8 +50,8 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             {showMenu && (
                 <UI.ButtonsContainer menuVertical={UI.menuVertical}>
                     {settings?.buttons.slice().reverse().map((bc, i, arr) => (
-                        <UI.Button key={bc.title} id={bc.id} position={i} icon={bc.icon} isLast={i === arr.length - 1}
-                                   title={bc.title} onAction={runAction} action={bc.action}
+                        <UI.Button key={bc.id} buttonConfig={bc} position={i} isLast={i === arr.length - 1}
+                                   onAction={runAction}
                                    menuVertical={UI.menuVertical}/>
                     ))}
                 </UI.ButtonsContainer>

@@ -9,6 +9,7 @@ pub struct ButtonConfig {
     pub title: String,
     pub icon: String,
     pub action: Action,
+    pub close_on_action_completed: bool,
     pub success_message: String,
     pub fail_message: String,
 }

@@ -3,14 +3,12 @@ import { buildMaterialTheme } from "@/screenshot/themes/MaterialUI/MaterialUI.ts
 import { Corner, resizeHandleStylesType } from "@/screenshot/themes/shared/handle.tsx";
 import { Action } from "../../../src-tauri/bindings/Action.ts";
 import type { MaterialThemeConfig } from "../../../src-tauri/bindings/MaterialThemeConfig.ts";
+import {ButtonConfig} from "../../../src-tauri/bindings/ButtonConfig.ts";
 
 export interface ButtonProps {
-    onAction: (action: Action, id: string) => void;
-    id: string;
-    action: Action;
-    icon: string;
+    onAction: (action: Action, buttonConfig: ButtonConfig) => void;
+    buttonConfig: ButtonConfig;
     isLast: boolean;
-    title: string;
     position: number;
     menuVertical: boolean;
 }
