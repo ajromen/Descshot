@@ -35,9 +35,6 @@ export default function App() {
                 setLoaded(true);
             });
 
-            // setLoaded(true);
-            // UI = resolveTheme(cfg.theme)
-
         });
 
         const onKeyDown = (e: KeyboardEvent) => {

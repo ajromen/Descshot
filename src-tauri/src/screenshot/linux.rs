@@ -9,7 +9,9 @@ use glib::Propagation;
 
 #[cfg(target_os = "linux")]
 use gtk_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
-
+use image::{DynamicImage, ImageFormat};
+use libwayshot::WayshotConnection;
+use crate::screenshot::wait_group::handle_save;
 
 #[cfg(target_os = "linux")]
 pub fn init_layer_shell(window: &WebviewWindow) {
@@ -47,26 +49,26 @@ pub fn init_layer_shell(window: &WebviewWindow) {
 }
 
 #[cfg(target_os = "linux")]
-pub(crate) fn capture_screen() -> Result<String, String> {
-    let tmp_path = "/tmp/circle_search_capture.png".to_string();
+pub(crate) fn capture_screen(out_path: &str) -> Result<DynamicImage, String> {
 
     if std::env::var("WAYLAND_DISPLAY").is_ok() {
-        capture_wayland(&tmp_path)?;
-    } else if std::env::var("DISPLAY").is_ok() {
-        capture_x11(&tmp_path)?;
-    } else {
-        return Err("No display server detected".to_string());
+        return capture_wayland(&out_path);
     }
 
-    Ok(tmp_path)
+    if std::env::var("DISPLAY").is_ok() {
+        capture_x11(&out_path)
+    } else {
+        Err("No display server detected".to_string())
+    }
 }
 
-fn capture_x11(out_path: &str) -> Result<(), String> {
+fn capture_x11(out_path: &str) -> Result<DynamicImage, String> {
     use x11rb::connection::Connection;
     use x11rb::protocol::xproto::*;
     use x11rb::rust_connection::RustConnection;
 
     let (conn, screen_num) = RustConnection::connect(None).map_err(|e| e.to_string())?;
+
     let screen = &conn.setup().roots[screen_num];
 
     let width = screen.width_in_pixels;
@@ -88,31 +90,57 @@ fn capture_x11(out_path: &str) -> Result<(), String> {
         dst[3] = 255;
     }
 
-    image::save_buffer(
-        out_path,
-        &rgba,
-        width as u32,
-        height as u32,
-        image::ColorType::Rgba8,
-    )
-    .map_err(|e| e.to_string())?;
+    let image = DynamicImage::ImageRgba8(
+        image::RgbaImage::from_raw(width as u32, height as u32, rgba)
+            .ok_or_else(|| "Failed to create image".to_string())?,
+    );
 
-    Ok(())
-}
+    let image_to_save = image.clone();
+    let out_path = out_path.to_string();
 
-fn capture_wayland(out_path: &str) -> Result<(), String> {
-    // wlroots
-    if let Ok(status) = std::process::Command::new("grim").arg(out_path).status() {
-        if status.success() {
-            return Ok(());
+    let handle = std::thread::spawn(move || {
+        let tmp_path = format!("{out_path}.tmp");
+        if let Err(e) = image_to_save.save_with_format(&tmp_path, image::ImageFormat::Png) {
+            eprintln!("Failed to save X11 screenshot: {e}");
+            return;
         }
-    }
+        if let Err(e) = std::fs::rename(&tmp_path, &out_path) {
+            eprintln!("Failed to finalize screenshot: {e}");
+        }
+    });
+    handle_save(handle);
 
-    // xdg desktop portal
-    capture_portal(out_path)
+    Ok(image)
 }
 
-fn capture_portal(out_path: &str) -> Result<(), String> {
+fn capture_wayland(out_path: &str) -> Result<DynamicImage, String> {
+    match WayshotConnection::new() {
+        Ok(connection) => match connection.screenshot_all(false) {
+            Ok(image_buffer) => {
+                let save_path = out_path.to_string();
+                let image_to_save = image_buffer.clone(); // uses more ram but faster
+
+                let handle =std::thread::spawn(move || {
+                    let tmp_path = format!("{save_path}.tmp");
+                    if let Err(e) = image_to_save.save_with_format(&tmp_path, ImageFormat::Png) {
+                        eprintln!("Failed to save X11 screenshot: {e}");
+                        return;
+                    }
+                    if let Err(e) = std::fs::rename(&tmp_path, &save_path) {
+                        eprintln!("Failed to finalize screenshot: {e}");
+                    }
+                });
+                handle_save(handle);
+
+                Ok(image_buffer)
+            }
+            Err(_) => capture_portal(out_path),
+        },
+        Err(_) => capture_portal(out_path),
+    }
+}
+
+fn capture_portal(out_path: &str) -> Result<DynamicImage, String> {
     use ashpd::desktop::screenshot::Screenshot;
 
     pollster::block_on(async {
@@ -128,11 +156,26 @@ fn capture_portal(out_path: &str) -> Result<(), String> {
         let uri = response.uri().to_string();
         let src_path = uri
             .strip_prefix("file://")
-            .ok_or_else(|| format!("Unexpected URI from portal: {uri}"))?;
+            .ok_or_else(|| format!("Unexpected URI from portal: {uri}"))?
+            .to_string();
 
-        std::fs::copy(src_path, out_path).map_err(|e| e.to_string())?;
-        std::fs::remove_file(src_path).map_err(|e| e.to_string())?;
-        
-        Ok(())
+        let image =
+            image::open(&src_path).map_err(|e| format!("Failed to open portal screenshot: {e}"))?;
+
+        let src_path = src_path;
+        let out_path = out_path.to_string();
+
+        let handle =std::thread::spawn(move || {
+            if let Err(e) = std::fs::copy(&src_path, &out_path) {
+                eprintln!("Failed to copy portal screenshot: {e}");
+            }
+
+            if let Err(e) = std::fs::remove_file(&src_path) {
+                eprintln!("Failed to remove portal screenshot: {e}");
+            }
+        });
+        handle_save(handle);
+
+        Ok(image)
     })
 }

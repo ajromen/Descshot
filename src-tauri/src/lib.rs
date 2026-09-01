@@ -30,10 +30,16 @@ pub fn run() {
             config::themes::css::read_theme_css
         ])
         .setup(|app| {
+            let mut t = Instant::now();
+            let mut lap = |label: &str| {
+                println!("{label}: {:?}", t.elapsed());
+                t = Instant::now();
+            };
 
             config::init().expect("failed to initialize config");
             config::themes::init_theme_config(app.handle().clone())
                 .expect("failed to initialize theme config");
+
 
 
             #[cfg(target_os = "macos")]
@@ -47,13 +53,18 @@ pub fn run() {
             let onboarding_complete = config::config().read().unwrap().onboarding_complete;
 
             if onboarding_complete {
+                lap("start");
                 let handle = thread::spawn(|| {
                     screenshot::capture_screen().unwrap();
                 });
                 window::overlay::create_overlay(app.handle().clone());
+                lap("overlay created");
+
                 window::overlay::show_overlay(app.handle().clone());
+                lap("overlay shown");
 
                 handle.join().unwrap();
+                lap("wait for screenshot");
             } else {
                 window::setup::create_setup(app.handle());
             }

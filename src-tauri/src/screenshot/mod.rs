@@ -2,36 +2,42 @@
 pub mod linux;
 pub mod macos;
 pub mod windows;
+mod wait_group;
 
-use std::fs::File;
-use std::io::BufWriter;
-use std::time::Instant;
-use image::codecs::png::{CompressionType, FilterType, PngEncoder};
-use image::{ImageEncoder, ImageFormat};
+use image::ImageFormat;
 use libblur::{ConvolutionMode, EdgeMode, EdgeMode2D, GaussianBlurParams, ThreadingPolicy};
+use std::time::Instant;
+use crate::screenshot::wait_group::wait_for_pending_saves;
 
 pub fn capture_screen() -> Result<(), String> {
-    let original_path=std::env::temp_dir().join("circle_search_capture.png");
-    let blurred_path= std::env::temp_dir().join("circle_search_capture_blurred.bmp");
+    let original_path = std::env::temp_dir().join("circle_search_capture.png");
+    let blurred_path = std::env::temp_dir().join("circle_search_capture_blurred.bmp");
+
+    // remove block in prod
+    let mut t = Instant::now();
+    let mut lap = |label: &str| {
+        println!("{label}: {:?}", t.elapsed());
+        t = Instant::now();
+    };
+
+    let img;
 
     #[cfg(target_os = "linux")]
     {
-        linux::capture_screen()?;
+        img = linux::capture_screen(original_path.to_str().unwrap())?;
     }
 
     #[cfg(target_os = "windows")]
     {
-        windows::capture_screen()?;
+        img = windows::capture_screen(original_path.to_str().unwrap())?;
     }
 
     #[cfg(target_os = "macos")]
     {
-        macos::capture_screen()?;
+        img = macos::capture_screen(original_path.to_str().unwrap())?;
     }
 
-    let img = image::open(original_path)
-        .map_err(|e| format!("Failed to open captured screenshot: {e}"))?;
-
+    lap("   capture and save");
 
     let blurred = libblur::gaussian_blur_image(
         img,
@@ -40,11 +46,14 @@ pub fn capture_screen() -> Result<(), String> {
         ConvolutionMode::FixedPoint,
         ThreadingPolicy::Adaptive,
     )
-        .ok_or_else(|| "Failed to blur screenshot".to_string())?;
+    .ok_or_else(|| "Failed to blur screenshot".to_string())?;
+    lap("   blur");
 
     blurred
         .save_with_format(&blurred_path, ImageFormat::Bmp)
         .map_err(|e| format!("Failed to save blurred screenshot: {e}"))?;
+    lap("   save");
 
+    wait_for_pending_saves();
     Ok(())
 }

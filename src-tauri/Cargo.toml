@@ -37,6 +37,7 @@ material-colors = { version = "0.4.2", features = ["image"] }
 which = "8.0.6"
 ashpd = { version = "0.13.13", features = ["screenshot"] }
 pollster = "1.0.1"
+libwayshot = "0.9.0"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 gtk-layer-shell = { version = "0.8.2", features = ["v0_6"] }

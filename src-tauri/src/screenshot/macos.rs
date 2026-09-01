@@ -1,20 +1,54 @@
 #[cfg(target_os = "macos")]
 extern "C" {
-    fn capture_screen_macos(out_path: *const std::ffi::c_char) -> std::ffi::c_int;
+    fn capture_screen_macos(
+        out_pixels: *mut *mut u8,
+        out_width: *mut u32,
+        out_height: *mut u32,
+    ) -> std::ffi::c_int;
+
+    fn free_capture_buffer(ptr: *mut u8);
 }
 
 #[cfg(target_os = "macos")]
-pub(crate) fn capture_screen() -> Result<String, String> {
-    use std::ffi::CString;
+pub(crate) fn capture_screen(out_path: &str) -> Result<DynamicImage, String> {
+    let mut pixels: *mut u8 = std::ptr::null_mut();
+    let mut width: u32 = 0;
+    let mut height: u32 = 0;
 
-    let tmp_path = "/tmp/circle_search_capture.png".to_string();
-    let c_path = CString::new(tmp_path.clone()).map_err(|e| e.to_string())?;
+    let result = unsafe { capture_screen_macos(&mut pixels, &mut width, &mut height) };
 
-    let result = unsafe { capture_screen_macos(c_path.as_ptr()) };
-
-    if result == 0 {
-        Ok(tmp_path)
-    } else {
-        Err("macOS screen capture failed".to_string())
+    if result != 0 {
+        return Err("macOS screen capture failed".to_string());
     }
+
+    if pixels.is_null() || width == 0 || height == 0 {
+        return Err("macOS returned an invalid image".to_string());
+    }
+
+    let len = (width as usize)
+        .checked_mul(height as usize)
+        .and_then(|v| v.checked_mul(4))
+        .ok_or_else(|| "Image dimensions overflow".to_string())?;
+
+    let rgba = unsafe { std::slice::from_raw_parts(pixels, len).to_vec() };
+
+    unsafe {
+        free_capture_buffer(pixels);
+    }
+
+    let image = DynamicImage::ImageRgba8(
+        image::RgbaImage::from_raw(width, height, rgba)
+            .ok_or_else(|| "Failed to create image".to_string())?,
+    );
+
+    let image_to_save = image.clone();
+    let out_path = out_path.to_string();
+
+    std::thread::spawn(move || {
+        if let Err(e) = image_to_save.save_with_format(out_path, image::ImageFormat::Png) {
+            eprintln!("Failed to save screenshot: {e}");
+        }
+    });
+
+    Ok(image)
 }
