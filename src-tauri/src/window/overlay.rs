@@ -39,8 +39,7 @@ fn fullscreen_window(window: &tauri::WebviewWindow) {
 #[tauri::command]
 pub fn hide_overlay(app: tauri::AppHandle) {
     if let Some(window) = app.get_webview_window("overlay") {
-        // window.hide().unwrap();
-        window.close().unwrap(); //swap when deamon created
+        window.hide().unwrap();
     }
 }
 

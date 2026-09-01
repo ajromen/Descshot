@@ -2,7 +2,6 @@ use crate::config::button_config::ButtonConfig;
 use crate::config::config;
 use crate::events::{send_notification, Notification};
 use std::io::Error;
-use gtk::subclass::button;
 use crate::config::action::Action;
 
 pub mod commands;

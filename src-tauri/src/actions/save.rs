@@ -1,5 +1,4 @@
 use std::io::Error;
-use std::path::PathBuf;
 
 use crate::config::config;
 

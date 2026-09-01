@@ -1,7 +1,6 @@
 use crate::actions::get_button_by_id;
 use crate::actions::save::save_image;
 use crate::config::action::Action;
-use crate::config::config;
 use std::io::Error;
 use std::process::Command;
 

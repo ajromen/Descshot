@@ -11,7 +11,7 @@ pub fn web_search_image(
     width: u32,
     height: u32,
 ) -> Result<(), std::io::Error> {
-    let saved_path = save_image(image_path, x, y, width, height, true)?;
+    let _saved_path = save_image(image_path, x, y, width, height, true)?;
 
     let button = get_button_by_id(command_name.clone())?;
 

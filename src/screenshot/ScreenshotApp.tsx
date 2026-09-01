@@ -28,9 +28,8 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             height,
         });
 
-        // TODO fix closing too soon
-        // if (button.close_on_action_completed)
-        //     onComplete() //  restarts overlay window
+         if (button.close_on_action_completed)
+             onComplete() //  restarts overlay window
     }
 
 

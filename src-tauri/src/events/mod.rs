@@ -1,4 +1,3 @@
-use gtk::prelude::SocketConnectableExt;
 use serde::Serialize;
 use tauri::Emitter;
 use ts_rs::TS;
