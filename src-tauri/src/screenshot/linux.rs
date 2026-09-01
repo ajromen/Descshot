@@ -100,14 +100,36 @@ fn capture_x11(out_path: &str) -> Result<(), String> {
 }
 
 fn capture_wayland(out_path: &str) -> Result<(), String> {
-    let status = std::process::Command::new("grim")
-        .arg(out_path)
-        .status()
-        .map_err(|_| "grim not found — install it with your package manager".to_string())?;
-
-    if !status.success() {
-        return Err("grim failed to capture screen".to_string());
+    // wlroots
+    if let Ok(status) = std::process::Command::new("grim").arg(out_path).status() {
+        if status.success() {
+            return Ok(());
+        }
     }
 
-    Ok(())
+    // xsd portal
+    capture_portal(out_path)
+}
+
+fn capture_portal(out_path: &str) -> Result<(), String> {
+    use ashpd::desktop::screenshot::Screenshot;
+
+    pollster::block_on(async {
+        let response = Screenshot::request()
+            .interactive(false)
+            .modal(true)
+            .send()
+            .await
+            .map_err(|e| e.to_string())?
+            .response()
+            .map_err(|e| e.to_string())?;
+
+        let uri = response.uri().to_string();
+        let src_path = uri
+            .strip_prefix("file://")
+            .ok_or_else(|| format!("Unexpected URI from portal: {uri}"))?;
+
+        std::fs::copy(src_path, out_path).map_err(|e| e.to_string())?;
+        Ok(())
+    })
 }

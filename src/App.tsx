@@ -26,7 +26,7 @@ export default function App() {
                 theme: cfg.theme,
                 color_mode: cfg.color_mode,
                 screenshot_tmp_location: getScreenshotTmp(cfg.platform) + "circle_search_capture.png",
-                screenshot_blurred_tmp_location: getScreenshotTmp(cfg.platform) + "circle_search_capture_blurred.png",
+                screenshot_blurred_tmp_location: getScreenshotTmp(cfg.platform) + "circle_search_capture_blurred.bmp",
             });
 
             invoke<ThemeConfig>("get_theme_config").then(async (themeCfg) => {
