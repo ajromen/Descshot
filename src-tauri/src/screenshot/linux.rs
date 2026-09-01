@@ -10,24 +10,23 @@ use glib::Propagation;
 #[cfg(target_os = "linux")]
 use gtk_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 
+
 #[cfg(target_os = "linux")]
 pub fn init_layer_shell(window: &WebviewWindow) {
     let gtk_window = window.gtk_window().expect("Expected GTK window");
 
-    // MUST happen before the window is shown
-    gtk_window.init_layer_shell();
+    if gtk_layer_shell::is_supported() {
+        gtk_window.init_layer_shell();
+        gtk_window.set_layer(Layer::Overlay);
+        gtk_window.set_anchor(Edge::Top, true);
+        gtk_window.set_anchor(Edge::Bottom, true);
+        gtk_window.set_anchor(Edge::Left, true);
+        gtk_window.set_anchor(Edge::Right, true);
 
-    gtk_window.set_layer(Layer::Overlay);
+        gtk_window.set_exclusive_zone(-1);
 
-    gtk_window.set_anchor(Edge::Top, true);
-    gtk_window.set_anchor(Edge::Bottom, true);
-    gtk_window.set_anchor(Edge::Left, true);
-    gtk_window.set_anchor(Edge::Right, true);
-
-    gtk_window.set_exclusive_zone(-1);
-
-    // This allows keyboard events
-    gtk_window.set_keyboard_mode(KeyboardMode::Exclusive);
+        gtk_window.set_keyboard_mode(KeyboardMode::Exclusive);
+    }
     gtk_window.set_can_focus(true);
 
     gtk_window.connect_key_press_event(|window, event| {
@@ -42,6 +41,7 @@ pub fn init_layer_shell(window: &WebviewWindow) {
         {
             window.hide();
         }
+
         Propagation::Proceed
     });
 }
@@ -79,12 +79,13 @@ fn capture_x11(out_path: &str) -> Result<(), String> {
         .reply()
         .map_err(|e| e.to_string())?;
 
-    let mut rgba = Vec::with_capacity((width as usize) * (height as usize) * 4);
-    for chunk in reply.data.chunks(4) {
-        rgba.push(chunk[2]);
-        rgba.push(chunk[1]);
-        rgba.push(chunk[0]);
-        rgba.push(255);
+    let mut rgba = vec![0u8; width as usize * height as usize * 4];
+
+    for (src, dst) in reply.data.chunks_exact(4).zip(rgba.chunks_exact_mut(4)) {
+        dst[0] = src[2];
+        dst[1] = src[1];
+        dst[2] = src[0];
+        dst[3] = 255;
     }
 
     image::save_buffer(
@@ -107,7 +108,7 @@ fn capture_wayland(out_path: &str) -> Result<(), String> {
         }
     }
 
-    // xsd portal
+    // xdg desktop portal
     capture_portal(out_path)
 }
 
@@ -130,6 +131,8 @@ fn capture_portal(out_path: &str) -> Result<(), String> {
             .ok_or_else(|| format!("Unexpected URI from portal: {uri}"))?;
 
         std::fs::copy(src_path, out_path).map_err(|e| e.to_string())?;
+        std::fs::remove_file(src_path).map_err(|e| e.to_string())?;
+        
         Ok(())
     })
 }

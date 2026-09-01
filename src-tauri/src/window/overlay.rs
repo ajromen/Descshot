@@ -7,6 +7,10 @@ pub fn show_overlay(app: tauri::AppHandle) {
         window.show().unwrap();
         window.set_focus().unwrap();
 
+        if !gtk_layer_shell::is_supported(){
+            window.set_fullscreen(true).unwrap();
+        }
+
         #[cfg(target_os = "windows")]
         {
             fullscreen_window(&window);

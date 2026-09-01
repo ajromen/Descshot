@@ -1,3 +1,6 @@
+use std::thread;
+use std::time::Instant;
+
 mod actions;
 mod config;
 mod events;
@@ -27,9 +30,11 @@ pub fn run() {
             config::themes::css::read_theme_css
         ])
         .setup(|app| {
+
             config::init().expect("failed to initialize config");
             config::themes::init_theme_config(app.handle().clone())
                 .expect("failed to initialize theme config");
+
 
             #[cfg(target_os = "macos")]
             {
@@ -42,10 +47,13 @@ pub fn run() {
             let onboarding_complete = config::config().read().unwrap().onboarding_complete;
 
             if onboarding_complete {
+                let handle = thread::spawn(|| {
+                    screenshot::capture_screen().unwrap();
+                });
                 window::overlay::create_overlay(app.handle().clone());
-                screenshot::capture_screen()?;
                 window::overlay::show_overlay(app.handle().clone());
-                // window::screenshot::set_cursor_crosshair(app.handle().clone(), true);
+
+                handle.join().unwrap();
             } else {
                 window::setup::create_setup(app.handle());
             }
@@ -55,3 +63,4 @@ pub fn run() {
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
+
