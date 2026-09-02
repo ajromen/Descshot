@@ -19,6 +19,7 @@ export function ResizableSelection({Handle, handleSettings, children,}: Resizabl
     } = useResizableBounds();
     const handlesFit = width >= handleSettings.handleSize * 2 - 8 && height >= handleSettings.handleSize * 2 - 8;
 
+
     return <>{!hidden &&
         <Rnd
             position={{x, y}}

@@ -20,6 +20,7 @@ pub fn init_layer_shell(window: &WebviewWindow) {
     if gtk_layer_shell::is_supported() {
         gtk_window.init_layer_shell();
         gtk_window.set_layer(Layer::Overlay);
+        gtk_window.set_namespace("descshot");
         gtk_window.set_anchor(Edge::Top, true);
         gtk_window.set_anchor(Edge::Bottom, true);
         gtk_window.set_anchor(Edge::Left, true);

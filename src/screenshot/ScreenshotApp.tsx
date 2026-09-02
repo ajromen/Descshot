@@ -39,10 +39,11 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
 
             <OcrResultsOverlay/>
 
+            <UI.Guides showGuides={UI.showGuides}/>
+
             <ResizableSelection Handle={UI.Handle} borderRadius={UI.borderRadius} handleSettings={UI.handleSettings}>
                 <UI.InnerContainer
                     borderRadius={UI.borderRadius}
-                    showGuides={UI.showGuides}
                     handleType={UI.handleSettings.handleType}
                 />
             </ResizableSelection>

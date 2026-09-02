@@ -37,13 +37,13 @@ export interface UIKit {
     menuVertical: boolean;
     showGuides: boolean;
     Toast: React.FC;
+    Guides: React.FC<{ showGuides: boolean }>;
     Button: React.FC<ButtonProps>;
     Handle: React.FC<UIHandleProps>;
     ButtonsContainer: React.FC<ButtonsContainerProps>;
     InnerContainer: React.FC<{
         children?: ReactNode;
         borderRadius: number;
-        showGuides: boolean;
         handleType: HandleSettings["handleType"];
     }>;
     OcrBoxContainer: React.FC<{ children?: ReactNode }>;
