@@ -51,7 +51,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
                 <UI.ButtonsContainer menuVertical={UI.menuVertical}>
                     {settings?.buttons.slice().reverse().map((bc, i, arr) => (
                         <UI.Button key={bc.id} buttonConfig={bc} position={i} isLast={i === arr.length - 1}
-                                   onAction={runAction}
+                                   onAction={runAction} buttonsVariant={UI.buttonsVariant}
                                    menuVertical={UI.menuVertical}/>
                     ))}
                 </UI.ButtonsContainer>

@@ -23,7 +23,7 @@ const compactMenuVars = {
     "--md-menu-item-trailing-icon-size": "20px",
 } as React.CSSProperties;
 
-export function MaterialButton({onAction, buttonConfig, isLast, position, menuVertical}: ButtonProps) {
+export function MaterialButton({onAction, buttonConfig, isLast, position, menuVertical, buttonsVariant}: ButtonProps) {
     const action = buttonConfig.action;
     const title = buttonConfig.title;
     const icon = buttonConfig.icon;
@@ -46,7 +46,7 @@ export function MaterialButton({onAction, buttonConfig, isLast, position, menuVe
     if (isLast) {
         rounding += " rounded-r-[20px]!"
     }
-    return <Button onPress={() => onAction(action, buttonConfig)} variant="elevated"
+    return <Button onPress={() => onAction(action, buttonConfig)} variant={buttonsVariant}
                    className={"rounded-[8px]! font-light " + rounding}>
         <MaterialIcon name={icon}/>
         {title}

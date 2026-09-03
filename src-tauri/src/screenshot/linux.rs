@@ -186,3 +186,31 @@ fn capture_portal(out_path: &str) -> Result<DynamicImage, String> {
         Ok(image)
     })
 }
+
+use std::process::{Command, Stdio};
+
+pub(crate) fn copy_image_to_clipboard(image: &DynamicImage) -> Result<(), String> {
+    let mut png = Vec::new();
+
+    image
+        .write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)
+        .map_err(|e| format!("Failed to encode image: {e}"))?;
+
+    let mut child = Command::new("wl-copy")
+        .args(["--type", "image/png"])
+        .stdin(Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("Failed to start wl-copy: {e}"))?;
+
+    {
+        use std::io::Write;
+
+        let stdin = child.stdin.as_mut().ok_or("Failed to open wl-copy stdin")?;
+
+        stdin
+            .write_all(&png)
+            .map_err(|e| format!("Failed to write image to wl-copy: {e}"))?;
+    }
+
+    Ok(())
+}

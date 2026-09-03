@@ -39,6 +39,10 @@
       "icons/icon.ico"
     ],
     "resources": [
+      "models/PP-OCRv6_medium_det.mnn",
+      "models/PP-OCRv6_medium_rec.mnn",
+      "models/ppocr_keys_v6_medium.txt"
+    ,
       "models/PP-OCRv6_small_det.mnn",
       "models/PP-OCRv6_small_rec.mnn",
       "models/ppocr_keys_v6_small.txt",

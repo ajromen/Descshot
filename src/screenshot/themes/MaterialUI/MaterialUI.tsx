@@ -25,6 +25,8 @@ export function buildMaterialTheme(config: MaterialThemeConfig): UIKit {
     const r2 = r / 2;
     const handleSize = r + w + 4;
     const baseHandleStyle = {width: `${handleSize}px`, height: `${handleSize}px`};
+    const buttonsVariant = config.buttonsVariant;
+    const variant = config.variant;
 
     const pillHandleStyle = {
         top: {
@@ -92,6 +94,8 @@ export function buildMaterialTheme(config: MaterialThemeConfig): UIKit {
         ...MaterialUI,
         showGuides,
         handleSettings,
+        variant,
+        buttonsVariant,
         borderRadius: r,
         menuVertical: config.menuVertical,
     };

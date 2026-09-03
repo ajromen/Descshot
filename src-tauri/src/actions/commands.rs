@@ -67,8 +67,9 @@ pub async fn ocr(
     width: u32,
     height: u32,
 ) -> Result<Vec<OcrResult>, String> {
+    let app_clone = app.clone();
     let result = tauri::async_runtime::spawn_blocking(move || {
-        ocr_image(image_path, x, y, width, height).map_err(|e| e.to_string())
+        ocr_image(app_clone, image_path, x, y, width, height).map_err(|e| e.to_string())
     })
     .await
     .map_err(|e| e.to_string())?;

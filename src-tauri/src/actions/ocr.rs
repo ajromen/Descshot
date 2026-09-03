@@ -1,7 +1,7 @@
-use ocr_rs::{  OcrEngine,};
-
+use ocr_rs::OcrEngine;
 
 use serde::{Deserialize, Serialize};
+use tauri::Manager;
 
 #[derive(Serialize, Deserialize, Debug, ts_rs::TS, Clone, PartialEq)]
 #[ts(export)]
@@ -40,20 +40,24 @@ pub struct BoundingBox {
     pub points: Option<[[f32; 2]; 4]>,
 }
 
-
-
 pub fn ocr_image(
+    app: tauri::AppHandle,
     image_path: String,
     x: u32,
     y: u32,
     width: u32,
     height: u32,
 ) -> Result<Vec<OcrResult>, Box<dyn std::error::Error>> {
-    // TODO change to init once
+    let resource_dir = app.path().resource_dir()?;
+    
+    let det_model = resource_dir.join("models/PP-OCRv6_small_det.mnn");
+    let rec_model = resource_dir.join("models/PP-OCRv6_small_rec.mnn");
+    let keys = resource_dir.join("models/ppocr_keys_v6_small.txt");
+
     let engine = OcrEngine::new(
-        "models/PP-OCRv6_small_det.mnn",
-        "models/PP-OCRv6_small_rec.mnn",
-        "models/ppocr_keys_v6_small.txt",
+        det_model.to_str().ok_or("Invalid detector model path")?,
+        rec_model.to_str().ok_or("Invalid recognizer model path")?,
+        keys.to_str().ok_or("Invalid keys path")?,
         None,
     )?;
 
@@ -72,7 +76,8 @@ pub fn ocr_image(
 
         let mut characters: Vec<Character> = Vec::with_capacity(item.characters.len());
 
-        if let Some(first) = item.characters.first() { // lib error first char has 5px left padding
+        if let Some(first) = item.characters.first() {
+            // lib error first char has 5px left padding
             characters.push(Character {
                 character: first.character,
                 confidence: first.confidence,

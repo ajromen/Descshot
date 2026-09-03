@@ -1,6 +1,7 @@
 use crate::config::action::Action;
 use crate::config::button_config::ButtonConfig;
 use crate::config::color_mode::ColorMode;
+use crate::config::ocr_model::OcrModel;
 use crate::config::platform::Platform;
 use crate::config::search_engine::SearchEngine;
 use crate::config::theme::Theme;
@@ -53,7 +54,7 @@ pub(crate) fn default_buttons() -> Vec<ButtonConfig> {
             title: "Copy".into(),
             icon: "content_copy".into(),
             action: Action::Copy,
-            close_on_action_completed: true,
+            close_on_action_completed: false,
             success_message: "Image successfully copied to clipboard!".into(),
             fail_message: "Failed to copy image".into(),
         },
@@ -112,5 +113,6 @@ pub(crate) fn default_config() -> Config {
             .into_string()
             .unwrap(),
         single_instance_mode: false,
+        ocr_model: OcrModel::Small,
     }
 }

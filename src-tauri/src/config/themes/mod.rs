@@ -9,6 +9,7 @@ use ts_rs::TS;
 pub mod css;
 pub mod handle_type;
 mod material_variant;
+mod buttons_variant;
 
 use std::sync::{OnceLock, RwLock};
 
@@ -43,6 +44,7 @@ pub struct BaseThemeConfig {
 use crate::config::themes::css::{generate_material_css, write_material_css};
 use crate::config::themes::material_variant::MaterialVariant;
 use std::path::PathBuf;
+use crate::config::themes::buttons_variant::ButtonsVariant;
 
 fn theme_config_path(theme_name: &str) -> Result<PathBuf, String> {
     Ok(crate::config::Config::get_default_config_path().join(format!("{theme_name}.json")))
@@ -75,6 +77,7 @@ pub struct MaterialThemeConfig {
     #[serde(flatten)]
     pub base: BaseThemeConfig,
     variant: MaterialVariant,
+    pub buttons_variant: ButtonsVariant,
 }
 
 impl MaterialThemeConfig {
@@ -95,6 +98,7 @@ impl MaterialThemeConfig {
                 show_animations: true,
             },
             variant: MaterialVariant::TonalSpot,
+            buttons_variant: ButtonsVariant::Elevated
         }
     }
 }

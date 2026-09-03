@@ -7,7 +7,9 @@ pub mod platform;
 pub mod theme;
 pub mod themes;
 pub mod search_engine;
+mod ocr_model;
 
+use crate::config::ocr_model::OcrModel;
 use crate::config::button_config::ButtonConfig;
 use crate::config::color_mode::ColorMode;
 use crate::config::platform::Platform;
@@ -30,6 +32,7 @@ pub struct Config {
     pub onboarding_complete: bool,
     pub screenshot_save_path: String,
     pub single_instance_mode: bool,
+    pub ocr_model: OcrModel,
 }
 
 impl Config {

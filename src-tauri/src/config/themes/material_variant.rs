@@ -4,6 +4,7 @@ use ts_rs::TS;
 use material_colors::dynamic_color::Variant;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
 #[ts(export)]
 pub enum MaterialVariant {
     Monochrome,

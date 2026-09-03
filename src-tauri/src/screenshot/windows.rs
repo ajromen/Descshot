@@ -153,3 +153,18 @@ fn capture_dxgi(out_path: &str) -> Result<DynamicImage, String> {
         Ok(image)
     }
 }
+
+
+#[cfg(target_os = "windows")]
+pub(crate) fn copy_image_to_clipboard(image: &DynamicImage) -> Result<(), String> {
+    use clipboard_win::{formats, set_clipboard};
+    use image::ImageEncoder;
+
+    let mut bmp = Vec::new();
+    image
+        .write_to(&mut bmp, image::ImageFormat::Bmp)
+        .map_err(|e| format!("Failed to encode image as BMP: {e}"))?;
+
+    set_clipboard(formats::Bitmap, &bmp)
+        .map_err(|e| format!("Failed to set image on clipboard: {e}"))
+}

@@ -4,7 +4,7 @@ pub mod macos;
 pub mod windows;
 mod wait_group;
 
-use image::ImageFormat;
+use image::{DynamicImage, ImageFormat};
 use libblur::{ConvolutionMode, EdgeMode, EdgeMode2D, GaussianBlurParams, ThreadingPolicy};
 use std::time::Instant;
 use tauri::Manager;
@@ -72,4 +72,15 @@ pub fn  hide_overlay(app: tauri::AppHandle) {
             app.exit(0);
         }
     }
+}
+
+pub(crate) fn copy_image_to_clipboard(image: &DynamicImage) -> Result<(), String> {
+    #[cfg(target_os = "linux")]
+    return linux::copy_image_to_clipboard(image);
+
+    #[cfg(target_os = "windows")]
+    return windows::copy_image_to_clipboard(image);
+
+    #[cfg(target_os = "macos")]
+    return macos::copy_image_to_clipboard(image);
 }

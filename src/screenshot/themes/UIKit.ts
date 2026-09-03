@@ -4,6 +4,8 @@ import {Corner, resizeHandleStylesType} from "@/screenshot/themes/shared/handle.
 import {Action} from "../../../src-tauri/bindings/Action.ts";
 import type {MaterialThemeConfig} from "../../../src-tauri/bindings/MaterialThemeConfig.ts";
 import {ButtonConfig} from "../../../src-tauri/bindings/ButtonConfig.ts";
+import {ButtonsVariant} from "../../../src-tauri/bindings/ButtonsVariant.ts";
+import {MaterialVariant} from "../../../src-tauri/bindings/MaterialVariant.ts";
 
 export interface ButtonProps {
     onAction: (action: Action, buttonConfig: ButtonConfig) => void;
@@ -11,6 +13,7 @@ export interface ButtonProps {
     isLast: boolean;
     position: number;
     menuVertical: boolean;
+    buttonsVariant:  "text" | "filled" | "elevated" | "tonal" | "outlined";
 }
 
 export interface ButtonsContainerProps {
@@ -40,6 +43,8 @@ export interface UIKit {
     borderRadius: number;
     menuVertical: boolean;
     showGuides: boolean;
+    variant: MaterialVariant;
+    buttonsVariant: ButtonsVariant;
     Toast: React.FC;
     Guides: React.FC<{ showGuides: boolean }>;
     Button: React.FC<ButtonProps>;
@@ -66,7 +71,8 @@ const defaultMaterialConfig: MaterialThemeConfig = {
     pillLength: 40,
     pillThickness: 8,
     showAnimations: true,
-    variant: "TonalSpot"
+    variant: "tonal_spot",
+    buttonsVariant: "elevated"
 };
 
 export const UIKIt: Record<string, UIKit> = {

@@ -52,3 +52,24 @@ pub(crate) fn capture_screen(out_path: &str) -> Result<DynamicImage, String> {
 
     Ok(image)
 }
+
+#[cfg(target_os = "macos")]
+pub(crate) fn copy_image_to_clipboard(image: &DynamicImage) -> Result<(), String> {
+    use image::ImageEncoder;
+    use objc2_app_kit::{NSPasteboard, NSPasteboardTypeTIFF};
+    use objc2_foundation::NSData;
+
+    let mut tiff = Vec::new();
+    image
+        .write_to(&mut tiff, ImageFormat::Tiff)
+        .map_err(|e| format!("Failed to encode image as TIFF: {e}"))?;
+
+    unsafe {
+        let pb = NSPasteboard::general();
+        pb.clearContents();
+        let data = NSData::dataWithBytes_length_(tiff.as_ptr(), tiff.len() as u64);
+        pb.setData_forType_(data, NSPasteboardTypeTIFF);
+    }
+
+    Ok(())
+}   
