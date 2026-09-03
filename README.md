@@ -16,6 +16,18 @@ hl.layer_rule({ match = { namespace = "descshot" }, animation = "fade" })
 
 # Development
 
+Build the app
+```
+npm run tauri build
+```
+
+Run in dev mode
+```
+npm run tauri dev
+```
+
+
+
 ## Debug
 To build with debug mode run:
 ```bash
