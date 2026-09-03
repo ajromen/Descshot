@@ -7,6 +7,8 @@ mod wait_group;
 use image::ImageFormat;
 use libblur::{ConvolutionMode, EdgeMode, EdgeMode2D, GaussianBlurParams, ThreadingPolicy};
 use std::time::Instant;
+use tauri::Manager;
+use crate::config::config;
 use crate::descshot_dev;
 use crate::screenshot::wait_group::wait_for_pending_saves;
 
@@ -59,4 +61,15 @@ pub fn capture_screen() -> Result<(), String> {
 
     wait_for_pending_saves();
     Ok(())
+}
+
+pub fn  hide_overlay(app: tauri::AppHandle) {
+    if let Some(window) = app.get_webview_window("overlay") {
+        if config().read().unwrap().single_instance_mode{
+            window.hide().unwrap();
+        }else {
+            window.close().unwrap();
+            app.exit(0);
+        }
+    }
 }

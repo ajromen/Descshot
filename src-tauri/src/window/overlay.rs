@@ -1,4 +1,5 @@
 use tauri::{Manager, WebviewWindowBuilder};
+use crate::screenshot;
 
 /// Shows overlay window / create and shows it if it doesn't exist
 #[tauri::command]
@@ -42,9 +43,7 @@ fn fullscreen_window(window: &tauri::WebviewWindow) {
 
 #[tauri::command]
 pub fn hide_overlay(app: tauri::AppHandle) {
-    if let Some(window) = app.get_webview_window("overlay") {
-        window.hide().unwrap();
-    }
+    screenshot::hide_overlay(app);
 }
 
 /// Creates but doesn't show the overlay window
@@ -66,7 +65,7 @@ pub fn create_overlay(app: tauri::AppHandle) {
 
     #[cfg(target_os = "linux")]
     {
-        crate::screenshot::linux::init_layer_shell(&window);
+        crate::screenshot::linux::init_layer_shell(app, &window);
         return;
     }
 

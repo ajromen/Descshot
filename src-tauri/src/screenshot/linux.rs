@@ -7,18 +7,19 @@ use gtk::prelude::*;
 #[cfg(target_os = "linux")]
 use glib::Propagation;
 
+use crate::descshot_float;
+use crate::screenshot::hide_overlay;
+use crate::screenshot::wait_group::handle_save;
 #[cfg(target_os = "linux")]
 use gtk_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 use image::{DynamicImage, ImageFormat};
 use libwayshot::WayshotConnection;
-use crate::descshot_float;
-use crate::screenshot::wait_group::handle_save;
 
 #[cfg(target_os = "linux")]
-pub fn init_layer_shell(window: &WebviewWindow) {
+pub fn init_layer_shell(app: tauri::AppHandle, window: &WebviewWindow) {
     let gtk_window = window.gtk_window().expect("Expected GTK window");
 
-    if descshot_float(){
+    if descshot_float() {
         return;
     }
 
@@ -37,7 +38,8 @@ pub fn init_layer_shell(window: &WebviewWindow) {
     }
     gtk_window.set_can_focus(true);
 
-    gtk_window.connect_key_press_event(|window, event| {
+    let app_handle = app.clone();
+    gtk_window.connect_key_press_event(move |_window, event| {
         let key = event.keyval();
         let state = event.state();
         let ctrl_pressed = state.contains(gtk::gdk::ModifierType::CONTROL_MASK);
@@ -47,7 +49,7 @@ pub fn init_layer_shell(window: &WebviewWindow) {
                 || key == gtk::gdk::keys::constants::q
                 || key == gtk::gdk::keys::constants::c)
         {
-            window.hide();
+            hide_overlay(app_handle.clone());
         }
 
         Propagation::Proceed
@@ -56,7 +58,6 @@ pub fn init_layer_shell(window: &WebviewWindow) {
 
 #[cfg(target_os = "linux")]
 pub(crate) fn capture_screen(out_path: &str) -> Result<DynamicImage, String> {
-
     if std::env::var("WAYLAND_DISPLAY").is_ok() {
         return capture_wayland(&out_path);
     }
@@ -126,7 +127,7 @@ fn capture_wayland(out_path: &str) -> Result<DynamicImage, String> {
                 let save_path = out_path.to_string();
                 let image_to_save = image_buffer.clone(); // uses more ram but faster
 
-                let handle =std::thread::spawn(move || {
+                let handle = std::thread::spawn(move || {
                     let tmp_path = format!("{save_path}.tmp");
                     if let Err(e) = image_to_save.save_with_format(&tmp_path, ImageFormat::Png) {
                         eprintln!("Failed to save X11 screenshot: {e}");
@@ -171,7 +172,7 @@ fn capture_portal(out_path: &str) -> Result<DynamicImage, String> {
         let src_path = src_path;
         let out_path = out_path.to_string();
 
-        let handle =std::thread::spawn(move || {
+        let handle = std::thread::spawn(move || {
             if let Err(e) = std::fs::copy(&src_path, &out_path) {
                 eprintln!("Failed to copy portal screenshot: {e}");
             }

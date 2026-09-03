@@ -29,6 +29,7 @@ pub struct Config {
     pub color_mode: ColorMode,
     pub onboarding_complete: bool,
     pub screenshot_save_path: String,
+    pub single_instance_mode: bool,
 }
 
 impl Config {

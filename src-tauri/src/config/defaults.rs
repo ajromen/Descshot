@@ -1,5 +1,3 @@
-use std::env;
-use std::path::PathBuf;
 use crate::config::action::Action;
 use crate::config::button_config::ButtonConfig;
 use crate::config::color_mode::ColorMode;
@@ -7,6 +5,8 @@ use crate::config::platform::Platform;
 use crate::config::search_engine::SearchEngine;
 use crate::config::theme::Theme;
 use crate::config::Config;
+use std::env;
+use std::path::PathBuf;
 
 pub(crate) const APP_NAME: &str = "descshot";
 pub(crate) const CONFIG_FILE_NAME: &str = "config.json";
@@ -22,35 +22,25 @@ pub(crate) fn default_theme_for(platform: Platform) -> Theme {
 fn default_screenshot_save_path(platform: Platform) -> PathBuf {
     match platform {
         Platform::Windows => {
-            let home = env::var("USERPROFILE")
-                .expect("USERPROFILE environment variable not set");
+            let home = env::var("USERPROFILE").expect("USERPROFILE environment variable not set");
 
-            PathBuf::from(home)
-                .join("Pictures")
-                .join("Screenshots")
+            PathBuf::from(home).join("Pictures").join("Screenshots")
         }
 
         Platform::Macos => {
-            let home = env::var("HOME")
-                .expect("HOME environment variable not set");
+            let home = env::var("HOME").expect("HOME environment variable not set");
 
-            PathBuf::from(home)
-                .join("Pictures")
-                .join("Screenshots")
+            PathBuf::from(home).join("Pictures").join("Screenshots")
         }
 
         Platform::Linux => {
-            let home = env::var("HOME")
-                .expect("HOME environment variable not set");
+            let home = env::var("HOME").expect("HOME environment variable not set");
 
             // Follow XDG user directories if available
             if let Ok(pictures) = env::var("XDG_PICTURES_DIR") {
-                PathBuf::from(pictures)
-                    .join("Screenshots")
+                PathBuf::from(pictures).join("Screenshots")
             } else {
-                PathBuf::from(home)
-                    .join("Pictures")
-                    .join("Screenshots")
+                PathBuf::from(home).join("Pictures").join("Screenshots")
             }
         }
     }
@@ -80,7 +70,9 @@ pub(crate) fn default_buttons() -> Vec<ButtonConfig> {
             id: "search".into(),
             title: "Search".into(),
             icon: "image_search".into(),
-            action: Action::WebSearch { search_engine: SearchEngine::GoogleLens },
+            action: Action::WebSearch {
+                search_engine: SearchEngine::GoogleLens,
+            },
             close_on_action_completed: true,
             success_message: "Image opened successfully in external browser".into(),
             fail_message: "Failed to search image.".into(),
@@ -98,7 +90,9 @@ pub(crate) fn default_buttons() -> Vec<ButtonConfig> {
             id: "custom".into(),
             title: "Open".into(),
             icon: "brush".into(),
-            action: Action::CustomCommand { command: "xdg-open".parse().unwrap() },
+            action: Action::CustomCommand {
+                command: "xdg-open".parse().unwrap(),
+            },
             close_on_action_completed: true,
             success_message: "Image action completed".into(),
             fail_message: "Failed to complete action.".into(),
@@ -114,6 +108,9 @@ pub(crate) fn default_config() -> Config {
         buttons: default_buttons(),
         color_mode: ColorMode::get_system_color_mode(),
         onboarding_complete: false,
-        screenshot_save_path: default_screenshot_save_path(platform).into_string().unwrap(),
+        screenshot_save_path: default_screenshot_save_path(platform)
+            .into_string()
+            .unwrap(),
+        single_instance_mode: false,
     }
 }
