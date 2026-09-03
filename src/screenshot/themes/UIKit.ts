@@ -1,8 +1,8 @@
-import React, { ReactNode } from "react";
-import { buildMaterialTheme } from "@/screenshot/themes/MaterialUI/MaterialUI.tsx";
-import { Corner, resizeHandleStylesType } from "@/screenshot/themes/shared/handle.tsx";
-import { Action } from "../../../src-tauri/bindings/Action.ts";
-import type { MaterialThemeConfig } from "../../../src-tauri/bindings/MaterialThemeConfig.ts";
+import React, {ReactNode} from "react";
+import {buildMaterialTheme} from "@/screenshot/themes/MaterialUI/MaterialUI.tsx";
+import {Corner, resizeHandleStylesType} from "@/screenshot/themes/shared/handle.tsx";
+import {Action} from "../../../src-tauri/bindings/Action.ts";
+import type {MaterialThemeConfig} from "../../../src-tauri/bindings/MaterialThemeConfig.ts";
 import {ButtonConfig} from "../../../src-tauri/bindings/ButtonConfig.ts";
 
 export interface ButtonProps {
@@ -12,10 +12,12 @@ export interface ButtonProps {
     position: number;
     menuVertical: boolean;
 }
+
 export interface ButtonsContainerProps {
     children?: ReactNode;
     menuVertical: boolean;
 }
+
 export interface HandleSettings {
     handleType: "circle" | "handle" | "pacman" | "none";
     r: number;
@@ -26,11 +28,13 @@ export interface HandleSettings {
     resizeHandleStyles: resizeHandleStylesType;
     allAxesResize?: boolean;
 }
+
 export interface UIHandleProps {
     corner: Corner;
     show: boolean;
     handleSettings: HandleSettings;
 }
+
 export interface UIKit {
     handleSettings: HandleSettings;
     borderRadius: number;
@@ -62,11 +66,13 @@ const defaultMaterialConfig: MaterialThemeConfig = {
     pillLength: 40,
     pillThickness: 8,
     showAnimations: true,
+    variant: "TonalSpot"
 };
 
 export const UIKIt: Record<string, UIKit> = {
     material: buildMaterialTheme(defaultMaterialConfig),
 };
+
 export function resolveTheme(themeName: string): UIKit {
     return UIKIt[themeName] ?? UIKIt.material;
 }

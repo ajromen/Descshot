@@ -8,9 +8,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "tauri": "tauri",
-    "tauri:prod": "tauri dev -- --features force_prod",
     "tauri:float": "tauri dev -- --features force_float",
-    "tauri:build-dev": "tauri build --debug"
+    "tauri:build-dev": "tauri build --features force_dev --no-bundle"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

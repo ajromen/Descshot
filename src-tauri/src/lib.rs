@@ -1,5 +1,7 @@
+use crate::window::overlay;
 use std::thread;
 use std::time::Instant;
+use tauri::{Emitter, Manager};
 
 mod actions;
 mod config;
@@ -11,6 +13,16 @@ mod window;
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
+            if argv.iter().any(|arg| arg == "--reload") {
+                println!("Reload signal received from terminal");
+                if let Some(window) = app.get_webview_window("overlay") {
+                    let _ = window.emit("reload-app-state", ());
+                }
+            }
+
+            overlay::show_overlay(app.clone());
+        }))
         .invoke_handler(tauri::generate_handler![
             config::commands::get_config,
             config::commands::set_config,
@@ -32,8 +44,7 @@ pub fn run() {
         .setup(|app| {
             let mut t = Instant::now();
             let mut lap = |label: &str| {
-                if descshot_dev()
-                {
+                if descshot_dev() {
                     println!("{label}: {:?}", t.elapsed());
                     t = Instant::now();
                 }
@@ -42,8 +53,6 @@ pub fn run() {
             config::init().expect("failed to initialize config");
             config::themes::init_theme_config(app.handle().clone())
                 .expect("failed to initialize theme config");
-
-
 
             #[cfg(target_os = "macos")]
             {
@@ -79,15 +88,9 @@ pub fn run() {
 }
 
 pub fn descshot_dev() -> bool {
-    #[cfg(feature = "force_prod")]
-    return false;
-
-    tauri::is_dev()
+    cfg!(feature = "force_dev") || tauri::is_dev()
 }
 
-pub fn descshot_float()->bool{
-    #[cfg(feature = "force_float")]
-    return true;
-
-    return false;
+pub fn descshot_float() -> bool {
+    cfg!(feature = "force_float")
 }
