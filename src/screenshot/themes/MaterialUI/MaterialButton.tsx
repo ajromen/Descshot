@@ -46,7 +46,7 @@ export function MaterialButton({onAction, buttonConfig, isLast, position, menuVe
     if (isLast) {
         rounding += " rounded-r-[20px]!"
     }
-    return <Button onPress={() => onAction(action, buttonConfig)} variant="filled"
+    return <Button onPress={() => onAction(action, buttonConfig)} variant="elevated"
                    className={"rounded-[8px]! font-light " + rounding}>
         <MaterialIcon name={icon}/>
         {title}

@@ -12,7 +12,7 @@ export function MaterialHandle({corner, show, handleSettings}: UIHandleProps) {
     if (handleSettings.handleType == "none") return null;
 
 
-    const handleColor = "var(--md-sys-color-secondary)"
+    const handleColor = "var(--md-ref-palette-primary-95)"
 
     const {x, y, width, height} = useResizableBounds()
 

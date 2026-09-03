@@ -3,7 +3,7 @@ import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {HandleSettings} from "@/screenshot/themes/UIKit.ts";
 
 export function MaterialInnerContainer({children, borderRadius, handleType}: {
-    children?: ReactNode; borderRadius: number; showGuides: boolean; handleType: HandleSettings["handleType"];
+    children?: ReactNode; borderRadius: number; handleType: HandleSettings["handleType"];
 }) {
     const {width, height} = useResizableBounds();
     const borderColor: string = handleType == "none" ?
