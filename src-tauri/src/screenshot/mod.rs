@@ -7,17 +7,20 @@ mod wait_group;
 use image::ImageFormat;
 use libblur::{ConvolutionMode, EdgeMode, EdgeMode2D, GaussianBlurParams, ThreadingPolicy};
 use std::time::Instant;
+use crate::descshot_dev;
 use crate::screenshot::wait_group::wait_for_pending_saves;
 
 pub fn capture_screen() -> Result<(), String> {
     let original_path = std::env::temp_dir().join("circle_search_capture.png");
     let blurred_path = std::env::temp_dir().join("circle_search_capture_blurred.bmp");
 
-    // remove block in prod
     let mut t = Instant::now();
     let mut lap = |label: &str| {
-        println!("{label}: {:?}", t.elapsed());
-        t = Instant::now();
+        if descshot_dev()
+        {
+            println!("{label}: {:?}", t.elapsed());
+            t = Instant::now();
+        }
     };
 
     let img;

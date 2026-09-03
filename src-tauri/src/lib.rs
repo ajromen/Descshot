@@ -32,8 +32,11 @@ pub fn run() {
         .setup(|app| {
             let mut t = Instant::now();
             let mut lap = |label: &str| {
-                println!("{label}: {:?}", t.elapsed());
-                t = Instant::now();
+                if descshot_dev()
+                {
+                    println!("{label}: {:?}", t.elapsed());
+                    t = Instant::now();
+                }
             };
 
             config::init().expect("failed to initialize config");
@@ -60,11 +63,11 @@ pub fn run() {
                 window::overlay::create_overlay(app.handle().clone());
                 lap("overlay created");
 
-                window::overlay::show_overlay(app.handle().clone());
-                lap("overlay shown");
-
                 handle.join().unwrap();
                 lap("wait for screenshot");
+
+                window::overlay::show_overlay(app.handle().clone());
+                lap("overlay shown");
             } else {
                 window::setup::create_setup(app.handle());
             }
@@ -75,3 +78,16 @@ pub fn run() {
         .expect("error while running tauri application");
 }
 
+pub fn descshot_dev() -> bool {
+    #[cfg(feature = "force_prod")]
+    return false;
+
+    tauri::is_dev()
+}
+
+pub fn descshot_float()->bool{
+    #[cfg(feature = "force_float")]
+    return true;
+
+    return false;
+}

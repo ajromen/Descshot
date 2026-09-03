@@ -11,11 +11,16 @@ use glib::Propagation;
 use gtk_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 use image::{DynamicImage, ImageFormat};
 use libwayshot::WayshotConnection;
+use crate::descshot_float;
 use crate::screenshot::wait_group::handle_save;
 
 #[cfg(target_os = "linux")]
 pub fn init_layer_shell(window: &WebviewWindow) {
     let gtk_window = window.gtk_window().expect("Expected GTK window");
+
+    if descshot_float(){
+        return;
+    }
 
     if gtk_layer_shell::is_supported() {
         gtk_window.init_layer_shell();
