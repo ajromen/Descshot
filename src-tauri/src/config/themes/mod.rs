@@ -8,6 +8,7 @@ use ts_rs::TS;
 
 pub mod css;
 pub mod handle_type;
+mod material_variant;
 
 use std::sync::{OnceLock, RwLock};
 
@@ -40,6 +41,7 @@ pub struct BaseThemeConfig {
 }
 
 use crate::config::themes::css::{generate_material_css, write_material_css};
+use crate::config::themes::material_variant::MaterialVariant;
 use std::path::PathBuf;
 
 fn theme_config_path(theme_name: &str) -> Result<PathBuf, String> {
@@ -72,6 +74,7 @@ pub fn save_material_theme(config: MaterialThemeConfig) -> Result<(), String> {
 pub struct MaterialThemeConfig {
     #[serde(flatten)]
     pub base: BaseThemeConfig,
+    variant: MaterialVariant,
 }
 
 impl MaterialThemeConfig {
@@ -91,22 +94,25 @@ impl MaterialThemeConfig {
                 pill_thickness: 8,
                 show_animations: true,
             },
+            variant: MaterialVariant::TonalSpot,
         }
     }
 }
 
 fn regenerate_accent_from_wallpaper(
     app: &tauri::AppHandle,
-    base: &mut BaseThemeConfig,
+    material: &mut MaterialThemeConfig,
 ) -> Result<(), String> {
-    let bytes = std::fs::read(&base.wallpaper_path).map_err(|e| e.to_string())?;
+    let bytes = std::fs::read(&material.base.wallpaper_path).map_err(|e| e.to_string())?;
     let mut data = ImageReader::read(bytes).map_err(|e| e.to_string())?;
     data.resize(128, 128, FilterType::Lanczos3);
     let source = ImageReader::extract_color(&data);
-    let theme = ThemeBuilder::with_source(source).build();
+    let theme = ThemeBuilder::with_source(source)
+        .variant(material.variant.into())
+        .build();
 
-    base.accent_color = theme.schemes.light.primary.to_string();
-    base.wallpaper_changed = false;
+    material.base.accent_color = theme.schemes.light.primary.to_string();
+    material.base.wallpaper_changed = false;
 
     let css = generate_material_css(theme);
     write_material_css(app, &css)?;
@@ -127,7 +133,7 @@ pub fn init_theme_config(app: tauri::AppHandle) -> Result<(), String> {
     };
 
     if config.base.wallpaper_changed {
-        regenerate_accent_from_wallpaper(&app, &mut config.base)?;
+        regenerate_accent_from_wallpaper(&app, &mut config)?;
         save_material_theme(config.clone())?;
     }
 
