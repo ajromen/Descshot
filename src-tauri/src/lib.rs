@@ -1,7 +1,7 @@
 use crate::window::overlay;
 use std::thread;
 use std::time::Instant;
-use tauri::{Emitter, Manager};
+use tauri::{Emitter, Listener, Manager};
 
 mod actions;
 mod config;
@@ -32,14 +32,21 @@ pub fn run() {
     if single_instance_enabled {
         builder = builder.plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
             if argv.iter().any(|arg| arg == "--reload") {
-                println!("Reload signal received from terminal");
+                let exe = std::env::current_exe().expect("failed to get executable path");
 
-                if let Some(window) = app.get_webview_window("overlay") {
-                    let _ = window.emit("reload-app-state", ());
-                }
+                std::process::Command::new(exe)
+                    .spawn()
+                    .expect("failed to restart Descshot");
+
+                std::process::exit(0);
             }
 
-            overlay::show_overlay(app.clone());
+            let handle = app.clone();
+
+            let _ = app.run_on_main_thread(move || {
+                screenshot::capture_screen(handle.clone()).expect("Error capturing the screenshot");
+                overlay::show_overlay(handle);
+            });
         }));
     }
 
@@ -98,8 +105,9 @@ pub fn start_overlay(app: &mut tauri::App) {
     config::themes::init_theme_config(app.handle().clone())
         .expect("failed to initialize theme config");
     lap("start");
-    let handle = thread::spawn(|| {
-        screenshot::capture_screen().unwrap();
+    let handle = app.handle().clone();
+    let handle = thread::spawn(move || {
+        screenshot::capture_screen(handle).unwrap();
     });
     window::overlay::create_overlay(app.handle().clone());
     lap("overlay created");

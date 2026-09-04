@@ -67,6 +67,8 @@ export default function App() {
         boundsStore.setMenuVisibility(false);
         boundsStore.setHidden(true);
         boundsStore.setSize(0, 0);
+        boundsStore.setOcrResults([]);
+        boundsStore.setPosition(0, 0);
     }
 
 

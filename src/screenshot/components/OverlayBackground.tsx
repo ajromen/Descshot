@@ -1,6 +1,8 @@
 import {settings} from "@/screenshot/settings.ts";
 import {convertFileSrc} from "@tauri-apps/api/core";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
+import {useEffect, useState} from "react";
+import {listen} from "@tauri-apps/api/event";
 
 
 interface ResizableSelectionProps {
@@ -23,9 +25,25 @@ export function OverlayBackground({borderRadius}: ResizableSelectionProps) {
         showMenu
     } = useResizableBounds();
 
+    const [imageVersion, setImageVersion] = useState(0);
+
+    useEffect(() => {
+        let unlisten: (() => void) | undefined;
+
+        listen("screenshot-updated", () => {
+            setImageVersion(v => v + 1);
+        }).then(fn => {
+            unlisten = fn;
+        });
+
+        return () => {
+            unlisten?.();
+        };
+    }, []);
+
     return <>
         <img
-            src={settings ? convertFileSrc(settings.screenshot_tmp_location) : ""}
+            src={`${convertFileSrc(settings!.screenshot_tmp_location)}?v=${imageVersion}`}
             className="absolute inset-0 w-full h-full object-cover "
             draggable={false}
             onDragStart={(e) => e.preventDefault()}
@@ -35,7 +53,7 @@ export function OverlayBackground({borderRadius}: ResizableSelectionProps) {
 
         {!hidden && (<>
             {showMenu && <img
-                src={settings ? convertFileSrc(settings.screenshot_blurred_tmp_location) : ""}
+                src={`${convertFileSrc(settings!.screenshot_blurred_tmp_location)}?v=${imageVersion}`}
                 className="absolute inset-0 w-full h-full object-cover"
                 style={{
                     clipPath: getClipPath(x, y, width, height, borderRadius),

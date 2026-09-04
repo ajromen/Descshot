@@ -1,25 +1,24 @@
 #[cfg(target_os = "linux")]
 pub mod linux;
 pub mod macos;
-pub mod windows;
 mod wait_group;
+pub mod windows;
 
-use image::{DynamicImage, ImageFormat};
-use libblur::{ConvolutionMode, EdgeMode, EdgeMode2D, GaussianBlurParams, ThreadingPolicy};
-use std::time::Instant;
-use tauri::Manager;
 use crate::config::config;
 use crate::descshot_dev;
 use crate::screenshot::wait_group::wait_for_pending_saves;
+use image::{DynamicImage, ImageFormat};
+use libblur::{ConvolutionMode, EdgeMode, EdgeMode2D, GaussianBlurParams, ThreadingPolicy};
+use std::time::Instant;
+use tauri::{Emitter, Manager};
 
-pub fn capture_screen() -> Result<(), String> {
+pub fn capture_screen(app: tauri::AppHandle) -> Result<(), String> {
     let original_path = std::env::temp_dir().join("circle_search_capture.png");
     let blurred_path = std::env::temp_dir().join("circle_search_capture_blurred.bmp");
 
     let mut t = Instant::now();
     let mut lap = |label: &str| {
-        if descshot_dev()
-        {
+        if descshot_dev() {
             println!("{label}: {:?}", t.elapsed());
             t = Instant::now();
         }
@@ -60,14 +59,16 @@ pub fn capture_screen() -> Result<(), String> {
     lap("   save");
 
     wait_for_pending_saves();
+    app.emit("screenshot-updated", ())
+        .expect("Error sending screenshot-updated message");
     Ok(())
 }
 
-pub fn  hide_overlay(app: tauri::AppHandle) {
+pub fn hide_overlay(app: tauri::AppHandle) {
     if let Some(window) = app.get_webview_window("overlay") {
-        if config().read().unwrap().single_instance_mode{
+        if config().read().unwrap().single_instance_mode {
             window.hide().unwrap();
-        }else {
+        } else {
             window.close().unwrap();
             app.exit(0);
         }

@@ -37,23 +37,6 @@ pub fn init_layer_shell(app: tauri::AppHandle, window: &WebviewWindow) {
         gtk_window.set_keyboard_mode(KeyboardMode::Exclusive);
     }
     gtk_window.set_can_focus(true);
-
-    let app_handle = app.clone();
-    gtk_window.connect_key_press_event(move |_window, event| {
-        let key = event.keyval();
-        let state = event.state();
-        let ctrl_pressed = state.contains(gtk::gdk::ModifierType::CONTROL_MASK);
-
-        if !ctrl_pressed
-            && (key == gtk::gdk::keys::constants::Escape
-                || key == gtk::gdk::keys::constants::q
-                || key == gtk::gdk::keys::constants::c)
-        {
-            hide_overlay(app_handle.clone());
-        }
-
-        Propagation::Proceed
-    });
 }
 
 #[cfg(target_os = "linux")]
