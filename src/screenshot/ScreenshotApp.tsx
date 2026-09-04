@@ -18,18 +18,21 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     const {x, y, width, height, showMenu} = useResizableBounds();
 
     async function runAction(action: Action, button: ButtonConfig) {
-        let id = button.id;
-        void executeAction(action, {
-            id,
+
+        const actionPromise = executeAction(action, {
+            id: button.id,
             imagePath: settings?.screenshot_tmp_location ?? "",
             x,
             y,
             width,
             height,
         });
-
-         if (button.close_on_action_completed)
-             onComplete() //  restarts overlay window
+        if (button.close_on_action_completed) {
+            await actionPromise;
+            onComplete();
+        } else {
+            void actionPromise;
+        }
     }
 
 
@@ -41,7 +44,8 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
 
             <UI.Guides showGuides={UI.showGuides}/>
 
-            <ResizableSelection Handle={UI.Handle} borderRadius={UI.borderRadius} handleSettings={UI.handleSettings}>
+            <ResizableSelection Handle={UI.Handle} borderRadius={UI.borderRadius}
+                                handleSettings={UI.handleSettings}>
                 <UI.InnerContainer
                     borderRadius={UI.borderRadius}
                     handleType={UI.handleSettings.handleType}
