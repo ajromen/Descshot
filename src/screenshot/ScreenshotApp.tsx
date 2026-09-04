@@ -8,6 +8,7 @@ import {executeAction} from "@/screenshot/actions";
 import {Action} from "../../src-tauri/bindings/Action.ts";
 import {OcrResultsOverlay} from "@/screenshot/components/OcrResultsOverlay/OcrResultsOverlay.tsx";
 import {ButtonConfig} from "../../src-tauri/bindings/ButtonConfig.ts";
+import {useEffect} from "react";
 
 interface ScreenshotAppProps {
     onComplete: () => void;
@@ -18,7 +19,6 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     const {x, y, width, height, showMenu} = useResizableBounds();
 
     async function runAction(action: Action, button: ButtonConfig) {
-
         const actionPromise = executeAction(action, {
             id: button.id,
             imagePath: settings?.screenshot_tmp_location ?? "",
@@ -27,6 +27,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             width,
             height,
         });
+
         if (button.close_on_action_completed) {
             await actionPromise;
             onComplete();
@@ -34,6 +35,30 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             void actionPromise;
         }
     }
+
+    useEffect(() => {
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (!e.altKey || !/^[1-9]$/.test(e.key)) {
+                return;
+            }
+
+            const index = Number(e.key) - 1;
+            const button = settings?.buttons[index];
+
+            if (!button) {
+                return;
+            }
+
+            e.preventDefault();
+            void runAction(button.action, button);
+        };
+
+        window.addEventListener("keydown", onKeyDown);
+
+        return () => {
+            window.removeEventListener("keydown", onKeyDown);
+        };
+    }, [x, y, width, height]);
 
 
     return (<>
@@ -54,7 +79,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             {showMenu && (
                 <UI.ButtonsContainer menuVertical={UI.menuVertical}>
                     {settings?.buttons.slice().reverse().map((bc, i, arr) => (
-                        <UI.Button key={bc.id} buttonConfig={bc} position={i} isLast={i === arr.length - 1}
+                        <UI.Button key={bc.id} buttonConfig={bc} position={arr.length - i - 1} isLast={i === 0}
                                    onAction={runAction} buttonsVariant={UI.buttonsVariant}
                                    menuVertical={UI.menuVertical}/>
                     ))}

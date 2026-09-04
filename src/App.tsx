@@ -16,7 +16,7 @@ UI = resolveTheme("material");
 
 export default function App() {
     const [loaded, setLoaded] = useState(false);
-    const boundsStore = useResizableBounds()
+    const boundsStore = useResizableBounds();
 
     useEffect(() => {
         invoke<Config>("get_config").then((cfg) => {
@@ -42,24 +42,28 @@ export default function App() {
                 restartVariablesAndHide();
                 return;
             }
+            if (e.key === "Alt") {
+                boundsStore.setAltPressed(true);
+            }
+        };
+
+        const onKeyUp = (e: KeyboardEvent) => {
+            if (e.key === "Alt") {
+                boundsStore.setAltPressed(false);
+            }
         };
 
         window.addEventListener("keydown", onKeyDown);
+        window.addEventListener("keyup", onKeyUp);
 
         return () => {
             window.removeEventListener("keydown", onKeyDown);
+            window.removeEventListener("keyup", onKeyUp);
         };
     }, []);
 
-    // if you want to show overlay only when ready
-    // useEffect(() => {
-    //     if (loaded) {
-    //         invoke("show_overlay");
-    //     }
-    // }, [loaded]);
-
     if (!loaded) {
-        return null;//<div className="h-screen w-screen cursor-wait"/>;
+        return null;
     }
 
     function restartVariablesAndHide() {
