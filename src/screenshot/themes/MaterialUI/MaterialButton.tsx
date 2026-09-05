@@ -23,28 +23,7 @@ const compactMenuVars = {
     "--md-menu-item-trailing-icon-size": "20px",
 } as React.CSSProperties;
 
-const menuColors = {
-    filled: {
-        backgroundColor: "var(--md-sys-color-primary)",
-        color: "var(--md-sys-color-on-primary)",
-    },
-    tonal: {
-        backgroundColor: "var(--md-sys-color-secondary-container)",
-        color: "var(--md-sys-color-on-secondary-container)",
-    },
-    outlined: {
-        backgroundColor: "var(--md-sys-color-surface)",
-        color: "var(--md-sys-color-on-surface)",
-    },
-    text: {
-        backgroundColor: "transparent",
-        color: "var(--md-sys-color-primary)",
-    },
-    elevated: {
-        backgroundColor: "var(--md-sys-color-surface-container-low)",
-        color: "var(--md-sys-color-primary)",
-    },
-} as const;
+
 
 export function MaterialButton({onAction, buttonConfig, isLast, position, menuVertical, buttonsVariant}: ButtonProps) {
     const action = buttonConfig.action;
@@ -64,20 +43,11 @@ export function MaterialButton({onAction, buttonConfig, isLast, position, menuVe
 
 
     const {altPressed} = useResizableBounds();
-    const colors = menuColors[buttonsVariant as keyof typeof menuColors];
 
 
     if (menuVertical) {
         return <Menu style={{
             ...compactMenuVars,
-            backgroundColor: colors.backgroundColor,
-            color: colors.color,
-            ...(buttonsVariant === "outlined" && {
-                border: "1px solid var(--md-sys-color-outline)",
-            }),
-            ...(buttonsVariant === "elevated" && {
-                boxShadow: "var(--md-sys-elevation-level1)",
-            }),
         }}>
             <MenuItem onPress={() => onAction(action, buttonConfig)} textValue={title}>
                 <MaterialIcon name={icon}/>
@@ -85,7 +55,7 @@ export function MaterialButton({onAction, buttonConfig, isLast, position, menuVe
 
                 {altPressed && (
                     <div
-                        className="absolute top-1 right-1 w-4 h-4 rounded-2 text-center text-white text-xs"
+                        className="absolute top-1 right-1 w-4 h-4 text-center text-white text-xs"
                         style={{
                             backgroundColor: "var(--md-sys-color-shadow)",
                         }}
@@ -106,9 +76,9 @@ export function MaterialButton({onAction, buttonConfig, isLast, position, menuVe
         onPress={handlePress}
         variant={buttonsVariant}
         className={
-            "relative font-light transition-[border-radius] duration-150 " +
+            "relative font-light transition-[border-radius] " +
             (pressed
-                ? "rounded-[20px]!"
+                ? "rounded-[12px]!"
                 : "rounded-[8px]! " + rounding)
         }
     >
@@ -117,7 +87,7 @@ export function MaterialButton({onAction, buttonConfig, isLast, position, menuVe
 
         {altPressed && (
             <div
-                className="absolute top-1 right-1 w-4 h-4 rounded-2 text-center text-white text-xs"
+                className="absolute top-1 right-1 w-4 h-4 text-center text-white text-xs"
                 style={{
                     backgroundColor: "var(--md-sys-color-shadow)",
                 }}

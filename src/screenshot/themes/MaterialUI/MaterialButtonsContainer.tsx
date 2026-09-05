@@ -1,53 +1,140 @@
 import {ButtonsContainerProps} from "@/screenshot/themes/UIKit.ts";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
+import {useLayoutEffect, useRef, useState} from "react";
 
-export function MaterialButtonsContainer({children, menuVertical}: ButtonsContainerProps) {
+
+const menuColors = {
+    filled: {
+        backgroundColor: "var(--md-sys-color-primary)",
+        color: "var(--md-sys-color-on-primary)",
+    },
+    tonal: {
+        backgroundColor: "var(--md-sys-color-secondary-container)",
+        color: "var(--md-sys-color-on-secondary-container)",
+    },
+    outlined: {
+        backgroundColor: "var(--md-sys-color-surface)",
+        color: "var(--md-sys-color-on-surface)",
+    },
+    text: {
+        backgroundColor: "transparent",
+        color: "var(--md-sys-color-primary)",
+    },
+    elevated: {
+        backgroundColor: "var(--md-sys-color-surface-container-low)",
+        color: "var(--md-sys-color-primary)",
+    },
+} as const;
+
+
+export function MaterialButtonsContainer({children, menuVertical, buttonsVariant}: ButtonsContainerProps) {
     const {x, y, width, height} = useResizableBounds();
     const OFFSET = 20;
 
+    const [verticalOffset, setVerticalOffset] = useState(0);
+
+    const colors = menuColors[buttonsVariant as keyof typeof menuColors];
+
+    const menuRef = useRef<HTMLDivElement>(null);
+
+    const [menuSize, setMenuSize] = useState({
+        width: 0,
+        height: 0,
+    });
+
+
+    useLayoutEffect(() => {
+        if (!menuRef.current) return;
+
+        const rect = menuRef.current.getBoundingClientRect();
+
+        setMenuSize({
+            width: rect.width,
+            height: rect.height,
+        });
+    }, [children, menuVertical, x, y, width, height]);
+
+
+    useLayoutEffect(() => {
+        if (!menuVertical || !menuRef.current) {
+            setVerticalOffset(0);
+            return;
+        }
+
+        const rect = menuRef.current.getBoundingClientRect();
+
+        if (rect.top < 0) {
+            setVerticalOffset(-rect.top);
+        } else if (rect.bottom > window.innerHeight) {
+            setVerticalOffset(window.innerHeight - rect.bottom);
+        } else {
+            setVerticalOffset(0);
+        }
+    }, [menuVertical, menuSize, x, y, width, height]);
+
+
     if (menuVertical) {
-        const MENU_WIDTH = 120;// could be dynamically calculated
-        const fitsRight = x + width + OFFSET + MENU_WIDTH <= window.innerWidth;
-        const fitsLeft = x - OFFSET - MENU_WIDTH >= 0;
-        let transform = "translateY(-100%)"
-        let top = y + height
+        const MENU_WIDTH = menuSize.width || 120;
+
+        const fitsRight =
+            x + width + OFFSET + MENU_WIDTH <= window.innerWidth;
+
+        const fitsLeft =
+            x - OFFSET - MENU_WIDTH >= 0;
+
+        let transform = "translateY(-100%)";
+        let top = y + height;
 
         let left: number;
+
         if (fitsRight) {
             left = x + width + OFFSET;
         } else if (fitsLeft) {
             left = x - OFFSET;
-            transform+=" translateX(-100%)"
+            transform += " translateX(-100%)";
         } else {
-            left = x + width  - OFFSET;
-            transform+=" translateX(-100%)"
-            top-=OFFSET
-
+            left = x + width - OFFSET;
+            transform += " translateX(-100%)";
+            top -= OFFSET;
         }
 
         return (
             <div
-                className="absolute z-10 rounded-[16px]"
-                style={{
-                    left,
-                    top: top,
-                    transform: transform,
-                    backgroundColor: "var(--md-sys-color-primary)",
-                    color: "var(--md-sys-color-on-primary)"
-                }}
+                ref={menuRef}
+                className="absolute z-10"
+                style={{left, top, transform: `${transform} translateY(${verticalOffset}px)`,}}
             >
-                <div className="">
+                <div
+                    className="rounded-[16px]"
+                    style={{
+                        transformOrigin: "bottom center",
+                        animation: "material-menu-expand-up 150ms cubic-bezier(0.2, 0, 0, 1)",
+                        backgroundColor: colors.backgroundColor,
+                        color: colors.color,
+                        ...(buttonsVariant === "outlined" && {
+                            border: "1px solid var(--md-sys-color-outline)",
+                        }),
+                        ...(buttonsVariant === "elevated" && {
+                            boxShadow: "var(--md-sys-elevation-level1)",
+                        }),
+                    }}
+                >
                     {children}
                 </div>
             </div>
         );
     }
 
-    const MENU_HEIGHT = 56;
-    const fitsBottom = y + height + OFFSET + MENU_HEIGHT <= window.innerHeight;
-    const fitsTop = y - OFFSET - MENU_HEIGHT >= 0;
+    const MENU_HEIGHT = menuSize.height;
+
+    const fitsBottom =
+        y + height + OFFSET + MENU_HEIGHT <= window.innerHeight;
+
+    const fitsTop =
+        y - OFFSET - MENU_HEIGHT >= 0;
+
     let top = y + height + OFFSET;
-    let transform = "translateX(-50%)";
+
     if (fitsBottom) {
         top = y + height + OFFSET;
     } else if (fitsTop) {
@@ -55,12 +142,25 @@ export function MaterialButtonsContainer({children, menuVertical}: ButtonsContai
     } else {
         top = y + height - MENU_HEIGHT - OFFSET;
     }
+
     return (
         <div
+            ref={menuRef}
             className="absolute z-10 rounded-full font-light"
-            style={{left: x + width / 2, top, transform}}
+            style={{
+                left: x + width / 2,
+                top,
+                transform: "translateX(-50%)",
+            }}
         >
-            <div className="flex items-center gap-0.5 py-2">
+            <div
+                className="flex items-center gap-0.5 py-2"
+                style={{
+                    transformOrigin: "top center",
+                    animation:
+                        "material-menu-expand-down 150ms cubic-bezier(0.2, 0, 0, 1)",
+                }}
+            >
                 {children}
             </div>
         </div>

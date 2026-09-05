@@ -19,6 +19,8 @@ export interface ButtonProps {
 export interface ButtonsContainerProps {
     children?: ReactNode;
     menuVertical: boolean;
+    buttonsVariant:  "text" | "filled" | "elevated" | "tonal" | "outlined";
+
 }
 
 export interface HandleSettings {

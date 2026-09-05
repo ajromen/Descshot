@@ -77,7 +77,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
                 />
             </ResizableSelection>
             {showMenu && (
-                <UI.ButtonsContainer menuVertical={UI.menuVertical}>
+                <UI.ButtonsContainer menuVertical={UI.menuVertical} buttonsVariant={UI.buttonsVariant}>
                     {settings?.buttons.slice().reverse().map((bc, i, arr) => (
                         <UI.Button key={bc.id} buttonConfig={bc} position={arr.length - i - 1} isLast={i === 0}
                                    onAction={runAction} buttonsVariant={UI.buttonsVariant}
