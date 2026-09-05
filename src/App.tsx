@@ -9,6 +9,7 @@ import {NotificationListener} from "@/NotificationListener.ts";
 import {ThemeConfig} from "@/../src-tauri/bindings/ThemeConfig.ts";
 import {buildTheme} from "@/screenshot/themes/ThemeProvider.tsx";
 import {loadThemeCss} from "@/screenshot/themes/loadThemeCss.ts";
+import {startIconFontLoad} from "@/screenshot/iconFont.ts";
 
 export let UI: UIKit;
 UI = resolveTheme("material");
@@ -17,6 +18,9 @@ UI = resolveTheme("material");
 export default function App() {
     const [loaded, setLoaded] = useState(false);
     const boundsStore = useResizableBounds();
+
+    startIconFontLoad();
+
 
     useEffect(() => {
         invoke<Config>("get_config").then((cfg) => {

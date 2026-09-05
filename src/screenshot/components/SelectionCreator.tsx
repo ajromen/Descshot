@@ -54,7 +54,7 @@ export function SelectionCreator({children}: SelectionCreatorProps) {
         setSize(Math.abs(dx), Math.abs(dy));
     }
 
-    function handleMouseUp() {
+    async function handleMouseUp() {
         window.removeEventListener("mousemove", handleMouseMove);
         window.removeEventListener("mouseup", handleMouseUp);
 

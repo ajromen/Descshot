@@ -1,7 +1,6 @@
 # Descshot
-Cross platform configurable Screenshot, OCR, WebSearch utility. 
 
-
+Cross platform configurable Screenshot, OCR, WebSearch utility.
 
 ## Hyprland layer rule
 
@@ -10,31 +9,45 @@ Add to the bottom of `~/.config/hypr/hyprland/rules.lua`:
 ```lua
 hl.layer_rule({ match = { namespace = "descshot" }, animation = "fade" })   
 ```
-> Change `animation` to anything you like, e.g. `animation="popin 80%"`
 
-
+> Change `animation` to anything you want, e.g. `animation="popin 80%"`
 
 # Development
 
 Build the app
+
 ```
 npm run tauri build
 ```
 
 Run in dev mode
+
 ```
 npm run tauri dev
 ```
 
-
-
 ## Debug
+
 To build with debug mode run:
-```bash
+
+``` shell
 npm run tauri:build-dev
 ```
 
 ## Additional scripts
 
-* `npm run tauri:float`/`tauri dev -- --features force_float` - runs app in floating window (uses normal gtk window not gtk_layer_shell for wlroots)
+* `npm run tauri:float`/`tauri dev -- --features force_float` - runs app in floating window (uses normal gtk window not
+  gtk_layer_shell for wlroots)
+* `npm run tauri:build-dev-fast` - like `tauri:build-dev` with `--debug` flag
 
+## Change material icon set
+
+Run in `public/fonts/` after changing `icons.txt`:
+
+``` shell
+  pyftsubset MaterialSymbolsRounded.woff2 \                             
+  --text-file=icons.txt \
+  --layout-features='*' \
+  --flavor=woff2 \
+  --output-file=MaterialSymbolsRounded-subset.woff2
+```

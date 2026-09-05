@@ -9,14 +9,16 @@ import {Action} from "../../src-tauri/bindings/Action.ts";
 import {OcrResultsOverlay} from "@/screenshot/components/OcrResultsOverlay/OcrResultsOverlay.tsx";
 import {ButtonConfig} from "../../src-tauri/bindings/ButtonConfig.ts";
 import {useEffect} from "react";
+import {useIconFontReady} from "@/screenshot/iconFont.ts";
 
 interface ScreenshotAppProps {
     onComplete: () => void;
 }
 
-// @ts-ignore
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     const {x, y, width, height, showMenu} = useResizableBounds();
+    const fontReady = useIconFontReady();
+
 
     async function runAction(action: Action, button: ButtonConfig) {
         const actionPromise = executeAction(action, {
@@ -76,7 +78,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
                     handleType={UI.handleSettings.handleType}
                 />
             </ResizableSelection>
-            {showMenu && (
+            {showMenu && fontReady && (
                 <UI.ButtonsContainer menuVertical={UI.menuVertical} buttonsVariant={UI.buttonsVariant}>
                     {settings?.buttons.slice().reverse().map((bc, i, arr) => (
                         <UI.Button key={bc.id} buttonConfig={bc} position={arr.length - i - 1} isLast={i === 0}

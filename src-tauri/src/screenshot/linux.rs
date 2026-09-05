@@ -16,7 +16,7 @@ use image::{DynamicImage, ImageFormat};
 use libwayshot::WayshotConnection;
 
 #[cfg(target_os = "linux")]
-pub fn init_layer_shell(app: tauri::AppHandle, window: &WebviewWindow) {
+pub fn init_layer_shell(_app: tauri::AppHandle, window: &WebviewWindow) {
     let gtk_window = window.gtk_window().expect("Expected GTK window");
 
     if descshot_float() {

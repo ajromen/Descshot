@@ -30,17 +30,21 @@ const menuColors = {
 export function MaterialButtonsContainer({children, menuVertical, buttonsVariant}: ButtonsContainerProps) {
     const {x, y, width, height} = useResizableBounds();
     const OFFSET = 20;
-
     const [verticalOffset, setVerticalOffset] = useState(0);
-
     const colors = menuColors[buttonsVariant as keyof typeof menuColors];
-
     const menuRef = useRef<HTMLDivElement>(null);
+    const [menuSize, setMenuSize] = useState({width: 0, height: 0});
+    const [animate, setAnimate] = useState(false);
 
-    const [menuSize, setMenuSize] = useState({
-        width: 0,
-        height: 0,
-    });
+    useLayoutEffect(() => {
+        if (!menuRef.current) return;
+        const rect = menuRef.current.getBoundingClientRect();
+        setMenuSize({width: rect.width, height: rect.height});
+    }, [children, menuVertical, x, y, width, height]);
+
+    useLayoutEffect(() => {
+        setAnimate(true);
+    }, [menuSize]);
 
 
     useLayoutEffect(() => {
@@ -108,7 +112,7 @@ export function MaterialButtonsContainer({children, menuVertical, buttonsVariant
                     className="rounded-[16px]"
                     style={{
                         transformOrigin: "bottom center",
-                        animation: "material-menu-expand-up 150ms cubic-bezier(0.2, 0, 0, 1)",
+                        animation: animate ? "material-menu-expand-up 150ms cubic-bezier(0.2, 0, 0, 1)" : "none",
                         backgroundColor: colors.backgroundColor,
                         color: colors.color,
                         ...(buttonsVariant === "outlined" && {
@@ -157,8 +161,7 @@ export function MaterialButtonsContainer({children, menuVertical, buttonsVariant
                 className="flex items-center gap-0.5 py-2"
                 style={{
                     transformOrigin: "top center",
-                    animation:
-                        "material-menu-expand-down 150ms cubic-bezier(0.2, 0, 0, 1)",
+                    animation: animate ? "material-menu-expand-down 150ms cubic-bezier(0.2, 0, 0, 1)" : "none"
                 }}
             >
                 {children}
