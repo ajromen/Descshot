@@ -1,7 +1,7 @@
 import {MaterialIcon} from "@/screenshot/themes/MaterialUI/MaterialIcon.tsx";
 import {ButtonProps} from "@/screenshot/themes/UIKit.ts";
 import {Menu, Button, MenuItem} from "actify"
-import React from "react";
+import React, {useState} from "react";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 
 const compactMenuVars = {
@@ -51,6 +51,18 @@ export function MaterialButton({onAction, buttonConfig, isLast, position, menuVe
     const title = buttonConfig.title;
     const icon = buttonConfig.icon;
 
+    const [pressed, setPressed] = useState(false);
+    const handlePress = () => {
+        setPressed(true);
+
+        setTimeout(() => {
+            setPressed(false);
+        }, 300);
+
+        onAction(action, buttonConfig);
+    };
+
+
     const {altPressed} = useResizableBounds();
     const colors = menuColors[buttonsVariant as keyof typeof menuColors];
 
@@ -91,9 +103,14 @@ export function MaterialButton({onAction, buttonConfig, isLast, position, menuVe
         rounding = " rounded-l-[20px]!"
     }
     return <Button
-        onPress={() => onAction(action, buttonConfig)}
+        onPress={handlePress}
         variant={buttonsVariant}
-        className={"relative rounded-[8px]! font-light " + rounding}
+        className={
+            "relative font-light transition-[border-radius] duration-150 " +
+            (pressed
+                ? "rounded-[20px]!"
+                : "rounded-[8px]! " + rounding)
+        }
     >
         <MaterialIcon name={icon}/>
         {title}
