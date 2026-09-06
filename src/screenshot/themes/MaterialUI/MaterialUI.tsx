@@ -8,6 +8,7 @@ import {MaterialToast} from "@/screenshot/themes/MaterialUI/MaterialToast.tsx";
 import {MaterialThemeConfig} from "../../../../src-tauri/bindings/MaterialThemeConfig.ts";
 import {MaterialGuides} from "@/screenshot/themes/MaterialUI/MaterialGuides.tsx";
 import "./MaterialUI.css"
+import {MaterialWaitIndicator} from "@/screenshot/themes/MaterialUI/MaterialLoadingIndicator.tsx";
 
 const MaterialUI = {
     Toast: MaterialToast,
@@ -16,6 +17,7 @@ const MaterialUI = {
     ButtonsContainer: MaterialButtonsContainer,
     InnerContainer: MaterialInnerContainer,
     OcrBoxContainer: MaterialOcrBoxContainer,
+    WaitIndicator: MaterialWaitIndicator,
     Guides: MaterialGuides,
 };
 

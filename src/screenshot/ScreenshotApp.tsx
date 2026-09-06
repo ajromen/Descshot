@@ -16,11 +16,12 @@ interface ScreenshotAppProps {
 }
 
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
-    const {x, y, width, height, showMenu} = useResizableBounds();
+    const {x, y, width, height, showMenu, waitingForAction,setWaitingForAction} = useResizableBounds();
     const fontReady = useIconFontReady();
 
 
     async function runAction(action: Action, button: ButtonConfig) {
+        setWaitingForAction(true);
         const actionPromise = executeAction(action, {
             id: button.id,
             imagePath: settings?.screenshot_tmp_location ?? "",
@@ -90,6 +91,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
 
         </SelectionCreator>
         <UI.Toast/>
+        <UI.WaitIndicator waiting={waitingForAction}/>
     </>)
 
 }

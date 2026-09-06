@@ -13,13 +13,13 @@ export interface ButtonProps {
     isLast: boolean;
     position: number;
     menuVertical: boolean;
-    buttonsVariant:  "text" | "filled" | "elevated" | "tonal" | "outlined";
+    buttonsVariant: "text" | "filled" | "elevated" | "tonal" | "outlined";
 }
 
 export interface ButtonsContainerProps {
     children?: ReactNode;
     menuVertical: boolean;
-    buttonsVariant:  "text" | "filled" | "elevated" | "tonal" | "outlined";
+    buttonsVariant: "text" | "filled" | "elevated" | "tonal" | "outlined";
 
 }
 
@@ -52,6 +52,7 @@ export interface UIKit {
     Guides: React.FC<{ showGuides: boolean }>;
     Button: React.FC<ButtonProps>;
     Handle: React.FC<UIHandleProps>;
+    WaitIndicator: React.FC<{ waiting: boolean }>;
     ButtonsContainer: React.FC<ButtonsContainerProps>;
     InnerContainer: React.FC<{
         children?: ReactNode;

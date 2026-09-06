@@ -5,7 +5,7 @@ import {invoke} from "@tauri-apps/api/core";
 import {Config} from "../src-tauri/bindings/Config.ts";
 import {initializeSettings, getScreenshotTmp} from "@/screenshot/settings.ts";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
-import {NotificationListener} from "@/NotificationListener.ts";
+import {NotificationListener} from "@/notificationListener.ts";
 import {ThemeConfig} from "@/../src-tauri/bindings/ThemeConfig.ts";
 import {buildTheme} from "@/screenshot/themes/ThemeProvider.tsx";
 import {loadThemeCss} from "@/screenshot/themes/loadThemeCss.ts";

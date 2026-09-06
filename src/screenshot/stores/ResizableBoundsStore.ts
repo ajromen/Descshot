@@ -16,6 +16,9 @@ interface ResizableBoundsStore {
     setOcrResults: (results: OcrResult[]) => void;
     altPressed: boolean;
     setAltPressed: (ctrlPressed: boolean) => void;
+    waitingForAction: boolean;
+    setWaitingForAction: (waiting: boolean) => void;
+
 }
 
 export const useResizableBounds = create<ResizableBoundsStore>((set) => ({
@@ -32,5 +35,7 @@ export const useResizableBounds = create<ResizableBoundsStore>((set) => ({
     ocrResults: [],
     setOcrResults: (ocrResults) => set({ocrResults}),
     altPressed: false,
-    setAltPressed: (ctrlPressed: boolean) => set({altPressed: ctrlPressed})
+    setAltPressed: (ctrlPressed: boolean) => set({altPressed: ctrlPressed}),
+    waitingForAction: false,
+    setWaitingForAction: (waiting: boolean) => set({waitingForAction: waiting})
 }));

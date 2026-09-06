@@ -13,6 +13,7 @@
     "tauri:build-dev-fast": "tauri build --features force_dev --no-bundle --debug"
   },
   "dependencies": {
+    "@alerix/m3-loading-indicator": "^1.0.5",
     "@base-ui/react": "^1.6.0",
     "@gsap/react": "^2.1.2",
     "@material/material-color-utilities": "^0.4.0",
@@ -46,4 +47,3 @@
     "vite": "^8.0.16"
   }
 }
-
