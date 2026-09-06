@@ -1,3 +1,4 @@
+use std::env::args;
 use crate::window::overlay;
 use std::thread;
 use std::time::Instant;
@@ -20,6 +21,7 @@ use config::themes::css::read_theme_css;
 use window::overlay::{hide_overlay, set_cursor_crosshair, show_overlay};
 
 use window::setup::{close_setup, show_setup};
+use crate::config::themes::{theme_config_path, MaterialThemeConfig, ThemeConfig, THEME_CONFIG};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -27,18 +29,46 @@ pub fn run() {
 
     let single_instance_enabled = config::config().read().unwrap().single_instance_mode;
 
+    let wallpaper= handle_wallpaper_argument();
+
+    if wallpaper.unwrap() && !single_instance_enabled {
+        return;
+    }
+
     let mut builder = tauri::Builder::default().plugin(tauri_plugin_opener::init());
 
     if single_instance_enabled {
         builder = builder.plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
-            if argv.iter().any(|arg| arg == "--reload") {
-                let exe = std::env::current_exe().expect("failed to get executable path");
+            let mut args = argv.iter();
 
-                std::process::Command::new(exe)
-                    .spawn()
-                    .expect("failed to restart Descshot");
+            while let Some(arg) = args.next() {
+                if arg == "--reload" {
+                    let exe = std::env::current_exe()
+                        .expect("failed to get executable path");
 
-                std::process::exit(0);
+                    std::process::Command::new(exe)
+                        .spawn()
+                        .expect("failed to restart Descshot");
+
+                    std::process::exit(0);
+                }
+
+                if arg == "--set-wallpaper" {
+                    let Some(wallpaper_path) = args.next() else {
+                        eprintln!("--set-wallpaper requires a path");
+                        return;
+                    };
+
+                    let handle = app.clone();
+
+                    let _ = app.run_on_main_thread(move || {
+                        if let Err(e) = config::themes::reload_theme_config() {
+                            eprintln!("Failed to reload theme config: {e}");
+                        }
+                    });
+
+                    return;
+                }
             }
 
             let handle = app.clone();
@@ -93,6 +123,35 @@ pub fn run() {
         .expect("error while running tauri application");
 }
 
+fn handle_wallpaper_argument() -> Result<bool, String> {
+    let mut args = std::env::args();
+
+    while let Some(arg) = args.next() {
+        if arg == "--set-wallpaper" {
+            let wallpaper_path = args
+                .next()
+                .ok_or_else(|| "--set-wallpaper requires a path".to_string())?;
+
+            let path = config::themes::theme_config_path("material")?;
+
+            let mut theme = if path.exists() {
+                config::themes::load_material_theme()?
+            } else {
+                config::themes::MaterialThemeConfig::new_default_theme()
+            };
+
+            theme.base.wallpaper_path = wallpaper_path;
+            theme.base.wallpaper_changed = true;
+
+            config::themes::save_material_theme(theme)?;
+
+            return Ok(true);
+        }
+    }
+
+    Ok(false)
+}
+
 pub fn start_overlay(app: &mut tauri::App) {
     let mut t = Instant::now();
     let mut lap = |label: &str| {
@@ -118,6 +177,8 @@ pub fn start_overlay(app: &mut tauri::App) {
     window::overlay::show_overlay(app.handle().clone());
     lap("overlay shown");
 }
+
+
 
 pub fn descshot_dev() -> bool {
     cfg!(feature = "force_dev") || tauri::is_dev()

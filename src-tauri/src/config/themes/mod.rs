@@ -46,7 +46,7 @@ use crate::config::themes::material_variant::MaterialVariant;
 use std::path::PathBuf;
 use crate::config::themes::buttons_variant::ButtonsVariant;
 
-fn theme_config_path(theme_name: &str) -> Result<PathBuf, String> {
+pub fn theme_config_path(theme_name: &str) -> Result<PathBuf, String> {
     Ok(crate::config::Config::get_default_config_path().join(format!("{theme_name}.json")))
 }
 #[tauri::command]
@@ -145,6 +145,28 @@ pub fn init_theme_config(app: tauri::AppHandle) -> Result<(), String> {
         .set(RwLock::new(ThemeConfig::Material(config)))
         .map_err(|_| "theme config already initialized".to_string())
 }
+
+pub fn reload_theme_config() -> Result<(), String> {
+    let path = theme_config_path("material")?;
+
+    let config = if path.exists() {
+        load_material_theme()?
+    } else {
+        MaterialThemeConfig::new_default_theme()
+    };
+
+    let theme_config = THEME_CONFIG
+        .get()
+        .ok_or_else(|| "Theme config not initialized".to_string())?;
+
+    *theme_config
+        .write()
+        .map_err(|_| "Failed to lock theme config".to_string())? =
+        ThemeConfig::Material(config);
+
+    Ok(())
+}
+
 #[tauri::command]
 pub fn get_theme_config() -> ThemeConfig {
     THEME_CONFIG.get().unwrap().read().unwrap().clone()
