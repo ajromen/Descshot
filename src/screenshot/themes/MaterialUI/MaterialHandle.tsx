@@ -56,7 +56,7 @@ export function MaterialHandle({corner, show, handleSettings}: UIHandleProps) {
                     height: vertical ? handleSettings.pillLength : handleSettings.pillThickness,
                     borderRadius: handleSettings.pillThickness / 2,
                     backgroundColor: handleColor,
-
+                    filter: "drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35))",
                 }}
             />
         );

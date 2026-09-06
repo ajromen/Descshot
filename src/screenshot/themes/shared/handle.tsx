@@ -68,11 +68,28 @@ export interface HandleIconProperties {
 
 export function HandleIcon({corner, r, w, size, show, fill, stroke, strokeLinecap}: HandleIconProperties) {
     if (!show) return null;
+
     const d = getHandleIconPath(corner, r, w);
+
     return (
-        <div style={{width: size, height: size}}>
-            <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size}>
-                <path d={d} fill={fill} stroke={stroke} strokeLinecap={strokeLinecap}/>
+        <div
+            style={{
+                width: size,
+                height: size,
+                filter: "drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35))",
+            }}
+        >
+            <svg
+                viewBox={`0 0 ${size} ${size}`}
+                width={size}
+                height={size}
+            >
+                <path
+                    d={d}
+                    fill={fill}
+                    stroke={stroke}
+                    strokeLinecap={strokeLinecap}
+                />
             </svg>
         </div>
     );
