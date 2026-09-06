@@ -69,10 +69,24 @@ pub fn ocr_image(
     let mut results = Vec::new();
     for item in res {
         println!("{:?}", item.text);
+
         let points = item
             .bbox
             .points
             .map(|pts| std::array::from_fn(|i| [pts[i].x + x as f32, pts[i].y + y as f32]));
+
+        // fix 5px left shift
+        let points = points.map(|mut pts| {
+            let dx = pts[1][0] - pts[0][0];
+            let dy = pts[1][1] - pts[0][1];
+            let len = (dx * dx + dy * dy).sqrt();
+            if len > 0.0 {
+                let (ux, uy) = (dx / len, dy / len);
+                pts[0][0] += ux * 5.0; pts[0][1] += uy * 5.0; // start-top
+                pts[3][0] += ux * 5.0; pts[3][1] += uy * 5.0; // start-bottom
+            }
+            pts
+        });
 
         let mut characters: Vec<Character> = Vec::with_capacity(item.characters.len());
 
@@ -112,3 +126,5 @@ pub fn ocr_image(
 
     Ok(results)
 }
+
+

@@ -2,9 +2,10 @@ import type {OcrResult} from "@/../src-tauri/bindings/OcrResult.ts";
 
 type OcrTextBoxesProps = {
     ocrResults: OcrResult[];
+    color: string;
 };
 
-export function OcrTextBoxes({ocrResults,}: OcrTextBoxesProps) {
+export function OcrTextBoxes({ocrResults, color}: OcrTextBoxesProps) {
     return (
         <svg className="absolute inset-0 pointer-events-none" width="100%" height="100%">
             {ocrResults.map((result, ri) => {
@@ -25,7 +26,7 @@ export function OcrTextBoxes({ocrResults,}: OcrTextBoxesProps) {
                         key={ri}
                         points={pointsString}
                         fill="none"
-                        stroke="rgba(61, 133, 224, 0.5)"
+                        stroke={color}
                         strokeWidth="1"
                     />
                 );

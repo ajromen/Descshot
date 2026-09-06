@@ -91,12 +91,15 @@ export function buildMaterialTheme(config: MaterialThemeConfig): UIKit {
         allAxesResize: config.allAxesResize,
     };
 
+    const highlightColor = "color-mix(in srgb, var(--md-sys-color-primary), transparent 50%)"
+
     return {
         ...MaterialUI,
         showGuides,
         handleSettings,
         variant,
         buttonsVariant,
+        highlightColor,
         borderRadius: r,
         menuVertical: config.menuVertical,
     };

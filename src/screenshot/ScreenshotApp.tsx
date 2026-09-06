@@ -67,9 +67,9 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
         <SelectionCreator>
             <OverlayBackground borderRadius={UI.borderRadius}/>
 
-            <OcrResultsOverlay/>
-
             <UI.Guides showGuides={UI.showGuides}/>
+
+            <OcrResultsOverlay color={UI.highlightColor}/>
 
             <ResizableSelection Handle={UI.Handle} borderRadius={UI.borderRadius}
                                 handleSettings={UI.handleSettings}>

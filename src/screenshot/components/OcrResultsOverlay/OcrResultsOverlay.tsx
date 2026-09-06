@@ -10,7 +10,7 @@ import {
 import {quadBounds,} from "./ocrGeometry.ts";
 import {OcrTextBoxes} from "@/screenshot/components/OcrResultsOverlay/OcrTextBoxes.tsx";
 
-export function OcrResultsOverlay() {
+export function OcrResultsOverlay({color}: { color: string }) {
     const {showMenu, ocrResults,} = useResizableBounds();
 
     const containerRef = useRef<HTMLDivElement>(null);
@@ -70,7 +70,7 @@ export function OcrResultsOverlay() {
 
     return (<div ref={containerRef} className="absolute inset-0 pointer-events-none z-5">
 
-            <OcrTextBoxes ocrResults={ocrResults}/>
+            <OcrTextBoxes ocrResults={ocrResults} color={color} />
 
             {ocrResults.map((result, ri) =>
                 result.characters.map((ch, ci) => {
@@ -106,7 +106,7 @@ export function OcrResultsOverlay() {
                 ),
             )}
 
-            <OcrHighlights ocrResults={ocrResults} selectedSpans={selectedSpans}/>
+            <OcrHighlights ocrResults={ocrResults} selectedSpans={selectedSpans} color={color}/>
         </div>
     );
 }

@@ -7,9 +7,10 @@ export type Highlight = Box & { angle: number; };
 type OcrHighlightsProps = {
     ocrResults: OcrResult[];
     selectedSpans: SpanEntry[];
+    color: string;
 };
 
-export function OcrHighlights({ocrResults, selectedSpans,}: OcrHighlightsProps) {
+export function OcrHighlights({ocrResults, selectedSpans, color}: OcrHighlightsProps) {
     const highlights = createHighlights(ocrResults, selectedSpans,);
 
     return (<>
@@ -22,7 +23,7 @@ export function OcrHighlights({ocrResults, selectedSpans,}: OcrHighlightsProps) 
                         top: box.top,
                         width: box.width,
                         height: box.height,
-                        background: "rgba(61,133,224,0.35)",
+                        background: color,
                         transform: `rotate(${box.angle}deg)`,
                         transformOrigin: "left top",
                     }}

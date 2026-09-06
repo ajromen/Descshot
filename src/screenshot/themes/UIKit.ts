@@ -41,6 +41,7 @@ export interface UIHandleProps {
 }
 
 export interface UIKit {
+    highlightColor: string;
     handleSettings: HandleSettings;
     borderRadius: number;
     menuVertical: boolean;
