@@ -16,7 +16,7 @@ interface ScreenshotAppProps {
 }
 
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
-    const {x, y, width, height, showMenu, waitingForAction,setWaitingForAction} = useResizableBounds();
+    const {x, y, width, height, showMenu, waitingForAction, setWaitingForAction} = useResizableBounds();
     const fontReady = useIconFontReady();
 
 

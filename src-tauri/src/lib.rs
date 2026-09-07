@@ -1,8 +1,6 @@
-use std::env::args;
 use crate::window::overlay;
 use std::thread;
 use std::time::Instant;
-use tauri::{Emitter, Listener, Manager};
 
 mod actions;
 mod config;
@@ -21,7 +19,6 @@ use config::themes::css::read_theme_css;
 use window::overlay::{hide_overlay, set_cursor_crosshair, show_overlay};
 
 use window::setup::{close_setup, show_setup};
-use crate::config::themes::{theme_config_path, MaterialThemeConfig, ThemeConfig, THEME_CONFIG};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -54,12 +51,12 @@ pub fn run() {
                 }
 
                 if arg == "--set-wallpaper" {
-                    let Some(wallpaper_path) = args.next() else {
+                    let Some(_wallpaper_path) = args.next() else {
                         eprintln!("--set-wallpaper requires a path");
                         return;
                     };
 
-                    let handle = app.clone();
+                    let _handle = app.clone();
 
                     let _ = app.run_on_main_thread(move || {
                         if let Err(e) = config::themes::reload_theme_config() {

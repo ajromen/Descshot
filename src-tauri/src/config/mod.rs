@@ -26,13 +26,13 @@ use std::sync::{OnceLock, RwLock};
 #[serde(rename_all = "lowercase")]
 pub struct Config {
     pub platform: Platform,
-    pub buttons: Vec<ButtonConfig>,
-    pub theme: Theme,
-    pub color_mode: ColorMode,
     pub onboarding_complete: bool,
-    pub screenshot_save_path: String,
     pub single_instance_mode: bool,
+    pub screenshot_save_path: String,
     pub ocr_model: OcrModel,
+    pub color_mode: ColorMode,
+    pub theme: Theme,
+    pub buttons: Vec<ButtonConfig>,
 }
 
 impl Config {

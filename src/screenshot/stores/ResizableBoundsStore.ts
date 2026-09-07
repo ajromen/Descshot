@@ -18,7 +18,6 @@ interface ResizableBoundsStore {
     setAltPressed: (ctrlPressed: boolean) => void;
     waitingForAction: boolean;
     setWaitingForAction: (waiting: boolean) => void;
-
 }
 
 export const useResizableBounds = create<ResizableBoundsStore>((set) => ({

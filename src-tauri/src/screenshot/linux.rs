@@ -4,11 +4,8 @@ use tauri::WebviewWindow;
 #[cfg(target_os = "linux")]
 use gtk::prelude::*;
 
-#[cfg(target_os = "linux")]
-use glib::Propagation;
 
 use crate::descshot_float;
-use crate::screenshot::hide_overlay;
 use crate::screenshot::wait_group::handle_save;
 #[cfg(target_os = "linux")]
 use gtk_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
