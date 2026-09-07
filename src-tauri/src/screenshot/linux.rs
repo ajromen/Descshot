@@ -12,6 +12,10 @@ use gtk_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 use image::{DynamicImage, ImageFormat};
 use libwayshot::WayshotConnection;
 
+use std::process::{Command, Stdio};
+use std::sync::{Mutex, OnceLock};
+use std::thread::JoinHandle;
+
 #[cfg(target_os = "linux")]
 pub fn init_layer_shell(_app: tauri::AppHandle, window: &WebviewWindow) {
     let gtk_window = window.gtk_window().expect("Expected GTK window");
@@ -100,8 +104,14 @@ fn capture_x11(out_path: &str) -> Result<DynamicImage, String> {
     Ok(image)
 }
 
+static WAYSHOT_CONNECTION: OnceLock<Mutex<WayshotConnection>> = OnceLock::new();
+
+fn get_wayshot_connection() -> &'static Mutex<WayshotConnection> {
+    WAYSHOT_CONNECTION.get_or_init(|| Mutex::new(WayshotConnection::new().unwrap()))
+}
+
 fn capture_wayland(out_path: &str) -> Result<DynamicImage, String> {
-    match WayshotConnection::new() {
+    match get_wayshot_connection().lock() {
         Ok(connection) => match connection.screenshot_all(false) {
             Ok(image_buffer) => {
                 let save_path = out_path.to_string();
@@ -167,7 +177,6 @@ fn capture_portal(out_path: &str) -> Result<DynamicImage, String> {
     })
 }
 
-use std::process::{Command, Stdio};
 
 pub(crate) fn copy_image_to_clipboard(image: &DynamicImage) -> Result<(), String> {
     let mut png = Vec::new();
