@@ -1,8 +1,9 @@
 use crate::actions::get_button_by_id;
 use crate::actions::save::save_image;
-use crate::config::action::Action;
-use crate::config::search_engine::SearchEngine;
 use std::io::Error;
+use crate::config::fields::action::Action;
+use crate::config::fields::search_engine::SearchEngine;
+
 pub fn web_search_image(
     command_name: String,
     image_path: String,

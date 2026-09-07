@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use crate::config::search_engine::SearchEngine;
+use crate::config::fields::search_engine::SearchEngine;
 
 #[derive(Serialize, Deserialize, Debug, ts_rs::TS, Clone)]
 #[ts(export)]

@@ -1,8 +1,8 @@
-use crate::config::button_config::ButtonConfig;
 use crate::config::config;
 use crate::events::{send_notification, Notification};
 use std::io::Error;
-use crate::config::action::Action;
+use crate::config::fields::action::Action;
+use crate::config::fields::button_config::ButtonConfig;
 
 pub mod commands;
 pub mod copy;

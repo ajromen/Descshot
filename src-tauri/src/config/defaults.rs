@@ -1,13 +1,13 @@
-use crate::config::action::Action;
-use crate::config::button_config::ButtonConfig;
-use crate::config::color_mode::ColorMode;
-use crate::config::ocr_model::OcrModel;
-use crate::config::platform::Platform;
-use crate::config::search_engine::SearchEngine;
-use crate::config::theme::Theme;
 use crate::config::Config;
 use std::env;
 use std::path::PathBuf;
+use crate::config::fields::action::Action;
+use crate::config::fields::button_config::ButtonConfig;
+use crate::config::fields::color_mode::ColorMode;
+use crate::config::fields::ocr_model::OcrModel;
+use crate::config::fields::platform::Platform;
+use crate::config::fields::search_engine::SearchEngine;
+use crate::config::fields::theme::Theme;
 
 pub(crate) const APP_NAME: &str = "descshot";
 pub(crate) const CONFIG_FILE_NAME: &str = "config.json";

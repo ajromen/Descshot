@@ -1,17 +1,19 @@
-use crate::config::themes::handle_type::HandleType;
+use crate::config::themes::css::{generate_material_css, write_material_css};
+use crate::config::themes::fields::handle_type::HandleType;
 use material_colors::{
     image::{FilterType, ImageReader},
     theme::ThemeBuilder,
 };
 use serde::{Deserialize, Serialize};
+use std::path::PathBuf;
 use ts_rs::TS;
 
 pub mod css;
-pub mod handle_type;
-mod material_variant;
-mod buttons_variant;
+pub mod fields;
 
 use std::sync::{OnceLock, RwLock};
+use crate::config::themes::fields::buttons_variant::ButtonsVariant;
+use crate::config::themes::fields::material_variant::MaterialVariant;
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[serde(tag = "type", rename_all = "camelCase")]
@@ -40,11 +42,6 @@ pub struct BaseThemeConfig {
     pub pill_thickness: i32,
     pub show_animations: bool,
 }
-
-use crate::config::themes::css::{generate_material_css, write_material_css};
-use crate::config::themes::material_variant::MaterialVariant;
-use std::path::PathBuf;
-use crate::config::themes::buttons_variant::ButtonsVariant;
 
 pub fn theme_config_path(theme_name: &str) -> Result<PathBuf, String> {
     Ok(crate::config::Config::get_default_config_path().join(format!("{theme_name}.json")))
@@ -98,7 +95,7 @@ impl MaterialThemeConfig {
                 show_animations: true,
             },
             variant: MaterialVariant::TonalSpot,
-            buttons_variant: ButtonsVariant::Elevated
+            buttons_variant: ButtonsVariant::Elevated,
         }
     }
 }
@@ -161,8 +158,7 @@ pub fn reload_theme_config() -> Result<(), String> {
 
     *theme_config
         .write()
-        .map_err(|_| "Failed to lock theme config".to_string())? =
-        ThemeConfig::Material(config);
+        .map_err(|_| "Failed to lock theme config".to_string())? = ThemeConfig::Material(config);
 
     Ok(())
 }

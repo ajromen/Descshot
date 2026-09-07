@@ -1,5 +1,5 @@
-use crate::config::action::Action;
 use serde::{Deserialize, Serialize};
+use crate::config::fields::action::Action;
 
 #[derive(Serialize, Deserialize, Debug, ts_rs::TS, Clone)]
 #[ts(export)]

@@ -1,25 +1,19 @@
-pub mod action;
-pub mod button_config;
-pub mod color_mode;
 pub mod commands;
 mod defaults;
-pub mod platform;
-pub mod theme;
 pub mod themes;
-pub mod search_engine;
-mod ocr_model;
+pub mod fields;
 
-use crate::config::ocr_model::OcrModel;
-use crate::config::button_config::ButtonConfig;
-use crate::config::color_mode::ColorMode;
-use crate::config::platform::Platform;
-use crate::config::theme::Theme;
 use serde::{Deserialize, Serialize};
 use std::env;
 use std::fs::File;
 use std::io::{BufReader, BufWriter};
 use std::path::PathBuf;
 use std::sync::{OnceLock, RwLock};
+use crate::config::fields::button_config::ButtonConfig;
+use crate::config::fields::color_mode::ColorMode;
+use crate::config::fields::ocr_model::OcrModel;
+use crate::config::fields::platform::Platform;
+use crate::config::fields::theme::Theme;
 
 #[derive(Serialize, Deserialize, Debug, ts_rs::TS, Clone)]
 #[ts(export)]

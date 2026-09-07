@@ -1,8 +1,8 @@
 use crate::actions::get_button_by_id;
 use crate::actions::save::save_image;
-use crate::config::action::Action;
 use std::io::Error;
 use std::process::Command;
+use crate::config::fields::action::Action;
 
 pub fn custom_command_image(
     command_name: String,

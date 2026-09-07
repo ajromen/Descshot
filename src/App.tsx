@@ -11,6 +11,7 @@ import {buildTheme} from "@/screenshot/themes/ThemeProvider.tsx";
 import {loadThemeCss} from "@/screenshot/themes/loadThemeCss.ts";
 import {startIconFontLoad} from "@/screenshot/iconFont.ts";
 import {ColorModeProvider} from "@/setup/providers/ColorModeProvider.tsx";
+import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 
 export let UI: UIKit;
 UI = resolveTheme("material");
@@ -48,13 +49,19 @@ export default function App() {
                 return;
             }
             if (e.key === "Alt") {
-                boundsStore.setAltPressed(true);
+                useKeyPressedStore.getState().setAltPressed(true);
+            }
+            if (e.key === "Control") {
+                useKeyPressedStore.getState().setCtrlPressed(true);
             }
         };
 
         const onKeyUp = (e: KeyboardEvent) => {
             if (e.key === "Alt") {
-                boundsStore.setAltPressed(false);
+                useKeyPressedStore.getState().setAltPressed(false);
+            }
+            if (e.key === "Control") {
+                useKeyPressedStore.getState().setCtrlPressed(false);
             }
         };
 

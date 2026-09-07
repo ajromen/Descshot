@@ -2,7 +2,7 @@ import {MaterialIcon} from "@/screenshot/themes/MaterialUI/MaterialIcon.tsx";
 import {ButtonProps} from "@/screenshot/themes/UIKit.ts";
 import {Menu, Button, MenuItem} from "actify"
 import React, {useState} from "react";
-import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
+import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 
 const compactMenuVars = {
     paddingBlock: "2px",
@@ -24,7 +24,6 @@ const compactMenuVars = {
 } as React.CSSProperties;
 
 
-
 export function MaterialButton({onAction, buttonConfig, isLast, position, menuVertical, buttonsVariant}: ButtonProps) {
     const action = buttonConfig.action;
     const title = buttonConfig.title;
@@ -42,8 +41,7 @@ export function MaterialButton({onAction, buttonConfig, isLast, position, menuVe
     };
 
 
-    const {altPressed} = useResizableBounds();
-
+    const altPressed = useKeyPressedStore(state => state.altPressed);
 
     if (menuVertical) {
         return <Menu style={{
@@ -51,15 +49,13 @@ export function MaterialButton({onAction, buttonConfig, isLast, position, menuVe
         }}>
             <MenuItem onPress={() => onAction(action, buttonConfig)} textValue={title}>
                 <MaterialIcon name={icon}/>
-                    {title}
+                {title}
 
                 {altPressed && (
-                    <div
-                        className="absolute top-1 right-1 w-4 h-4 text-center text-white text-xs"
-                        style={{
-                            backgroundColor: "var(--md-sys-color-shadow)",
-                        }}
-                    >{position + 1}</div>
+                    <div className="absolute top-1 right-1 w-4 h-4 text-center text-white text-xs"
+                         style={{backgroundColor: "var(--md-sys-color-shadow)",}}>
+                        {position + 1}
+                    </div>
                 )}
             </MenuItem>
         </Menu>
@@ -77,21 +73,16 @@ export function MaterialButton({onAction, buttonConfig, isLast, position, menuVe
         variant={buttonsVariant}
         className={
             "relative font-light transition-[border-radius] " +
-            (pressed
-                ? "rounded-[12px]!"
-                : "rounded-[8px]! " + rounding)
-        }
+            (pressed ? "rounded-[12px]!" : "rounded-[8px]! " + rounding)}
     >
         <MaterialIcon name={icon}/>
         {title}
 
         {altPressed && (
-            <div
-                className="absolute top-1 right-1 w-4 h-4 text-center text-white text-xs"
-                style={{
-                    backgroundColor: "var(--md-sys-color-shadow)",
-                }}
-            >{position + 1}</div>
+            <div className="absolute top-1 right-1 w-4 h-4 text-center text-white text-xs"
+                 style={{backgroundColor: "var(--md-sys-color-shadow)",}}>
+                {position + 1}
+            </div>
         )}
     </Button>
 

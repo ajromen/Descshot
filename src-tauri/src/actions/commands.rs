@@ -4,8 +4,8 @@ use crate::actions::ocr::{ocr_image, OcrResult};
 use crate::actions::save::save_image;
 use crate::actions::send_message;
 use crate::actions::web_search::web_search_image;
-use crate::config::action::Action;
-use crate::config::search_engine::SearchEngine;
+use crate::config::fields::action::Action;
+use crate::config::fields::search_engine::SearchEngine;
 
 #[tauri::command]
 pub async fn save(
