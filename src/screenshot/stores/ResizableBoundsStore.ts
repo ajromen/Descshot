@@ -1,5 +1,4 @@
 import {create} from "zustand";
-import {OcrResult} from "../../../src-tauri/bindings/OcrResult.ts";
 
 interface ResizableBoundsStore {
     x: number;
@@ -12,10 +11,6 @@ interface ResizableBoundsStore {
     setHidden: (hidden: boolean) => void;
     showMenu: boolean
     setMenuVisibility: (showMenu: boolean) => void;
-    ocrResults: OcrResult[];
-    setOcrResults: (results: OcrResult[]) => void;
-    waitingForAction: boolean;
-    setWaitingForAction: (waiting: boolean) => void;
 }
 
 export const useResizableBounds = create<ResizableBoundsStore>((set) => ({
@@ -29,8 +24,4 @@ export const useResizableBounds = create<ResizableBoundsStore>((set) => ({
     setHidden: (hidden) => set({hidden}),
     showMenu: false,
     setMenuVisibility: (showMenu) => set({showMenu}),
-    ocrResults: [],
-    setOcrResults: (ocrResults) => set({ocrResults}),
-    waitingForAction: false,
-    setWaitingForAction: (waiting: boolean) => set({waitingForAction: waiting})
 }));
