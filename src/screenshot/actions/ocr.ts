@@ -1,7 +1,7 @@
 import {invoke} from "@tauri-apps/api/core";
 import {ActionHandler} from "./types";
 import {OcrResult} from "../../../src-tauri/bindings/OcrResult.ts";
-import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
+import {useActionsStore} from "@/screenshot/stores/ActionsStore.ts";
 
 export const ocrAction: ActionHandler<{ type: "ocr" }> =
     async (_, ctx) => {
@@ -13,5 +13,5 @@ export const ocrAction: ActionHandler<{ type: "ocr" }> =
             width: ctx.width,
             height: ctx.height,
         });
-        useResizableBounds.getState().setOcrResults(results);
+        useActionsStore.getState().setOcrResults(results);
     };

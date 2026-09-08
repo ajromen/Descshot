@@ -5,7 +5,7 @@ use tauri::WebviewWindow;
 use gtk::prelude::*;
 
 
-use crate::descshot_float;
+use crate::{descshot_dev, descshot_float};
 use crate::screenshot::wait_group::handle_save;
 #[cfg(target_os = "linux")]
 use gtk_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
@@ -36,6 +36,22 @@ pub fn init_layer_shell(_app: tauri::AppHandle, window: &WebviewWindow) {
         gtk_window.set_keyboard_mode(KeyboardMode::Exclusive);
     }
     gtk_window.set_can_focus(true);
+}
+
+#[cfg(target_os = "linux")]
+pub fn tune_webkit_settings(window: &tauri::WebviewWindow) {
+    use webkit2gtk::{CacheModel, SettingsExt, WebContextExt, WebViewExt};
+
+    let _ = window.with_webview(|webview| {
+        let wv = webview.inner();
+        if let Some(ctx) = WebViewExt::context(&wv) {
+            ctx.set_cache_model(CacheModel::DocumentViewer);
+        }
+        if let Some(settings) = WebViewExt::settings(&wv) {
+            settings.set_enable_page_cache(false);
+            settings.set_enable_developer_extras(false);
+        }
+    });
 }
 
 #[cfg(target_os = "linux")]
@@ -108,6 +124,7 @@ fn get_wayshot_connection() -> &'static Mutex<WayshotConnection> {
     WAYSHOT_CONNECTION.get_or_init(|| Mutex::new(WayshotConnection::new().unwrap()))
 }
 
+
 fn capture_wayland(out_path: &str) -> Result<DynamicImage, String> {
     match get_wayshot_connection().lock() {
         Ok(connection) => match connection.screenshot_all(false) {
@@ -129,9 +146,19 @@ fn capture_wayland(out_path: &str) -> Result<DynamicImage, String> {
 
                 Ok(image_buffer)
             }
-            Err(_) => capture_portal(out_path),
+            Err(e) => {
+                if descshot_dev() {
+                    eprintln!("wayshot screenshot_all failed: {e}, falling back to portal");
+                }
+                capture_portal(out_path)
+            }
         },
-        Err(_) => capture_portal(out_path),
+        Err(e) => {
+            if descshot_dev() {
+                eprintln!("wayshot connection mutex poisoned: {e}, falling back to portal");
+            }
+            capture_portal(out_path)
+        }
     }
 }
 

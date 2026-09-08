@@ -12,6 +12,8 @@ import {loadThemeCss} from "@/screenshot/themes/loadThemeCss.ts";
 import {startIconFontLoad} from "@/screenshot/iconFont.ts";
 import {ColorModeProvider} from "@/setup/providers/ColorModeProvider.tsx";
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
+import {useActionsStore} from "@/screenshot/stores/ActionsStore.ts";
+import {listen} from "@tauri-apps/api/event";
 
 export let UI: UIKit;
 UI = resolveTheme("material");
@@ -20,9 +22,9 @@ UI = resolveTheme("material");
 export default function App() {
     const [loaded, setLoaded] = useState(false);
     const boundsStore = useResizableBounds();
+    const [appHidden, setAppHidden] = useState(false);
 
     startIconFontLoad();
-
 
     useEffect(() => {
         invoke<Config>("get_config").then((cfg) => {
@@ -41,6 +43,10 @@ export default function App() {
                 setLoaded(true);
             });
 
+        });
+
+        const unlisten = listen("overlay-shown", () => {
+            setAppHidden(false);
         });
 
         const onKeyDown = (e: KeyboardEvent) => {
@@ -71,8 +77,13 @@ export default function App() {
         return () => {
             window.removeEventListener("keydown", onKeyDown);
             window.removeEventListener("keyup", onKeyUp);
+            unlisten.then(f => f());
         };
     }, []);
+
+    if (appHidden) {
+        return null;
+    }
 
     if (!loaded) {
         return null;
@@ -83,9 +94,9 @@ export default function App() {
         boundsStore.setMenuVisibility(false);
         boundsStore.setHidden(true);
         boundsStore.setSize(0, 0);
-        boundsStore.setOcrResults([]);
+        useActionsStore.getState().setOcrResults([]);
         boundsStore.setPosition(0, 0);
-
+        setAppHidden(true);
     }
 
 

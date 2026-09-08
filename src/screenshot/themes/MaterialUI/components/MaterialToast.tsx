@@ -2,12 +2,12 @@ import React, {useEffect, useRef, useState} from "react";
 import {SnackbarProvider} from "actify";
 import type {ToastState} from "react-stately";
 import {subscribeToast} from "@/screenshot/notificationStore.ts";
-import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
+import {useActionsStore} from "@/screenshot/stores/ActionsStore.ts";
 
 export function MaterialToast() {
     const stateRef = useRef<ToastState<React.ReactNode> | null>(null);
     const [tone, setTone] = useState<"success" | "error" | "default">("default");
-    const {setWaitingForAction} = useResizableBounds();
+    const setWaitingForAction = useActionsStore(state => state.setWaitingForAction);
     useEffect(() => {
         return subscribeToast((toast) => {
             if (!toast) {

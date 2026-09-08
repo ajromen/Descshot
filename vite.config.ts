@@ -18,6 +18,8 @@ export default defineConfig(() => ({
     clearScreen: false,
 
     build: {
+        assetsInlineLimit: 0,
+        sourcemap: false,
         rollupOptions: {
             input: {
                 main: resolve(__dirname, "index.html"),

@@ -11,6 +11,7 @@ import {ButtonConfig} from "../../src-tauri/bindings/ButtonConfig.ts";
 import {useEffect} from "react";
 import {useIconFontReady} from "@/screenshot/iconFont.ts";
 import {useActionsStore} from "@/screenshot/stores/ActionsStore.ts";
+import {useShallow} from "zustand/react/shallow";
 
 interface ScreenshotAppProps {
     onComplete: () => void;
@@ -18,10 +19,12 @@ interface ScreenshotAppProps {
 
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     const {x, y, width, height, showMenu} = useResizableBounds();
-    const {waitingForAction, setWaitingForAction} = useActionsStore(state => ({
-        waitingForAction: state.waitingForAction,
-        setWaitingForAction: state.setWaitingForAction,
-    }))
+    const {waitingForAction, setWaitingForAction} = useActionsStore(
+        useShallow(state => ({
+            waitingForAction: state.waitingForAction,
+            setWaitingForAction: state.setWaitingForAction,
+        }))
+    );
     const fontReady = useIconFontReady();
 
 
