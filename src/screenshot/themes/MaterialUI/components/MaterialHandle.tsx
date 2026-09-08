@@ -1,6 +1,7 @@
 import {Corner, HandleIcon} from "@/screenshot/themes/shared/handle.tsx";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {UIHandleProps} from "@/screenshot/themes/UIKit.ts";
+import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 
 const edgeCorners: Corner[] = ["top", "right", "bottom", "left"];
 const isEdge = (corner: Corner) => edgeCorners.includes(corner);
@@ -8,13 +9,14 @@ const isVertical = (corner: Corner) => corner === "left" || corner === "right";
 
 
 export function MaterialHandle({corner, show, handleSettings}: UIHandleProps) {
+    const {x, y, width, height} = useResizableBounds()
+    const ctrlPressed = useKeyPressedStore(state => state.ctrlPressed);
+
     if (!show) return null;
     if (handleSettings.handleType == "none") return null;
-
+    if(ctrlPressed) return null;
 
     const handleColor = "var(--md-sys-color-secondary)"
-
-    const {x, y, width, height} = useResizableBounds()
 
     const touching = {
         top: y === 0,
@@ -42,10 +44,9 @@ export function MaterialHandle({corner, show, handleSettings}: UIHandleProps) {
     if (isEdge(corner)) {
         if (!handleSettings.allAxesResize) return null;
         const vertical = isVertical(corner);
-        if (vertical && width < 4 * handleSettings.r + handleSettings.w * 2) {
-            return null;
-        }
-        if (!vertical && width < 4 * handleSettings.r + handleSettings.w * 2) {
+        const size = vertical ? height : width;
+
+        if (size < 4 * handleSettings.r + handleSettings.w * 2) {
             return null;
         }
         return (

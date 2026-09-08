@@ -1,7 +1,7 @@
 import {ButtonsContainerProps} from "@/screenshot/themes/UIKit.ts";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {useLayoutEffect, useRef, useState} from "react";
-
+import {useShallow} from "zustand/react/shallow";
 
 const menuColors = {
     filled: {
@@ -28,7 +28,14 @@ const menuColors = {
 
 
 export function MaterialButtonsContainer({children, menuVertical, buttonsVariant}: ButtonsContainerProps) {
-    const {x, y, width, height} = useResizableBounds();
+    const {x, y, width, height} = useResizableBounds(
+        useShallow(state => ({
+            x: state.x,
+            y: state.y,
+            width: state.width,
+            height: state.height,
+        }))
+    );
     const OFFSET = 20;
     const [verticalOffset, setVerticalOffset] = useState(0);
     const colors = menuColors[buttonsVariant as keyof typeof menuColors];
@@ -131,20 +138,22 @@ export function MaterialButtonsContainer({children, menuVertical, buttonsVariant
 
     const MENU_HEIGHT = menuSize.height;
 
+    const OFFSET_H = 10;
+
     const fitsBottom =
-        y + height + OFFSET + MENU_HEIGHT <= window.innerHeight;
+        y + height + OFFSET_H + MENU_HEIGHT <= window.innerHeight;
 
     const fitsTop =
-        y - OFFSET - MENU_HEIGHT >= 0;
+        y - OFFSET_H - MENU_HEIGHT >= 0;
 
-    let top = y + height + OFFSET;
+    let top = y + height + OFFSET_H;
 
     if (fitsBottom) {
-        top = y + height + OFFSET;
+        top = y + height + OFFSET_H;
     } else if (fitsTop) {
-        top = y - OFFSET - MENU_HEIGHT;
+        top = y - OFFSET_H - MENU_HEIGHT;
     } else {
-        top = y + height - MENU_HEIGHT - OFFSET;
+        top = y + height - MENU_HEIGHT - OFFSET_H;
     }
 
     return (

@@ -1,14 +1,13 @@
 import {HandleSettings, UIKit} from "@/screenshot/themes/UIKit.ts";
-import {MaterialButton} from "@/screenshot/themes/MaterialUI/MaterialButton.tsx";
-import {MaterialButtonsContainer} from "@/screenshot/themes/MaterialUI/MaterialButtonsContainer.tsx";
-import {MaterialHandle} from "@/screenshot/themes/MaterialUI/MaterialHandle.tsx";
-import {MaterialInnerContainer} from "@/screenshot/themes/MaterialUI/MaterialInnerContainer.tsx";
-import {MaterialOcrBoxContainer} from "@/screenshot/themes/MaterialUI/MaterialOcrBoxContainer.tsx";
-import {MaterialToast} from "@/screenshot/themes/MaterialUI/MaterialToast.tsx";
+import {MaterialButton} from "@/screenshot/themes/MaterialUI/components/buttons/MaterialButton.tsx";
+import {MaterialButtonsContainer} from "@/screenshot/themes/MaterialUI/containers/MaterialButtonsContainer.tsx";
+import {MaterialHandle} from "@/screenshot/themes/MaterialUI/components/MaterialHandle.tsx";
+import {MaterialInnerContainer} from "@/screenshot/themes/MaterialUI/containers/MaterialInnerContainer.tsx";
+import {MaterialToast} from "@/screenshot/themes/MaterialUI/components/MaterialToast.tsx";
 import {MaterialThemeConfig} from "../../../../src-tauri/bindings/MaterialThemeConfig.ts";
-import {MaterialGuides} from "@/screenshot/themes/MaterialUI/MaterialGuides.tsx";
+import {MaterialGuides} from "@/screenshot/themes/MaterialUI/components/MaterialGuides.tsx";
 import "./MaterialUI.css"
-import {MaterialWaitIndicator} from "@/screenshot/themes/MaterialUI/MaterialLoadingIndicator.tsx";
+import {MaterialWaitIndicator} from "@/screenshot/themes/MaterialUI/components/MaterialLoadingIndicator.tsx";
 
 const MaterialUI = {
     Toast: MaterialToast,
@@ -16,7 +15,6 @@ const MaterialUI = {
     Button: MaterialButton,
     ButtonsContainer: MaterialButtonsContainer,
     InnerContainer: MaterialInnerContainer,
-    OcrBoxContainer: MaterialOcrBoxContainer,
     WaitIndicator: MaterialWaitIndicator,
     Guides: MaterialGuides,
 };

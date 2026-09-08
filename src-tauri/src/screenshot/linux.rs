@@ -11,10 +11,8 @@ use crate::screenshot::wait_group::handle_save;
 use gtk_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 use image::{DynamicImage, ImageFormat};
 use libwayshot::WayshotConnection;
-
 use std::process::{Command, Stdio};
 use std::sync::{Mutex, OnceLock};
-use std::thread::JoinHandle;
 
 #[cfg(target_os = "linux")]
 pub fn init_layer_shell(_app: tauri::AppHandle, window: &WebviewWindow) {

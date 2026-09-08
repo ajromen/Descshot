@@ -59,7 +59,6 @@ export interface UIKit {
         borderRadius: number;
         handleType: HandleSettings["handleType"];
     }>;
-    OcrBoxContainer: React.FC<{ children?: ReactNode }>;
 }
 
 const defaultMaterialConfig: MaterialThemeConfig = {
