@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import {defineConfig} from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path, {resolve} from "node:path";
@@ -24,6 +24,7 @@ export default defineConfig(() => ({
             input: {
                 main: resolve(__dirname, "index.html"),
                 overlay: resolve(__dirname, "overlay.html"),
+                settings: resolve(__dirname, "settings.html")
             },
         },
     },

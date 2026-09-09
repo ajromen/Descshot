@@ -11,9 +11,9 @@ use ts_rs::TS;
 pub mod css;
 pub mod fields;
 
-use std::sync::{OnceLock, RwLock};
 use crate::config::themes::fields::buttons_variant::ButtonsVariant;
 use crate::config::themes::fields::material_variant::MaterialVariant;
+use std::sync::{OnceLock, RwLock};
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[serde(tag = "type", rename_all = "camelCase")]

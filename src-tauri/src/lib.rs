@@ -18,6 +18,7 @@ use config::themes::css::read_theme_css;
 
 use window::overlay::{hide_overlay, set_cursor_crosshair, show_overlay};
 
+use window::settings::{close_settings, show_settings};
 use window::setup::{close_setup, show_setup};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -26,7 +27,7 @@ pub fn run() {
 
     let single_instance_enabled = config::config().read().unwrap().single_instance_mode;
 
-    let wallpaper= handle_wallpaper_argument();
+    let wallpaper = handle_wallpaper_argument();
 
     if wallpaper.unwrap() && !single_instance_enabled {
         return;
@@ -34,14 +35,16 @@ pub fn run() {
 
     let mut builder = tauri::Builder::default().plugin(tauri_plugin_opener::init());
 
+    let settings_mode = std::env::args().any(|arg| arg == "--settings");
+
+
     if single_instance_enabled {
         builder = builder.plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
             let mut args = argv.iter();
 
             while let Some(arg) = args.next() {
                 if arg == "--reload" {
-                    let exe = std::env::current_exe()
-                        .expect("failed to get executable path");
+                    let exe = std::env::current_exe().expect("failed to get executable path");
 
                     std::process::Command::new(exe)
                         .spawn()
@@ -96,7 +99,7 @@ pub fn run() {
             save_material_theme,
             read_theme_css,
         ])
-        .setup(|app| {
+        .setup( move |app| {
             #[cfg(target_os = "macos")]
             {
                 use tauri::TitleBarStyle;
@@ -105,8 +108,14 @@ pub fn run() {
                     window.set_title_bar_style(TitleBarStyle::Transparent).ok();
                 }
             }
+            if settings_mode{
+                window::settings::create_settings(&app.handle().clone());
+                window::settings::show_settings(app.handle().clone());
+                return Ok(());
+            }
 
             let onboarding_complete = config::config().read().unwrap().onboarding_complete;
+
 
             if onboarding_complete {
                 start_overlay(app);
@@ -174,8 +183,6 @@ pub fn start_overlay(app: &mut tauri::App) {
     window::overlay::show_overlay(app.handle().clone());
     lap("overlay shown");
 }
-
-
 
 pub fn descshot_dev() -> bool {
     cfg!(feature = "force_dev") || tauri::is_dev()

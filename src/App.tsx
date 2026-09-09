@@ -90,13 +90,13 @@ export default function App() {
     }
 
     function restartVariablesAndHide() {
-        invoke("hide_overlay");
         boundsStore.setMenuVisibility(false);
         boundsStore.setHidden(true);
         boundsStore.setSize(0, 0);
         useActionsStore.getState().setOcrResults([]);
         boundsStore.setPosition(0, 0);
         setAppHidden(true);
+        invoke("hide_overlay");
     }
 
 
