@@ -28,35 +28,63 @@ export function OverlayBackground({borderRadius}: ResizableSelectionProps) {
     const urlsRef = useRef<{ img?: string; blurred?: string }>({});
 
     useEffect(() => {
+        console.log("OverlayBackground MOUNT");
         let cancelled = false;
 
-        const refresh = () => {
-            loadAsBlobUrl(settings!.screenshot_tmp_location).then(url => {
-                if (cancelled) { URL.revokeObjectURL(url); return; }
-                if (urlsRef.current.img) URL.revokeObjectURL(urlsRef.current.img);
-                urlsRef.current.img = url;
-                setImageUrl(url);
-            });
-            loadAsBlobUrl(settings!.screenshot_blurred_tmp_location).then(url => {
-                if (cancelled) { URL.revokeObjectURL(url); return; }
-                if (urlsRef.current.blurred) URL.revokeObjectURL(urlsRef.current.blurred);
-                urlsRef.current.blurred = url;
-                setBlurredUrl(url);
-            });
+        const refresh = async () => {
+            const [imgUrl, blurUrl] = await Promise.all([
+                loadAsBlobUrl(settings!.screenshot_tmp_location),
+                loadAsBlobUrl(settings!.screenshot_blurred_tmp_location),
+            ]);
+
+            if (cancelled) {
+                URL.revokeObjectURL(imgUrl);
+                URL.revokeObjectURL(blurUrl);
+                return;
+            }
+
+            if (urlsRef.current.img) {
+                URL.revokeObjectURL(urlsRef.current.img);
+            }
+
+            if (urlsRef.current.blurred) {
+                URL.revokeObjectURL(urlsRef.current.blurred);
+            }
+
+            urlsRef.current = {
+                img: imgUrl,
+                blurred: blurUrl,
+            };
+
+            setImageUrl(imgUrl);
+            setBlurredUrl(blurUrl);
         };
 
         refresh();
 
         let unlisten: (() => void) | undefined;
-        listen("screenshot-updated", refresh).then(fn => { unlisten = fn; });
+
+        listen("screenshot-updated", refresh).then(fn => {
+            unlisten = fn;
+        });
 
         return () => {
             cancelled = true;
             unlisten?.();
-            if (urlsRef.current.img) URL.revokeObjectURL(urlsRef.current.img);
-            if (urlsRef.current.blurred) URL.revokeObjectURL(urlsRef.current.blurred);
+
+            if (urlsRef.current.img) {
+                URL.revokeObjectURL(urlsRef.current.img);
+            }
+
+            if (urlsRef.current.blurred) {
+                URL.revokeObjectURL(urlsRef.current.blurred);
+            }
         };
     }, []);
+
+    if (imageUrl == "") {
+        return null;
+    }
 
     return <>
         <img

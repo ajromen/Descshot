@@ -49,7 +49,6 @@ pub fn tune_webkit_settings(window: &tauri::WebviewWindow) {
         }
         if let Some(settings) = WebViewExt::settings(&wv) {
             settings.set_enable_page_cache(false);
-            settings.set_enable_developer_extras(false);
         }
     });
 }
