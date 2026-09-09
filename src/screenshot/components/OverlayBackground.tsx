@@ -3,6 +3,7 @@ import {convertFileSrc} from "@tauri-apps/api/core";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {useEffect, useRef, useState} from "react";
 import {listen} from "@tauri-apps/api/event";
+import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 
 interface ResizableSelectionProps {
     borderRadius: number,
@@ -26,6 +27,7 @@ export function OverlayBackground({borderRadius}: ResizableSelectionProps) {
     const [imageUrl, setImageUrl] = useState<string>("");
     const [blurredUrl, setBlurredUrl] = useState<string>("");
     const urlsRef = useRef<{ img?: string; blurred?: string }>({});
+    const ctrlPressed = useKeyPressedStore(state => state.ctrlPressed);
 
     useEffect(() => {
         console.log("OverlayBackground MOUNT");
@@ -100,12 +102,12 @@ export function OverlayBackground({borderRadius}: ResizableSelectionProps) {
                 src={blurredUrl}
                 className="absolute inset-0 w-full h-full object-cover"
                 style={{
-                    clipPath: getClipPath(x, y, width, height, borderRadius),
+                    clipPath: getClipPath(x, y, width, height, ctrlPressed ? 0 : borderRadius),
                 }}
             />}
             <div className="absolute inset-0 bg-black/10"
                  style={{
-                     clipPath: getClipPath(x, y, width, height, borderRadius),
+                     clipPath: getClipPath(x, y, width, height, ctrlPressed ? 0 : borderRadius),
                      backgroundColor: "var(--theme-overlay-bg)"
                  }}/>
         </>)}
