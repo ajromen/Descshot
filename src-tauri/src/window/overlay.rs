@@ -44,7 +44,7 @@ fn fullscreen_window(window: &tauri::WebviewWindow) {
 
 #[tauri::command]
 pub fn hide_overlay(app: tauri::AppHandle) {
-    screenshot::hide_overlay(app);
+    screenshot::hide_or_close_overlay(app);
 }
 
 /// Creates but doesn't show the overlay window

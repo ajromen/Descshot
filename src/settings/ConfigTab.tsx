@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import Form, { IChangeEvent } from "@rjsf/core";
-import validator from "@rjsf/validator-ajv8";
-import { invoke } from "@tauri-apps/api/core"; // Tauri v2 path — swap to @tauri-apps/api/tauri if you're on v1
+import { invoke } from "@tauri-apps/api/core";
+import { customizeValidator } from "@rjsf/validator-ajv8";
 import { configSchema, configUiSchema, type Config, type EditableConfig } from "./configSchema";
+export const configValidator = customizeValidator<EditableConfig>();
 
 function toFormData(config: Config): EditableConfig {
     const { buttons, onboarding_complete, ...rest } = config;
@@ -39,7 +40,7 @@ export default function ConfigTab() {
                 schema={configSchema}
                 uiSchema={configUiSchema}
                 formData={toFormData(config)}
-                validator={validator}
+                validator={configValidator}
                 onSubmit={handleSubmit}
             >
                 <button type="submit">Save</button>

@@ -2,10 +2,13 @@ use crate::actions::copy::copy_image;
 use crate::actions::custom_command::custom_command_image;
 use crate::actions::ocr::{ocr_image, OcrResult};
 use crate::actions::save::save_image;
-use crate::actions::send_message;
+use crate::actions::save_as::save_as_image;
 use crate::actions::web_search::web_search_image;
+use crate::actions::{get_button_by_id, send_message};
 use crate::config::fields::action::Action;
 use crate::config::fields::search_engine::SearchEngine;
+use crate::screenshot::{close_overlay, hide_or_close_overlay, hide_overlay};
+use crate::window::overlay::show_overlay;
 
 #[tauri::command]
 pub async fn save(
@@ -161,4 +164,37 @@ pub async fn web_search(
     );
 
     Ok(())
+}
+#[tauri::command]
+pub async fn save_as(
+    id: String,
+    app: tauri::AppHandle,
+    image_path: String,
+    x: u32,
+    y: u32,
+    width: u32,
+    height: u32,
+) -> Result<Option<String>, String> {
+    let button = get_button_by_id(id.clone()).unwrap();
+
+    hide_overlay(app.clone());
+    let result = save_as_image(&app, image_path, x, y, width, height).map_err(|e| e.to_string())?;
+
+    match &result {
+        Some(_) => {
+            send_message(&app, id.as_str(), Action::SaveAs, true);
+        }
+
+        None => {
+            send_message(&app, id.as_str(), Action::SaveAs, false);
+        }
+    }
+
+    if button.close_on_action_completed {
+        close_overlay(app.clone());
+    } else {
+        show_overlay(app.clone());
+    }
+
+    Ok(result)
 }

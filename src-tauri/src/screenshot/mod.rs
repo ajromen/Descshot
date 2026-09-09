@@ -64,14 +64,24 @@ pub fn capture_screen(app: tauri::AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+pub fn hide_or_close_overlay(app: tauri::AppHandle) {
+    if config().read().unwrap().single_instance_mode {
+        hide_overlay(app)
+    } else {
+        close_overlay(app)
+    }
+}
+
 pub fn hide_overlay(app: tauri::AppHandle) {
     if let Some(window) = app.get_webview_window("overlay") {
-        if config().read().unwrap().single_instance_mode {
-            window.hide().unwrap();
-        } else {
-            window.close().unwrap();
-            app.exit(0);
-        }
+        window.hide().unwrap();
+    }
+}
+
+pub fn close_overlay(app: tauri::AppHandle) {
+    if let Some(window) = app.get_webview_window("overlay") {
+        window.close().unwrap();
+        app.exit(0);
     }
 }
 

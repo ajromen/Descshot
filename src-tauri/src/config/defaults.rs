@@ -1,6 +1,3 @@
-use crate::config::Config;
-use std::env;
-use std::path::PathBuf;
 use crate::config::fields::action::Action;
 use crate::config::fields::button_config::ButtonConfig;
 use crate::config::fields::color_mode::ColorMode;
@@ -8,6 +5,9 @@ use crate::config::fields::ocr_model::OcrModel;
 use crate::config::fields::platform::Platform;
 use crate::config::fields::search_engine::SearchEngine;
 use crate::config::fields::theme::Theme;
+use crate::config::Config;
+use std::env;
+use std::path::PathBuf;
 
 pub(crate) const APP_NAME: &str = "descshot";
 pub(crate) const CONFIG_FILE_NAME: &str = "config.json";
@@ -61,23 +61,32 @@ pub(crate) fn default_buttons() -> Vec<ButtonConfig> {
         ButtonConfig {
             id: "save".into(),
             title: "Save".into(),
-            icon: "download".into(),
+            icon: "save".into(),
             action: Action::Save,
             close_on_action_completed: false,
             success_message: "Image successfully saved at {}!".into(),
-            fail_message: "Failed to save image at {}".into(),
+            fail_message: "Failed to save image".into(),
         },
         ButtonConfig {
-            id: "search".into(),
-            title: "Search".into(),
-            icon: "image_search".into(),
-            action: Action::WebSearch {
-                search_engine: SearchEngine::GoogleLens,
-            },
+            id: "save_as".into(),
+            title: "Save As".into(),
+            icon: "save_as".into(),
+            action: Action::SaveAs,
             close_on_action_completed: true,
-            success_message: "Image opened successfully in external browser".into(),
-            fail_message: "Failed to search image.".into(),
+            success_message: "Image successfully saved at {}!".into(),
+            fail_message: "Failed to save image".into(),
         },
+        // ButtonConfig {
+        //     id: "search".into(),
+        //     title: "Search".into(),
+        //     icon: "image_search".into(),
+        //     action: Action::WebSearch {
+        //         search_engine: SearchEngine::GoogleLens,
+        //     },
+        //     close_on_action_completed: true,
+        //     success_message: "Image opened successfully in external browser".into(),
+        //     fail_message: "Failed to search image.".into(),
+        // },
         ButtonConfig {
             id: "ocr".into(),
             title: "Text".into(),
@@ -92,7 +101,22 @@ pub(crate) fn default_buttons() -> Vec<ButtonConfig> {
             title: "Open".into(),
             icon: "brush".into(),
             action: Action::CustomCommand {
-                command: "xdg-open".parse().unwrap(),
+                command: {
+                    #[cfg(target_os = "linux")]
+                    {
+                        "xdg-open".to_string()
+                    }
+
+                    #[cfg(target_os = "windows")]
+                    {
+                        "explorer".to_string()
+                    }
+
+                    #[cfg(target_os = "macos")]
+                    {
+                        "open".to_string()
+                    }
+                },
             },
             close_on_action_completed: true,
             success_message: "Image action completed".into(),

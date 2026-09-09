@@ -1,14 +1,15 @@
 use crate::config::config;
-use crate::events::{send_notification, Notification};
-use std::io::Error;
 use crate::config::fields::action::Action;
 use crate::config::fields::button_config::ButtonConfig;
+use crate::events::{send_notification, Notification};
+use std::io::Error;
 
 pub mod commands;
 pub mod copy;
 mod custom_command;
 mod ocr;
 pub mod save;
+pub mod save_as;
 mod web_search;
 
 pub(crate) fn get_button_by_id(id: String) -> Result<ButtonConfig, Error> {
@@ -38,7 +39,7 @@ pub(crate) fn get_message_text(id: &str, success: bool) -> String {
     }
 }
 
-pub(crate) fn send_message(app: &tauri::AppHandle, id: &str,action: Action, success: bool) {
+pub(crate) fn send_message(app: &tauri::AppHandle, id: &str, action: Action, success: bool) {
     let message = get_message_text(id, success);
     if message.is_empty() {
         return;
@@ -48,6 +49,7 @@ pub(crate) fn send_message(app: &tauri::AppHandle, id: &str,action: Action, succ
         Action::Copy => Notification::CopyDone { message, success },
         Action::Ocr => Notification::OcrDone { message, success },
         Action::Save => Notification::SaveDone { message, success },
+        Action::SaveAs => Notification::SaveDone { message,  success },
         Action::WebSearch { .. } => Notification::WebSearchDone { message, success },
         Action::CustomCommand { .. } => Notification::CustomCommandDone { message, success },
     };

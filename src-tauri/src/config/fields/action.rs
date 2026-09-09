@@ -8,6 +8,7 @@ pub enum Action {
     Copy,
     Ocr,
     Save,
+    SaveAs,
     WebSearch{ search_engine: SearchEngine},
     CustomCommand { command: String },
 }

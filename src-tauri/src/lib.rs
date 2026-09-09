@@ -8,7 +8,7 @@ mod events;
 mod screenshot;
 mod window;
 
-use actions::commands::{copy, custom_command, ocr, save, web_search};
+use actions::commands::{copy, custom_command, ocr, save, save_as, web_search};
 
 use config::commands::{get_config, set_config};
 
@@ -36,7 +36,6 @@ pub fn run() {
     let mut builder = tauri::Builder::default().plugin(tauri_plugin_opener::init());
 
     let settings_mode = std::env::args().any(|arg| arg == "--settings");
-
 
     if single_instance_enabled {
         builder = builder.plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
@@ -89,8 +88,11 @@ pub fn run() {
             set_cursor_crosshair,
             show_setup,
             close_setup,
+            show_settings,
+            close_settings,
             copy,
             save,
+            save_as,
             ocr,
             custom_command,
             web_search,
@@ -99,7 +101,7 @@ pub fn run() {
             save_material_theme,
             read_theme_css,
         ])
-        .setup( move |app| {
+        .setup(move |app| {
             #[cfg(target_os = "macos")]
             {
                 use tauri::TitleBarStyle;
@@ -108,14 +110,13 @@ pub fn run() {
                     window.set_title_bar_style(TitleBarStyle::Transparent).ok();
                 }
             }
-            if settings_mode{
+            if settings_mode {
                 window::settings::create_settings(&app.handle().clone());
                 window::settings::show_settings(app.handle().clone());
                 return Ok(());
             }
 
             let onboarding_complete = config::config().read().unwrap().onboarding_complete;
-
 
             if onboarding_complete {
                 start_overlay(app);
@@ -125,6 +126,8 @@ pub fn run() {
 
             Ok(())
         })
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_opener::init())
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
