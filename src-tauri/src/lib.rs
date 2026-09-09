@@ -1,4 +1,5 @@
 use crate::window::overlay;
+use tauri::Manager;
 use std::thread;
 use std::time::Instant;
 
@@ -84,6 +85,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             get_config,
             set_config,
+            get_screenshot_temp_dir,
             show_overlay,
             hide_overlay,
             set_cursor_crosshair,
@@ -129,6 +131,12 @@ pub fn run() {
         .expect("error while running tauri application");
 }
 
+#[tauri::command]
+fn get_screenshot_temp_dir() -> String {
+    let mut path = std::env::temp_dir();
+    path.push("");
+    path.to_string_lossy().to_string()
+}
 fn handle_wallpaper_argument() -> Result<bool, String> {
     let mut args = std::env::args();
 

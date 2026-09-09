@@ -1,3 +1,5 @@
+use image::{DynamicImage, ImageFormat};
+
 #[cfg(target_os = "macos")]
 extern "C" {
     fn capture_screen_macos(
@@ -41,35 +43,40 @@ pub(crate) fn capture_screen(out_path: &str) -> Result<DynamicImage, String> {
             .ok_or_else(|| "Failed to create image".to_string())?,
     );
 
-    let image_to_save = image.clone();
-    let out_path = out_path.to_string();
+    image
+    .save_with_format(out_path, image::ImageFormat::Png)
+    .map_err(|e| format!("Failed to save screenshot: {e}"))?;
 
-    std::thread::spawn(move || {
-        if let Err(e) = image_to_save.save_with_format(out_path, image::ImageFormat::Png) {
-            eprintln!("Failed to save screenshot: {e}");
-        }
-    });
-
-    Ok(image)
+Ok(image)
 }
 
 #[cfg(target_os = "macos")]
 pub(crate) fn copy_image_to_clipboard(image: &DynamicImage) -> Result<(), String> {
-    use image::ImageEncoder;
+    use std::ffi::c_void;
+    use std::io::Cursor;
     use objc2_app_kit::{NSPasteboard, NSPasteboardTypeTIFF};
     use objc2_foundation::NSData;
 
-    let mut tiff = Vec::new();
+    let mut tiff = Cursor::new(Vec::new());
+
     image
         .write_to(&mut tiff, ImageFormat::Tiff)
         .map_err(|e| format!("Failed to encode image as TIFF: {e}"))?;
 
+    let tiff = tiff.into_inner();
+
     unsafe {
-        let pb = NSPasteboard::general();
+        let pb = NSPasteboard::generalPasteboard();
+
         pb.clearContents();
-        let data = NSData::dataWithBytes_length_(tiff.as_ptr(), tiff.len() as u64);
-        pb.setData_forType_(data, NSPasteboardTypeTIFF);
+
+        let data = NSData::dataWithBytes_length(
+            tiff.as_ptr() as *const c_void,
+            tiff.len(),
+        );
+
+        pb.setData_forType(Some(&data), NSPasteboardTypeTIFF);
     }
 
     Ok(())
-}   
+}
