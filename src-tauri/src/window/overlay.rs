@@ -1,5 +1,6 @@
 use tauri::{Emitter, Manager, WebviewWindowBuilder};
 use crate::screenshot;
+#[cfg(target_os = "linux")]
 use crate::screenshot::linux::tune_webkit_settings;
 
 /// Shows overlay window / create and shows it if it doesn't exist
@@ -9,6 +10,7 @@ pub fn show_overlay(app: tauri::AppHandle) {
         window.show().unwrap();
         window.set_focus().unwrap();
 
+        #[cfg(target_os = "linux")]
         if !gtk_layer_shell::is_supported(){
             window.set_fullscreen(true).unwrap();
         }
@@ -79,6 +81,13 @@ pub fn create_overlay(app: tauri::AppHandle) {
 
         fullscreen_window(&window);
     }
+
+    #[cfg(target_os = "macos")]
+{
+    window.set_always_on_top(true).unwrap();
+    window.set_fullscreen(true).unwrap();
+    window.set_focus().unwrap();
+}
 }
 
 #[tauri::command]
