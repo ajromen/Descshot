@@ -1,19 +1,20 @@
 pub mod commands;
 mod defaults;
-pub mod themes;
 pub mod fields;
+pub mod themes;
 
+use crate::config::fields::button_config::ButtonConfig;
+use crate::config::fields::color_mode::ColorMode;
+use crate::config::fields::ocr_model::OcrModel;
+use crate::config::fields::platform::Platform;
+use crate::config::fields::theme::Theme;
 use serde::{Deserialize, Serialize};
 use std::env;
 use std::fs::File;
 use std::io::{BufReader, BufWriter};
 use std::path::PathBuf;
 use std::sync::{OnceLock, RwLock};
-use crate::config::fields::button_config::ButtonConfig;
-use crate::config::fields::color_mode::ColorMode;
-use crate::config::fields::ocr_model::OcrModel;
-use crate::config::fields::platform::Platform;
-use crate::config::fields::theme::Theme;
+use crate::config::themes::theme_config_path;
 
 #[derive(Serialize, Deserialize, Debug, ts_rs::TS, Clone)]
 #[ts(export)]
@@ -98,6 +99,12 @@ pub fn init() -> Result<bool, std::io::Error> {
         .expect("Config already initialized");
 
     Ok(onboarding_complete)
+}
+
+pub fn reload() -> Result<(), std::io::Error> {
+    let new_config = Config::load_or_init()?;
+    *config().write().unwrap() = new_config;
+    Ok(())
 }
 
 pub fn config() -> &'static RwLock<Config> {

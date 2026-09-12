@@ -1,7 +1,9 @@
-use tauri::{Emitter, Manager, WebviewWindowBuilder};
-use crate::screenshot;
 #[cfg(target_os = "linux")]
 use crate::screenshot::linux::tune_webkit_settings;
+use crate::{config, descshot_dev, screenshot, window};
+use std::thread;
+use std::time::Instant;
+use tauri::{Emitter, Manager, WebviewWindowBuilder};
 
 /// Shows overlay window / create and shows it if it doesn't exist
 #[tauri::command]
@@ -11,7 +13,7 @@ pub fn show_overlay(app: tauri::AppHandle) {
         window.set_focus().unwrap();
 
         #[cfg(target_os = "linux")]
-        if !gtk_layer_shell::is_supported(){
+        if !gtk_layer_shell::is_supported() {
             window.set_fullscreen(true).unwrap();
         }
 
@@ -69,9 +71,7 @@ pub fn create_overlay(app: tauri::AppHandle) {
     #[cfg(target_os = "linux")]
     {
         crate::screenshot::linux::init_layer_shell(app, &window);
-        tune_webkit_settings(&window);
-
-        return;
+        tune_webkit_settings(&window)
     }
 
     #[cfg(target_os = "windows")]
@@ -80,14 +80,20 @@ pub fn create_overlay(app: tauri::AppHandle) {
         window.set_focus().unwrap();
 
         fullscreen_window(&window);
+        return;
     }
 
     #[cfg(target_os = "macos")]
-{
-    window.set_always_on_top(true).unwrap();
-    window.set_fullscreen(true).unwrap();
-    window.set_focus().unwrap();
-}
+    {
+        window.set_always_on_top(true).unwrap();
+        window.set_fullscreen(true).unwrap();
+        window.set_focus().unwrap();
+
+        use tauri::TitleBarStyle;
+
+        window.set_title_bar_style(TitleBarStyle::Transparent).ok();
+        return;
+    }
 }
 
 #[tauri::command]
@@ -100,4 +106,31 @@ pub fn set_cursor_crosshair(app: tauri::AppHandle, enabled: bool) {
         };
         window.set_cursor_icon(icon).ok();
     }
+}
+
+/// Starts overlay creation process
+pub fn start_overlay(app: &mut tauri::App) {
+    let mut t = Instant::now();
+    let mut lap = |label: &str| {
+        if descshot_dev() {
+            println!("{label}: {:?}", t.elapsed());
+            t = Instant::now();
+        }
+    };
+
+    config::themes::init_theme_config(app.handle().clone())
+        .expect("failed to initialize theme config");
+    lap("start");
+    let handle = app.handle().clone();
+    let handle = thread::spawn(move || {
+        screenshot::capture_screen(handle).unwrap();
+    });
+    create_overlay(app.handle().clone());
+    lap("overlay created");
+
+    handle.join().unwrap();
+    lap("wait for screenshot");
+
+    window::overlay::show_overlay(app.handle().clone());
+    lap("overlay shown");
 }

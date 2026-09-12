@@ -12,6 +12,13 @@ use libblur::{ConvolutionMode, EdgeMode, EdgeMode2D, GaussianBlurParams, Threadi
 use std::time::Instant;
 use tauri::{Emitter, Manager};
 
+#[tauri::command]
+pub fn get_screenshot_temp_dir() -> String {
+    let mut path = std::env::temp_dir();
+    path.push("");
+    path.to_string_lossy().to_string()
+}
+
 pub fn capture_screen(app: tauri::AppHandle) -> Result<(), String> {
     let original_path = std::env::temp_dir().join("circle_search_capture.png");
     let blurred_path = std::env::temp_dir().join("circle_search_capture_blurred.bmp");
