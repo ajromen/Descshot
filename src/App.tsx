@@ -14,6 +14,7 @@ import {ColorModeProvider} from "@/setup/providers/ColorModeProvider.tsx";
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 import {useActionsStore} from "@/screenshot/stores/ActionsStore.ts";
 import {listen} from "@tauri-apps/api/event";
+import {initScreenshotImageStore} from "@/screenshot/stores/ScreenshotImageStore.ts";
 
 export let UI: UIKit;
 UI = resolveTheme("material");
@@ -26,30 +27,35 @@ export default function App() {
 
     startIconFontLoad();
 
+
     useEffect(() => {
+
         Promise.all([
-    invoke<Config>("get_config"),
-    invoke<string>("get_screenshot_temp_dir"),
-]).then(([cfg, tempDir]) => {
-    const separator = tempDir.endsWith("/") ? "" : "/";
+            invoke<Config>("get_config"),
+            invoke<string>("get_screenshot_temp_dir"),
+        ]).then(([cfg, tempDir]) => {
+            const separator = tempDir.endsWith("/") ? "" : "/";
 
-    initializeSettings({
-        platform: cfg.platform,
-        buttons: cfg.buttons,
-        theme: cfg.theme,
-        color_mode: cfg.color_mode,
-        screenshot_tmp_location:
-            tempDir + separator + "circle_search_capture.png",
-        screenshot_blurred_tmp_location:
-            tempDir + separator + "circle_search_capture_blurred.bmp",
-    });
+            initializeSettings({
+                platform: cfg.platform,
+                buttons: cfg.buttons,
+                theme: cfg.theme,
+                color_mode: cfg.color_mode,
+                screenshot_tmp_location:
+                    tempDir + separator + "circle_search_capture.png",
+                screenshot_blurred_tmp_location:
+                    tempDir + separator + "circle_search_capture_blurred.bmp",
+            });
 
-    invoke<ThemeConfig>("get_theme_config").then(async (themeCfg) => {
-        UI = buildTheme(themeCfg);
-        await loadThemeCss(themeCfg);
-        setLoaded(true);
-    });
-});
+            void initScreenshotImageStore();
+
+            invoke<ThemeConfig>("get_theme_config").then(async (themeCfg) => {
+                UI = buildTheme(themeCfg);
+                await loadThemeCss(themeCfg);
+                setLoaded(true);
+            });
+        });
+
 
         const unlisten = listen("overlay-shown", () => {
             setAppHidden(false);

@@ -1,9 +1,8 @@
-mod theme_change;
 mod reload;
+mod theme_change;
 
 use crate::{cli, config, screenshot};
 use tauri::{Builder, Wry};
-
 
 use crate::cli::cli_commands::CliCommands;
 use crate::core::reload::handle_reload_app;
@@ -11,22 +10,12 @@ use crate::core::theme_change::handle_wallpaper_changed;
 use crate::window::overlay::{show_overlay, start_overlay};
 use crate::window::setup::create_setup;
 
-pub fn handle_single_instance_mode(builder: Builder<Wry>) -> Builder<Wry> {
-    builder.plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
-        handle_cli_commands(app.clone(), true);
-
-        let app_handle = app.clone();
-        let _ = app.run_on_main_thread(move || {
-            screenshot::capture_screen(app_handle.clone()).expect("Error capturing the screenshot");
-            show_overlay(app_handle.clone());
-        });
-    }))
-}
-
-fn handle_cli_commands(app: tauri::AppHandle, single_instance_mode: bool) {
+fn handle_cli_commands(app: tauri::AppHandle, single_instance_mode: bool) -> bool {
     let commands = cli::parse_args(std::env::args());
+    let mut handled = false;
 
     for command in commands {
+        handled = true;
         match command {
             CliCommands::ChangeWallpaper { path } => {
                 handle_wallpaper_changed(app.clone(), path, single_instance_mode)
@@ -38,12 +27,34 @@ fn handle_cli_commands(app: tauri::AppHandle, single_instance_mode: bool) {
             CliCommands::RunSettings => {}
         }
     }
+
+    handled
+}
+
+pub fn handle_single_instance_mode(builder: Builder<Wry>) -> Builder<Wry> {
+    builder.plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
+        let handled = handle_cli_commands(app.clone(), true);
+
+        if handled {
+            return;
+        }
+
+        let app_handle = app.clone();
+        let _ = app.run_on_main_thread(move || {
+            screenshot::capture_screen(app_handle.clone()).expect("Error capturing the screenshot");
+            show_overlay(app_handle.clone());
+        });
+    }))
 }
 
 pub fn run_app(builder: Builder<Wry>) -> Builder<Wry> {
     builder
         .setup(move |app| {
-            handle_cli_commands(app.handle().clone(), false);
+            let handled = handle_cli_commands(app.handle().clone(), false);
+
+            if handled {
+                return Ok(());
+            }
 
             let onboarding_complete = config::config().read().unwrap().onboarding_complete;
 

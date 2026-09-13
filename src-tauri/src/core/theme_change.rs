@@ -1,6 +1,6 @@
-use crate::config;
 use crate::config::config;
 use crate::config::themes::theme_config_path;
+use crate::{config, descshot_dev};
 
 pub fn handle_wallpaper_changed(
     app: tauri::AppHandle,
@@ -13,6 +13,9 @@ pub fn handle_wallpaper_changed(
     let mut theme = if path.exists() {
         config::themes::load_material_theme()?
     } else {
+        if descshot_dev() {
+            println!("theme not found generating new");
+        }
         config::themes::MaterialThemeConfig::new_default_theme()
     };
 

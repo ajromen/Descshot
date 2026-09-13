@@ -20,7 +20,6 @@ export function startIconFontLoad() {
 }
 
 export function iconFontReady() {
-    // safe to call even if startIconFontLoad() was never called
     return loadPromise ?? startIconFontLoad();
 }
 
@@ -33,7 +32,10 @@ export function useIconFontReady() {
         if (ready) return;
         let cancelled = false;
         iconFontReady().then(() => {
-            if (!cancelled) setReady(true);
+            if (!cancelled) {
+                setReady(true);
+                console.log("font ready at", performance.now());
+            }
         });
         return () => { cancelled = true; };
     }, [ready]);
