@@ -14,7 +14,6 @@ use std::fs::File;
 use std::io::{BufReader, BufWriter};
 use std::path::PathBuf;
 use std::sync::{OnceLock, RwLock};
-use crate::config::themes::theme_config_path;
 
 #[derive(Serialize, Deserialize, Debug, ts_rs::TS, Clone)]
 #[ts(export)]

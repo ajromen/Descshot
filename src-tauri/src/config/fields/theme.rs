@@ -1,5 +1,3 @@
-use crate::config::themes::fields::material_variant::MaterialVariant;
-use material_colors::dynamic_color::Variant;
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, Debug, ts_rs::TS, Clone, Copy, PartialEq)]

@@ -96,17 +96,6 @@ pub fn create_overlay(app: tauri::AppHandle) {
     }
 }
 
-#[tauri::command]
-pub fn set_cursor_crosshair(app: tauri::AppHandle, enabled: bool) {
-    if let Some(window) = app.get_webview_window("overlay") {
-        let icon = if enabled {
-            tauri::CursorIcon::Crosshair
-        } else {
-            tauri::CursorIcon::Default
-        };
-        window.set_cursor_icon(icon).ok();
-    }
-}
 
 /// Starts overlay creation process
 pub fn start_overlay(app: &mut tauri::App) {

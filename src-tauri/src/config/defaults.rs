@@ -3,7 +3,6 @@ use crate::config::fields::button_config::ButtonConfig;
 use crate::config::fields::color_mode::ColorMode;
 use crate::config::fields::ocr_model::OcrModel;
 use crate::config::fields::platform::Platform;
-use crate::config::fields::search_engine::SearchEngine;
 use crate::config::fields::theme::Theme;
 use crate::config::Config;
 use std::env;

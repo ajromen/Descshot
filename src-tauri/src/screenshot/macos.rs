@@ -1,4 +1,3 @@
-use image::{DynamicImage, ImageFormat};
 
 #[cfg(target_os = "macos")]
 extern "C" {

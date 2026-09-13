@@ -1,4 +1,4 @@
-pub fn handle_reload_app(app: tauri::AppHandle, single_instance_mode: bool) {
+pub fn handle_reload_app(_app: tauri::AppHandle, single_instance_mode: bool) {
     if !single_instance_mode {
         return;
     }

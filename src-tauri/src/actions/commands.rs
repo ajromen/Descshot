@@ -7,7 +7,7 @@ use crate::actions::web_search::web_search_image;
 use crate::actions::{get_button_by_id, send_message};
 use crate::config::fields::action::Action;
 use crate::config::fields::search_engine::SearchEngine;
-use crate::screenshot::{close_overlay, hide_or_close_overlay, hide_overlay};
+use crate::screenshot::{close_overlay, hide_overlay};
 use crate::window::overlay::show_overlay;
 
 #[tauri::command]

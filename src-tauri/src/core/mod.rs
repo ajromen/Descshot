@@ -1,14 +1,9 @@
 mod theme_change;
 mod reload;
 
-use crate::window::overlay;
-use crate::window::settings::start_settings;
-use crate::{cli, config, screenshot, window};
+use crate::{cli, config, screenshot};
 use tauri::{Builder, Wry};
 
-use std::thread;
-use std::time::Instant;
-use tauri::Manager;
 
 use crate::cli::cli_commands::CliCommands;
 use crate::core::reload::handle_reload_app;

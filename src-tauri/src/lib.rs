@@ -14,10 +14,8 @@ use config::themes::{get_theme_config, load_material_theme, save_material_theme}
 
 use config::themes::css::read_theme_css;
 
-use window::overlay::{hide_overlay, set_cursor_crosshair, show_overlay};
+use window::overlay::{hide_overlay, show_overlay};
 
-use crate::window::overlay::start_overlay;
-use crate::window::setup::create_setup;
 use screenshot::get_screenshot_temp_dir;
 use window::settings::{close_settings, show_settings};
 use window::setup::{close_setup, show_setup};
