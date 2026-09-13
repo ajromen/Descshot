@@ -1,8 +1,3 @@
-use crate::window::overlay;
-use std::thread;
-use std::time::Instant;
-use tauri::Manager;
-
 mod actions;
 mod cli;
 mod config;
@@ -28,10 +23,38 @@ use window::settings::{close_settings, show_settings};
 use window::setup::{close_setup, show_setup};
 
 pub fn run() {
+    config::init().expect("failed to initialize config");
 
-    core::run()
+    let mut builder = tauri::Builder::default().plugin(tauri_plugin_opener::init());
 
+    if config::config().read().unwrap().single_instance_mode {
+        builder = core::handle_single_instance_mode(builder);
+    }
 
+    core::run_app(builder)
+        .invoke_handler(tauri::generate_handler![
+            get_config,
+            set_config,
+            get_screenshot_temp_dir,
+            show_overlay,
+            hide_overlay,
+            show_setup,
+            close_setup,
+            show_settings,
+            close_settings,
+            copy,
+            save,
+            save_as,
+            ocr,
+            custom_command,
+            web_search,
+            get_theme_config,
+            load_material_theme,
+            save_material_theme,
+            read_theme_css,
+        ])
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
 }
 
 pub fn descshot_dev() -> bool {

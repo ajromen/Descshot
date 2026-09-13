@@ -7,7 +7,7 @@ pub fn handle_wallpaper_changed(
     wallpaper: String,
     single_instance_mode: bool,
 ) -> Result<(), String> {
-    let path = theme_config_path(config().read().unwrap().theme.into())?;
+    let path = theme_config_path(&<String as From<_>>::from(config().read().unwrap().theme))?;
 
     // TODO change this when theme is updated
     let mut theme = if path.exists() {
