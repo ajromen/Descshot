@@ -19,6 +19,8 @@ pub fn show_overlay(app: tauri::AppHandle) {
 
         #[cfg(target_os = "windows")]
         {
+            use crate::screenshot::windows::fullscreen_window;
+
             fullscreen_window(&window);
             window.set_always_on_top(true).unwrap();
         }
@@ -30,21 +32,6 @@ pub fn show_overlay(app: tauri::AppHandle) {
     show_overlay(app);
 }
 
-#[cfg(target_os = "windows")]
-fn fullscreen_window(window: &tauri::WebviewWindow) {
-    if let Ok(Some(monitor)) = window.current_monitor() {
-        let size = monitor.size().clone();
-
-        window
-            .set_position(tauri::Position::Physical(tauri::PhysicalPosition {
-                x: 0,
-                y: 0,
-            }))
-            .unwrap();
-
-        window.set_size(tauri::Size::Physical(size)).unwrap();
-    }
-}
 
 #[tauri::command]
 pub fn hide_overlay(app: tauri::AppHandle) {
@@ -65,6 +52,7 @@ pub fn create_overlay(app: tauri::AppHandle) {
     .transparent(true)
     .decorations(false)
     .visible(false)
+    .resizable(false)
     .build()
     .expect("failed to create overlay");
 
@@ -76,6 +64,8 @@ pub fn create_overlay(app: tauri::AppHandle) {
 
     #[cfg(target_os = "windows")]
     {
+        use crate::screenshot::windows::fullscreen_window;
+
         window.set_always_on_top(true).unwrap();
         window.set_focus().unwrap();
 

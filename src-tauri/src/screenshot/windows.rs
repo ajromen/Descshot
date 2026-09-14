@@ -1,3 +1,10 @@
+
+#[cfg(target_os = "windows")]
+use image::DynamicImage;
+
+#[cfg(target_os = "windows")]
+use windows::core::Interface;
+
 #[cfg(target_os = "windows")]
 pub(crate) fn capture_screen(out_path: &str) -> Result<DynamicImage, String> {
     capture_dxgi(out_path)
@@ -158,13 +165,93 @@ fn capture_dxgi(out_path: &str) -> Result<DynamicImage, String> {
 #[cfg(target_os = "windows")]
 pub(crate) fn copy_image_to_clipboard(image: &DynamicImage) -> Result<(), String> {
     use clipboard_win::{formats, set_clipboard};
-    use image::ImageEncoder;
+    use std::io::Cursor;
 
-    let mut bmp = Vec::new();
+    let mut bmp = Cursor::new(Vec::new());
+
     image
         .write_to(&mut bmp, image::ImageFormat::Bmp)
         .map_err(|e| format!("Failed to encode image as BMP: {e}"))?;
 
-    set_clipboard(formats::Bitmap, &bmp)
+    set_clipboard(formats::Bitmap, bmp.get_ref())
         .map_err(|e| format!("Failed to set image on clipboard: {e}"))
+}
+
+#[cfg(target_os = "windows")]
+pub fn fullscreen_window(window: &tauri::WebviewWindow) {
+    use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+    use windows::Win32::Foundation::{HWND, RECT};
+    use windows::Win32::Graphics::Dwm::{DwmGetWindowAttribute, DWMWA_EXTENDED_FRAME_BOUNDS};
+    use windows::Win32::UI::WindowsAndMessaging::{GetWindowRect, SetWindowPos, SWP_NOACTIVATE, SWP_NOZORDER};
+
+    let Ok(Some(monitor)) = window.current_monitor() else { return };
+    let pos = monitor.position();
+    let size = monitor.size();
+
+    let target = RECT {
+        left: pos.x,
+        top: pos.y,
+        right: pos.x + size.width as i32,
+        bottom: pos.y + size.height as i32,
+    };
+
+    // 1. Naive move/resize first, so the window is on the right monitor (correct DPI context)
+    window
+        .set_position(tauri::Position::Physical(tauri::PhysicalPosition { x: target.left, y: target.top }))
+        .unwrap();
+    window
+        .set_size(tauri::Size::Physical(tauri::PhysicalSize { width: size.width, height: size.height }))
+        .unwrap();
+
+    // 2. Measure this window's actual invisible-border margin on this monitor/DPI, and correct for it
+    let Ok(handle) = window.window_handle() else { return };
+    let RawWindowHandle::Win32(win32_handle) = handle.as_raw() else { return };
+    let hwnd = HWND(win32_handle.hwnd.get() as _);
+
+    unsafe {
+        let mut extended = RECT::default();
+        let mut actual = RECT::default();
+
+        if DwmGetWindowAttribute(
+            hwnd,
+            DWMWA_EXTENDED_FRAME_BOUNDS,
+            &mut extended as *mut _ as *mut _,
+            std::mem::size_of::<RECT>() as u32,
+        )
+        .is_ok()
+            && GetWindowRect(hwnd, &mut actual).is_ok()
+        {
+            let new_left = target.left + (actual.left - extended.left);
+            let new_top = target.top + (actual.top - extended.top);
+            let new_right = target.right + (actual.right - extended.right);
+            let new_bottom = target.bottom + (actual.bottom - extended.bottom);
+
+            let _ = SetWindowPos(
+                hwnd,
+                None,
+                new_left,
+                new_top,
+                new_right - new_left,
+                new_bottom - new_top,
+                SWP_NOZORDER | SWP_NOACTIVATE,
+            );
+        }
+    }
+
+    disable_rounded_corners(hwnd);
+}
+
+#[cfg(target_os = "windows")]
+pub fn disable_rounded_corners(hwnd: windows::Win32::Foundation::HWND) {
+    use windows::Win32::Graphics::Dwm::{DwmSetWindowAttribute, DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_DONOTROUND};
+
+    let pref = DWMWCP_DONOTROUND;
+    unsafe {
+        let _ = DwmSetWindowAttribute(
+            hwnd,
+            DWMWA_WINDOW_CORNER_PREFERENCE,
+            &pref as *const _ as *const _,
+            std::mem::size_of_val(&pref) as u32,
+        );
+    }
 }

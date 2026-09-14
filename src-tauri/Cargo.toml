@@ -32,7 +32,6 @@ libblur = { version = "0.24.0", features = ["image"] }
 ocr-rs = { git = "https://github.com/zibo-chen/rust-paddle-ocr.git", rev = "f838a085c39beb722a315727ec13a90eed496f2c" }
 material-colors = { version = "0.4.2", features = ["image"] }
 which = "8.0.6"
-ashpd = { version = "0.13.13", features = ["screenshot"] }
 pollster = "1.0.1"
 mimalloc = "0.1.52"
 tauri-plugin-dialog = { version = "2.5.0", default-features = false, features = ["xdg-portal"] }
@@ -46,6 +45,7 @@ x11rb = "0.14.0"
 libwayshot = "0.9.0"
 wl-clipboard-rs = "0.9.1"
 webkit2gtk = "2.0.2"
+ashpd = { version = "0.13.13", features = ["screenshot"] }
 
 
 [target.'cfg(target_os = "windows")'.dependencies]
@@ -55,9 +55,13 @@ windows = { version = "0.62.2", features = [
     "Win32_Graphics_Direct3D11",
     "Win32_Graphics_Dxgi",
     "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Dwm",
     "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+    
 ] }
 clipboard-win = "5.4.1"
+raw-window-handle = "0.6"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 tauri = { version = "2", features = ["macos-private-api"] }

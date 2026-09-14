@@ -1054,6 +1054,7 @@ dependencies = [
  "objc2-foundation",
  "ocr-rs",
  "pollster 1.0.1",
+ "raw-window-handle",
  "serde",
  "serde_json",
  "tauri",
