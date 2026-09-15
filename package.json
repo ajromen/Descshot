@@ -16,6 +16,7 @@
     "@alerix/m3-loading-indicator": "^1.0.5",
     "@base-ui/react": "^1.6.0",
     "@gsap/react": "^2.1.2",
+    "@headlessui/react": "^2.2.10",
     "@material/material-color-utilities": "^0.4.0",
     "@rjsf/core": "^6.8.0",
     "@rjsf/utils": "^6.8.0",

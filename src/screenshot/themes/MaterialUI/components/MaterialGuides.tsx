@@ -25,18 +25,22 @@ export function MaterialGuides({showGuides}: { showGuides: boolean }) {
 
     return (
         <div className="absolute inset-0 pointer-events-none">
-            {/*left*/}
-            <div className="absolute top-0 bottom-0 border-l border-dashed"
-                 style={{left: x, borderColor: guidesColor,}}/>
-            {/*right*/}
-            <div className="absolute top-0 bottom-0 border-l border-dashed"
-                 style={{left: x + width, borderColor: guidesColor,}}/>
-            {/*top*/}
-            <div className="absolute left-0 right-0 border-t border-dashed"
-                 style={{top: y, borderColor: guidesColor,}}/>
-            {/*bottom*/}
-            <div className="absolute left-0 right-0 border-t border-dashed"
-                 style={{top: y + height, borderColor: guidesColor,}}/>
+
+            {!hidden && (<>
+                {/*left*/}
+                <div className="absolute top-0 bottom-0 border-l border-dashed"
+                     style={{left: x, borderColor: guidesColor,}}/>
+                {/*right*/}
+                <div className="absolute top-0 bottom-0 border-l border-dashed"
+                     style={{left: x + width, borderColor: guidesColor,}}/>
+                {/*top*/}
+                <div className="absolute left-0 right-0 border-t border-dashed"
+                     style={{top: y, borderColor: guidesColor,}}/>
+                {/*bottom*/}
+                <div className="absolute left-0 right-0 border-t border-dashed"
+                     style={{top: y + height, borderColor: guidesColor,}}/>
+            </>)}
+
 
             {hidden && (
                 <>

@@ -8,6 +8,7 @@ use crate::cli::cli_commands::CliCommands;
 use crate::core::reload::handle_reload_app;
 use crate::core::theme_change::handle_wallpaper_changed;
 use crate::window::overlay::{show_overlay, start_overlay};
+use crate::window::settings::start_settings;
 use crate::window::setup::create_setup;
 
 fn handle_cli_commands(app: tauri::AppHandle, single_instance_mode: bool) -> bool {
@@ -15,16 +16,19 @@ fn handle_cli_commands(app: tauri::AppHandle, single_instance_mode: bool) -> boo
     let mut handled = false;
 
     for command in commands {
-        handled = true;
         match command {
             CliCommands::ChangeWallpaper { path } => {
+                handled = true;
                 handle_wallpaper_changed(app.clone(), path, single_instance_mode)
                     .expect("Failed to change config");
             }
             CliCommands::ReloadApp => {
                 handle_reload_app(app.clone(), single_instance_mode);
             }
-            CliCommands::RunSettings => {}
+            CliCommands::RunSettings => {
+                handled = true;
+                start_settings(app.clone());
+            }
         }
     }
 
@@ -59,7 +63,9 @@ pub fn run_app(builder: Builder<Wry>) -> Builder<Wry> {
             let onboarding_complete = config::config().read().unwrap().onboarding_complete;
 
             if onboarding_complete {
-                start_overlay(app);
+                // start_overlay(app);
+                start_settings(app.handle().clone()); // settings testing only
+
             } else {
                 create_setup(app.handle());
             }

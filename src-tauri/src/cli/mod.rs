@@ -7,6 +7,8 @@ pub mod cli_commands;
 pub fn parse_args(mut args: Args) -> Vec<CliCommands> {
     let mut commands = Vec::<CliCommands>::new();
 
+    args.next();
+
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--set-wallpaper" => {
@@ -23,5 +25,5 @@ pub fn parse_args(mut args: Args) -> Vec<CliCommands> {
         }
     }
 
-    Vec::new()
+    commands
 }
