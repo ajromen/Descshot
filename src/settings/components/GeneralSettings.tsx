@@ -6,13 +6,17 @@ import {
 } from "@/components/animate-ui/components/headless/accordion.tsx";
 import {Switch} from "@/components/ui/motion-switch.tsx";
 import {ComplexLabel} from "@/settings/components/ComplexLabel.tsx";
-import ToggleGroup16 from "@/components/shadcn-studio/toggle-group/toggle-group-16.tsx";
+import ToggleGroupTheme from "@/components/shadcn-studio/toggle-group/toggle-group-16.tsx";
+import ModelToggleGroup from "@/settings/components/ModelToggleGroup.tsx";
+import Combobox04 from "@/components/shadcn-studio/combobox/combobox-04.tsx";
+import {ColorPicker, ColorPickerSelection} from "@/components/ui/color-picker.tsx";
+import {BackgroundSettings} from "@/settings/components/BackgroundSettings.tsx";
 
 
 export function GeneralSettings() {
 
     return (
-        <div className="flex h-[93vh] flex-col gap-6 p-5">
+        <div className="flex h-full flex-col gap-6 p-5">
             <section className="flex flex-col gap-4">
                 <div>
                     <h1 className="text-2xl font-semibold">
@@ -21,7 +25,6 @@ export function GeneralSettings() {
                 </div>
 
                 <div className="h-px w-full bg-border"/>
-
 
 
                 <div className="flex items-center justify-between gap-4">
@@ -42,11 +45,46 @@ export function GeneralSettings() {
                 <div className="flex items-center justify-between gap-4">
                     <ComplexLabel
                         label="Color mode"
-                        description=""
+                        description="Preffered app color mode."
                     />
 
-                    <ToggleGroup16/>
+                    <ToggleGroupTheme/>
                 </div>
+
+                <div className="flex items-center justify-between gap-4">
+                    <ComplexLabel
+                        label="OCR model"
+                        description="Text recognition quallity."
+                        tooltip={"Tiny model supports English and Chinese only."}
+                    />
+
+                    <ModelToggleGroup/>
+                </div>
+
+                <div className="flex items-center justify-between gap-4">
+                    <ComplexLabel
+                        label="Theme"
+                        description="Selected theme"
+                    />
+
+                    <Combobox04/>
+                </div>
+
+
+                <div>
+                    <h2 className="text-xl font-semibold">
+                        App colors
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
+                        Choose an image or use an accent color.
+                    </p>
+                </div>
+
+                <div className="h-px w-full bg-border"/>
+
+                <BackgroundSettings/>
+
+
             </section>
 
             <section className="flex flex-col gap-4">
@@ -82,6 +120,7 @@ export function GeneralSettings() {
                         </AccordionItem>
                     </div>
                 </Accordion>
+
             </section>
         </div>
     )

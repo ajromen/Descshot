@@ -7,7 +7,8 @@ fn create_settings(app: &tauri::AppHandle) {
         tauri::WebviewUrl::App("settings.html".into()),
     )
     .title("descshot")
-    .inner_size(500.0, 700.0)
+    .inner_size(500.0, 800.0)
+    .min_inner_size(450.0, 600.0)
     .visible(false)
     .build()
     .expect("failed to create settings window");

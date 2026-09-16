@@ -21,13 +21,12 @@ export function ComplexLabel({label, description, tooltip}: ComplexLabelProps) {
                     <TooltipTrigger
                         render={<button
                             type="button"
-                            className="text-muted-foreground hover:text-foreground"
-                            aria-label="Single instance mode information"
+                            className="text-muted-foregroundhover:text-foreground"
                         >
                             <Info className="size-4"/>
                         </button>}
                     />
-                    <TooltipContent className='text-pretty'>
+                    <TooltipContent className='text-pretty max-w-80'>
                         <div className='flex items-center gap-1.5'>
                             <InfoIcon className='size-5'/>
                             <p> {tooltip}</p>
@@ -38,7 +37,7 @@ export function ComplexLabel({label, description, tooltip}: ComplexLabelProps) {
 
 
             </div>
-            {description && (<p className="text-sm text-muted-foreground"> {description}</p>)}
+            {description && (<p className="text-sm  text-muted-foreground"> {description}</p>)}
 
         </div>
     </>);
