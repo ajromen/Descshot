@@ -9,7 +9,6 @@ import {ComplexLabel} from "@/settings/components/ComplexLabel.tsx";
 import ToggleGroupTheme from "@/components/shadcn-studio/toggle-group/toggle-group-16.tsx";
 import ModelToggleGroup from "@/settings/components/ModelToggleGroup.tsx";
 import Combobox04 from "@/components/shadcn-studio/combobox/combobox-04.tsx";
-import {ColorPicker, ColorPickerSelection} from "@/components/ui/color-picker.tsx";
 import {BackgroundSettings} from "@/settings/components/BackgroundSettings.tsx";
 
 

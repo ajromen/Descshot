@@ -37,35 +37,37 @@ export default function SettingsApp() {
                 />
             </div>
 
-            <div className="relative z-10 w-full h-full px-4 py-4 overflow-y-scroll">
-                <Tabs className="flex flex-col gap-3 h-full">
-                    <div
-                        className="w-fit rounded-md border border-transparent bg-background shadow-sm dark:border-input dark:bg-input/30">
-                        <TabsList>
-                            <TabsTrigger value="config" className="text-md">
-                                General
-                            </TabsTrigger>
-                            <TabsTrigger value="theme" className="text-md">
-                                Theme
-                            </TabsTrigger>
-                        </TabsList>
-                    </div>
+            <div className="flex justify-center items-center">
+                <div className="relative z-10 w-full max-w-3xl   h-full px-4 py-4 overflow-y-scroll">
+                    <Tabs className="flex flex-col gap-3 h-full">
+                        <div
+                            className="w-fit rounded-md border border-transparent bg-background shadow-sm dark:border-input dark:bg-input/30">
+                            <TabsList>
+                                <TabsTrigger value="config" className="text-md">
+                                    General
+                                </TabsTrigger>
+                                <TabsTrigger value="theme" className="text-md">
+                                    Theme
+                                </TabsTrigger>
+                            </TabsList>
+                        </div>
 
-                    <TabsContents
-                        className="rounded-md border over h-full border-transparent bg-background shadow-sm dark:border-input dark:bg-input/30">
-                        <TabsContent value="config" className="h-full overflow-auto">
-                            <GeneralSettings/>
-                        </TabsContent>
+                        <TabsContents
+                            className="rounded-md border over h-full border-transparent bg-background shadow-sm dark:border-input dark:bg-input/30">
+                            <TabsContent value="config" className="h-full overflow-auto">
+                                <GeneralSettings/>
+                            </TabsContent>
 
-                        <TabsContent value="theme">
-                            <div className="flex items-center justify-center p-5">
+                            <TabsContent value="theme">
+                                <div className="flex items-center justify-center p-5">
                                 <span className="text-2xl font-semibold">
                                     Under construction
                                 </span>
-                            </div>
-                        </TabsContent>
-                    </TabsContents>
-                </Tabs>
+                                </div>
+                            </TabsContent>
+                        </TabsContents>
+                    </Tabs>
+                </div>
             </div>
         </div>
     );

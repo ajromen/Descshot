@@ -6,6 +6,7 @@ use material_colors::{
 };
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
+use std::str::FromStr;
 use ts_rs::TS;
 
 pub mod css;
@@ -108,6 +109,15 @@ fn regenerate_accent_from_wallpaper(
     let mut data = ImageReader::read(bytes).map_err(|e| e.to_string())?;
     data.resize(128, 128, FilterType::Lanczos3);
     let source = ImageReader::extract_color(&data);
+
+    regenerate_accent(app, material, source)
+}
+
+fn regenerate_accent(
+    app: &tauri::AppHandle,
+    material: &mut MaterialThemeConfig,
+    source: material_colors::color::Argb,
+) -> Result<(), String> {
     let theme = ThemeBuilder::with_source(source)
         .variant(material.variant.into())
         .build();
@@ -134,7 +144,19 @@ pub fn init_theme_config(app: tauri::AppHandle) -> Result<(), String> {
     };
 
     if config.base.wallpaper_changed {
-        regenerate_accent_from_wallpaper(&app, &mut config)?;
+        if config.base.wallpaper_path == "" {
+            if config.base.accent_color == "" {
+                return Err("No color or background".parse().unwrap());
+            }
+            let source =
+                material_colors::color::Argb::from_str(config.base.accent_color.clone().as_str())
+                    .unwrap();
+
+            regenerate_accent(&app, &mut config.clone(), source)?;
+        }
+        else{
+            regenerate_accent_from_wallpaper(&app, &mut config)?;
+        }
         save_material_theme(config.clone())?;
     }
 
