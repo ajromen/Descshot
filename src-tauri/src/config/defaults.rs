@@ -53,7 +53,7 @@ pub(crate) fn default_buttons() -> Vec<ButtonConfig> {
             title: "Copy".into(),
             icon: "content_copy".into(),
             action: Action::Copy,
-            close_on_action_completed: false,
+            close_on_action_completed: true,
             success_message: "Image successfully copied to clipboard!".into(),
             fail_message: "Failed to copy image".into(),
         },

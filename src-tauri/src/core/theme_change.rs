@@ -24,17 +24,5 @@ pub fn handle_wallpaper_changed(
 
     config::themes::save_material_theme(theme)?;
 
-    if !single_instance_mode {
-        return Ok(());
-    }
-
-    app.run_on_main_thread(move || {
-        if let Err(e) = config::reload() {
-            eprintln!("failed to reload config: {e}");
-            return;
-        }
-    })
-    .map_err(|e| e.to_string())?;
-
     Ok(())
 }

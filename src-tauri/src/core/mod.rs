@@ -11,8 +11,12 @@ use crate::window::overlay::{show_overlay, start_overlay};
 use crate::window::settings::start_settings;
 use crate::window::setup::create_setup;
 
-fn handle_cli_commands(app: tauri::AppHandle, single_instance_mode: bool) -> bool {
-    let commands = cli::parse_args(std::env::args());
+fn handle_cli_commands(
+    app: tauri::AppHandle,
+    args: Vec<String>,
+    single_instance_mode: bool,
+) -> bool {
+    let commands = cli::parse_args(args.into_iter());
     let mut handled = false;
 
     for command in commands {
@@ -21,6 +25,7 @@ fn handle_cli_commands(app: tauri::AppHandle, single_instance_mode: bool) -> boo
                 handled = true;
                 handle_wallpaper_changed(app.clone(), path, single_instance_mode)
                     .expect("Failed to change config");
+                handle_reload_app(app.clone(), single_instance_mode);
             }
             CliCommands::ReloadApp => {
                 handle_reload_app(app.clone(), single_instance_mode);
@@ -28,6 +33,10 @@ fn handle_cli_commands(app: tauri::AppHandle, single_instance_mode: bool) -> boo
             CliCommands::RunSettings => {
                 handled = true;
                 start_settings(app.clone());
+            },
+            CliCommands::ReloadSilent => {
+                handled = true;
+                handle_reload_app(app.clone(), single_instance_mode);
             }
         }
     }
@@ -36,8 +45,8 @@ fn handle_cli_commands(app: tauri::AppHandle, single_instance_mode: bool) -> boo
 }
 
 pub fn handle_single_instance_mode(builder: Builder<Wry>) -> Builder<Wry> {
-    builder.plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
-        let handled = handle_cli_commands(app.clone(), true);
+    builder.plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
+        let handled = handle_cli_commands(app.clone(), argv, true);
 
         if handled {
             return;
@@ -54,7 +63,8 @@ pub fn handle_single_instance_mode(builder: Builder<Wry>) -> Builder<Wry> {
 pub fn run_app(builder: Builder<Wry>) -> Builder<Wry> {
     builder
         .setup(move |app| {
-            let handled = handle_cli_commands(app.handle().clone(), false);
+            let handled =
+                handle_cli_commands(app.handle().clone(), std::env::args().collect(), false);
 
             if handled {
                 return Ok(());
@@ -65,7 +75,6 @@ pub fn run_app(builder: Builder<Wry>) -> Builder<Wry> {
             if onboarding_complete {
                 // start_overlay(app);
                 start_settings(app.handle().clone()); // settings testing only
-
             } else {
                 create_setup(app.handle());
             }
