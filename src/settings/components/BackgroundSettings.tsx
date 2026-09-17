@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {ImageIcon, PaletteIcon} from "lucide-react";
+import {ImageIcon, PaletteIcon, XIcon} from "lucide-react";
 import {open} from "@tauri-apps/plugin-dialog";
 
 import {
@@ -119,24 +119,29 @@ export function BackgroundSettings() {
 
                             </button>
 
-                            <div className="space-y-1">
-                                <h4 className="text-sm font-semibold">
-                                    {image?.name ?? "No image selected!"}
-                                </h4>
+                            <div className="flex justify-between items-center px-0.5">
+                                <div className="space-y-1 flex flex-col gap-1">
+                                    <h4 className="text-sm font-semibold">
+                                        {image?.name ?? "No image selected!"}
+                                    </h4>
 
-                                {image && (
-                                    <p className="text-xs text-muted-foreground">
-                                        {image.width} × {image.height} · {image.type}
-                                    </p>
-                                )}
+                                    {image && (
+                                        <p className="text-xs text-muted-foreground">
+                                            {image.width} × {image.height} · {image.type}
+                                        </p>
+                                    )}
 
-                                {!image && (
-                                    <p className="text-xs text-muted-foreground">
-                                        Click the placeholder to choose an image
-                                    </p>
-                                )}
+                                    {!image && (
+                                        <p className="text-xs text-muted-foreground">
+                                            Click the placeholder to choose an image
+                                        </p>
+                                    )}
+                                </div>
+                                {image && (<button onClick={()=>setImage(null)} className="text-muted-foreground hover:text-foreground cursor-pointer">
+                                    <XIcon/>
+                                </button>)}
+
                             </div>
-
                         </div>
                     </TabsContent>
 
