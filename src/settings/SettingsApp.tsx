@@ -37,9 +37,9 @@ export default function SettingsApp() {
                 />
             </div>
 
-            <div className="flex justify-center items-center">
-                <div className="relative z-10 w-full max-w-3xl   h-full px-4 py-4 overflow-y-scroll">
-                    <Tabs className="flex flex-col gap-3 h-full">
+            <div className="flex justify-center items-center h-full">
+                <div className="relative z-10 w-full max-w-3xl h-full px-4 py-4 overflow-y-auto">
+                    <Tabs className="flex flex-col gap-3">
                         <div
                             className="w-fit rounded-md border border-transparent bg-background shadow-sm dark:border-input dark:bg-input/30">
                             <TabsList>
@@ -53,8 +53,8 @@ export default function SettingsApp() {
                         </div>
 
                         <TabsContents
-                            className="rounded-md border over h-full border-transparent bg-background shadow-sm dark:border-input dark:bg-input/30">
-                            <TabsContent value="config" className="h-full overflow-auto">
+                            className="rounded-md border-transparent bg-background shadow-sm dark:border-input dark:bg-input/30">
+                            <TabsContent value="config">
                                 <GeneralSettings/>
                             </TabsContent>
 
