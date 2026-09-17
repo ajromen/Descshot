@@ -13,10 +13,13 @@
   "app": {
     "macOSPrivateApi": true,
     "windows": [],
+
     "security": {
       "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' blob: asset: http://asset.localhost; style-src 'self' 'unsafe-inline' asset: http://asset.localhost; font-src 'self' asset: http://asset.localhost; connect-src 'self' ipc: http://ipc.localhost asset: http://asset.localhost",      "assetProtocol": {
         "enable": true,
         "scope": [
+          "~/**",
+          "C:/Users/**",
           "$TEMP/**",
           "C:/Windows/Temp/*",
           "%APPDATA%/*",
