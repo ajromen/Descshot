@@ -6,7 +6,7 @@ use tauri::{Builder, Wry};
 
 use crate::cli::cli_commands::CliCommands;
 use crate::core::reload::handle_reload_app;
-use crate::core::theme_change::handle_wallpaper_changed;
+use crate::core::theme_change::{handle_accent_changed, handle_wallpaper_changed};
 use crate::window::overlay::{show_overlay, start_overlay};
 use crate::window::settings::start_settings;
 use crate::window::setup::create_setup;
@@ -27,13 +27,19 @@ fn handle_cli_commands(
                     .expect("Failed to change config");
                 handle_reload_app(app.clone(), single_instance_mode);
             }
+            CliCommands::ChangeAccent { accent } => {
+                handled = true;
+                handle_accent_changed(app.clone(), accent, single_instance_mode)
+                    .expect("Failed to change config");
+                handle_reload_app(app.clone(), single_instance_mode);
+            }
             CliCommands::ReloadApp => {
                 handle_reload_app(app.clone(), single_instance_mode);
             }
             CliCommands::RunSettings => {
                 handled = true;
                 start_settings(app.clone());
-            },
+            }
             CliCommands::ReloadSilent => {
                 handled = true;
                 handle_reload_app(app.clone(), single_instance_mode);
