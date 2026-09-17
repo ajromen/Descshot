@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "tauri": "tauri",
     "tauri:float": "tauri dev -- --features force_float",
+    "tauri:settings": "tauri dev -- --features force_settings",
     "tauri:build-dev": "tauri build --features force_dev --no-bundle",
     "tauri:build-dev-fast": "tauri build --features force_dev --no-bundle --debug"
   },

@@ -17,6 +17,7 @@ cc = "1.4.0"
 [features]
 force_dev = []
 force_float = []
+force_settings = []
 
 [dependencies]
 tauri = { version = "2", features = ["macos-private-api", "protocol-asset"] }

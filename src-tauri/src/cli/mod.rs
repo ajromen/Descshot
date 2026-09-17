@@ -2,7 +2,6 @@ use crate::cli::cli_commands::CliCommands;
 use crate::cli::cli_commands::CliCommands::{
     ChangeAccent, ChangeWallpaper, ReloadApp, ReloadSilent, RunSettings,
 };
-use std::env::Args;
 use std::vec::IntoIter;
 
 pub mod cli_commands;

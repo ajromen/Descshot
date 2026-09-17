@@ -3,9 +3,9 @@ use crate::config::themes::theme_config_path;
 use crate::{config, descshot_dev};
 
 pub fn handle_wallpaper_changed(
-    app: tauri::AppHandle,
+    _app: tauri::AppHandle,
     wallpaper: String,
-    single_instance_mode: bool,
+    _single_instance_mode: bool,
 ) -> Result<(), String> {
     let path = theme_config_path(&<String as From<_>>::from(config().read().unwrap().theme))?;
 
@@ -28,9 +28,9 @@ pub fn handle_wallpaper_changed(
 }
 
 pub fn handle_accent_changed(
-    app: tauri::AppHandle,
+    _app: tauri::AppHandle,
     accent: String,
-    single_instance_mode: bool,
+    _single_instance_mode: bool,
 ) -> Result<(), String> {
     let path = theme_config_path(&<String as From<_>>::from(config().read().unwrap().theme))?;
 

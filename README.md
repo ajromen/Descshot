@@ -51,6 +51,7 @@ npm run tauri:build-dev
 
 * `npm run tauri:float`/`tauri dev -- --features force_float` - runs app in floating window (uses normal gtk window not
   gtk_layer_shell for wlroots)
+* `npm run tauri:settings`/`tauri dev -- --features force_settings` - run settings in dev mode 
 * `npm run tauri:build-dev-fast` - like `tauri:build-dev` with `--debug` flag
 
 ## Change material icon set

@@ -54,9 +54,9 @@ const ComboboxOptionWithIIconDemo = () => {
     return (
         <div className='space-y-2 text-md'>
             <Combobox id={id} items={industries}>
-                <ComboboxInput placeholder='Select a model' showTrigger/>
+                <ComboboxInput placeholder='Select a theme' showTrigger/>
                 <ComboboxContent>
-                    <ComboboxEmpty>No models found.</ComboboxEmpty>
+                    <ComboboxEmpty>Theme not found.</ComboboxEmpty>
                     <ComboboxList>
                         {item => (
                             <ComboboxItem

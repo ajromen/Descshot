@@ -1,7 +1,7 @@
 mod reload;
 mod theme_change;
 
-use crate::{cli, config, screenshot};
+use crate::{cli, config, descshot_force_settings, screenshot};
 use tauri::{Builder, Wry};
 
 use crate::cli::cli_commands::CliCommands;
@@ -76,11 +76,15 @@ pub fn run_app(builder: Builder<Wry>) -> Builder<Wry> {
                 return Ok(());
             }
 
+            if descshot_force_settings(){
+                start_settings(app.handle().clone());
+                return Ok(());
+            }
+
             let onboarding_complete = config::config().read().unwrap().onboarding_complete;
 
             if onboarding_complete {
-                // start_overlay(app);
-                start_settings(app.handle().clone()); // settings testing only
+                start_overlay(app);
             } else {
                 create_setup(app.handle());
             }
