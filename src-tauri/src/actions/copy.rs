@@ -6,7 +6,7 @@ pub fn copy_image(
     y: u32,
     width: u32,
     height: u32,
-) -> Result<(), std::io::Error> {
+) -> Result<(), Error> {
     let img = image::open(&image_path).map_err(|e| Error::new(std::io::ErrorKind::Other, e))?;
 
     let cropped = img.crop_imm(x, y, width, height);

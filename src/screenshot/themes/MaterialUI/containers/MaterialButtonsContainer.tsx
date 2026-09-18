@@ -146,7 +146,7 @@ export function MaterialButtonsContainer({children, menuVertical, buttonsVariant
     const fitsTop =
         y - OFFSET_H - MENU_HEIGHT >= 0;
 
-    let top = y + height + OFFSET_H;
+    let top;
 
     if (fitsBottom) {
         top = y + height + OFFSET_H;

@@ -30,9 +30,6 @@ pub static THEME_CONFIG: OnceLock<RwLock<ThemeConfig>> = OnceLock::new();
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub struct BaseThemeConfig {
-    pub accent_color: String,
-    pub wallpaper_path: String,
-    pub wallpaper_changed: bool,
     pub border_radius: i32,
     pub handle_width: i32,
     pub handle_type: HandleType,
@@ -82,9 +79,6 @@ impl MaterialThemeConfig {
     pub fn new_default_theme() -> Self {
         MaterialThemeConfig {
             base: BaseThemeConfig {
-                accent_color: "#f2f2f2".to_string(),
-                wallpaper_path: "".to_string(),
-                wallpaper_changed: false,
                 border_radius: 20,
                 handle_width: 8,
                 handle_type: HandleType::Handle,
@@ -103,9 +97,10 @@ impl MaterialThemeConfig {
 
 fn regenerate_accent_from_wallpaper(
     app: &tauri::AppHandle,
-    material: &mut MaterialThemeConfig,
+    material: &MaterialThemeConfig,
 ) -> Result<(), String> {
-    let bytes = std::fs::read(&material.base.wallpaper_path).map_err(|e| e.to_string())?;
+    let wallpaper_path = crate::config::config().read().unwrap().wallpaper_path.clone();
+    let bytes = std::fs::read(&wallpaper_path).map_err(|e| e.to_string())?;
     let mut data = ImageReader::read(bytes).map_err(|e| e.to_string())?;
     data.resize(128, 128, FilterType::Lanczos3);
     let source = ImageReader::extract_color(&data);
@@ -115,15 +110,19 @@ fn regenerate_accent_from_wallpaper(
 
 fn regenerate_accent(
     app: &tauri::AppHandle,
-    material: &mut MaterialThemeConfig,
+    material: &MaterialThemeConfig,
     source: material_colors::color::Argb,
 ) -> Result<(), String> {
     let theme = ThemeBuilder::with_source(source)
         .variant(material.variant.into())
         .build();
 
-    material.base.accent_color = theme.schemes.light.primary.to_string();
-    material.base.wallpaper_changed = false;
+    {
+        let mut cfg = crate::config::config().write().unwrap();
+        cfg.accent_color = theme.schemes.light.primary.to_string();
+        cfg.wallpaper_changed = false;
+        cfg.save().map_err(|e| e.to_string())?;
+    }
 
     let css = generate_material_css(theme);
     write_material_css(app, &css)?;
@@ -133,38 +132,42 @@ fn regenerate_accent(
 pub fn init_theme_config(app: tauri::AppHandle) -> Result<(), String> {
     let path = theme_config_path("material")?;
 
-    let mut config = if path.exists() {
+    let material = if path.exists() {
         load_material_theme()?
     } else {
-        let config = MaterialThemeConfig::new_default_theme();
-
-        save_material_theme(config.clone())?;
-
-        config
+        let material = MaterialThemeConfig::new_default_theme();
+        save_material_theme(material.clone())?;
+        material
     };
 
-    if config.base.wallpaper_changed {
-        if config.base.wallpaper_path == "" {
-            if config.base.accent_color == "" {
-                return Err("No color or background".parse().unwrap());
-            }
-            let source =
-                material_colors::color::Argb::from_str(config.base.accent_color.clone().as_str())
-                    .unwrap();
+    let (wallpaper_changed, wallpaper_path, accent_color) = {
+        let cfg = crate::config::config().read().unwrap();
+        (
+            cfg.wallpaper_changed,
+            cfg.wallpaper_path.clone(),
+            cfg.accent_color.clone(),
+        )
+    };
 
-            regenerate_accent(&app, &mut config.clone(), source)?;
+    if wallpaper_changed {
+        if wallpaper_path.is_empty() {
+            if accent_color.is_empty() {
+                return Err("No color or background".to_string());
+            }
+            let source = material_colors::color::Argb::from_str(accent_color.as_str())
+                .map_err(|_| "Invalid accent color".to_string())?;
+
+            regenerate_accent(&app, &material, source)?;
+        } else {
+            regenerate_accent_from_wallpaper(&app, &material)?;
         }
-        else{
-            regenerate_accent_from_wallpaper(&app, &mut config)?;
-        }
-        save_material_theme(config.clone())?;
+        save_material_theme(material.clone())?;
     }
 
     THEME_CONFIG
-        .set(RwLock::new(ThemeConfig::Material(config)))
+        .set(RwLock::new(ThemeConfig::Material(material)))
         .map_err(|_| "theme config already initialized".to_string())
 }
-
 pub fn reload_theme_config() -> Result<(), String> {
     let path = theme_config_path("material")?;
 

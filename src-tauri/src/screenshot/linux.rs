@@ -39,7 +39,7 @@ pub fn init_layer_shell(_app: tauri::AppHandle, window: &WebviewWindow) {
 }
 
 #[cfg(target_os = "linux")]
-pub fn tune_webkit_settings(window: &tauri::WebviewWindow) {
+pub fn tune_webkit_settings(window: &WebviewWindow) {
     use webkit2gtk::{CacheModel, SettingsExt, WebContextExt, WebViewExt};
 
     let _ = window.with_webview(|webview| {
@@ -206,7 +206,7 @@ pub(crate) fn copy_image_to_clipboard(image: &DynamicImage) -> Result<(), String
     let mut png = Vec::new();
 
     image
-        .write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)
+        .write_to(&mut std::io::Cursor::new(&mut png), ImageFormat::Png)
         .map_err(|e| format!("Failed to encode image: {e}"))?;
 
     let mut child = Command::new("wl-copy")

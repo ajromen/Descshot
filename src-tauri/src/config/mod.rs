@@ -19,6 +19,9 @@ use std::sync::{OnceLock, RwLock};
 #[ts(export)]
 #[serde(rename_all = "lowercase")]
 pub struct Config {
+    pub accent_color: String,
+    pub wallpaper_path: String,
+    pub wallpaper_changed: bool,
     pub platform: Platform,
     pub onboarding_complete: bool,
     pub single_instance_mode: bool,

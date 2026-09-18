@@ -36,7 +36,7 @@ pub fn write_material_css(app: &AppHandle, css: &str) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub fn read_theme_css(app: tauri::AppHandle, file_name: String) -> String {
+pub fn read_theme_css(app: AppHandle, file_name: String) -> String {
     let path = app.path().app_data_dir().unwrap().join(file_name);
-    std::fs::read_to_string(path).unwrap_or_default() // "" if that kit has no CSS yet
+    fs::read_to_string(path).unwrap_or_default() // "" if that kit has no CSS yet
 }

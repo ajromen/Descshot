@@ -1,7 +1,6 @@
 import {useState} from "react";
 import {
-    LeafIcon, ScaleIcon,
-    ZapIcon,
+    LeafIcon, RocketIcon, ScaleIcon,
 } from "lucide-react";
 import {
     ToggleGroup,
@@ -22,7 +21,7 @@ const models = [
     {
         value: "medium" as const,
         label: "Medium",
-        icon: ZapIcon,
+        icon: RocketIcon,
     },
 ];
 

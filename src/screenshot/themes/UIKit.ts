@@ -62,9 +62,6 @@ export interface UIKit {
 }
 
 const defaultMaterialConfig: MaterialThemeConfig = {
-    accentColor: "#f2f2f2",
-    wallpaperPath: "",
-    wallpaperChanged: false,
     borderRadius: 20,
     handleWidth: 8,
     handleType: "handle",

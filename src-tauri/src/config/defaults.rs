@@ -127,6 +127,9 @@ pub(crate) fn default_buttons() -> Vec<ButtonConfig> {
 pub(crate) fn default_config() -> Config {
     let platform = Platform::detect();
     Config {
+        accent_color: "#f2f2f2".to_string(),
+        wallpaper_path: "".to_string(),
+        wallpaper_changed: false,
         theme: default_theme_for(platform),
         platform,
         buttons: default_buttons(),

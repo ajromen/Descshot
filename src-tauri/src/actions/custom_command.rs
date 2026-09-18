@@ -11,7 +11,7 @@ pub fn custom_command_image(
     y: u32,
     width: u32,
     height: u32,
-) -> Result<(), std::io::Error> {
+) -> Result<(), Error> {
     let save_path =
         save_image(image_path, x, y, width, height, true).expect("Failed to save image");
 

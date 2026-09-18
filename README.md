@@ -1,6 +1,6 @@
 # Descshot
 
-Cross platform configurable Screenshot, OCR, WebSearch utility.
+Cross-platform configurable Screenshot, OCR, WebSearch utility.
 
 
 
