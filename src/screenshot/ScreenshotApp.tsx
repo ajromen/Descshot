@@ -12,12 +12,14 @@ import {useEffect} from "react";
 import {useIconFontReady} from "@/screenshot/iconFont.ts";
 import {useActionsStore} from "@/screenshot/stores/ActionsStore.ts";
 import {useShallow} from "zustand/react/shallow";
+import {useNudgeSelection} from "@/screenshot/useNudgeSelection.ts";
 
 interface ScreenshotAppProps {
     onComplete: () => void;
 }
 
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
+    useNudgeSelection()
     const {x, y, width, height, showMenu} = useResizableBounds();
     const {waitingForAction, setWaitingForAction} = useActionsStore(
         useShallow(state => ({
@@ -98,6 +100,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             )}
 
         </SelectionCreator>
+        <UI.Magnifier imageSrc={settings!.screenshot_tmp_location}/>
         <UI.Toast/>
         <UI.WaitIndicator waiting={waitingForAction}/>
     </>)

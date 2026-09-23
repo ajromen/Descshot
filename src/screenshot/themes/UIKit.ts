@@ -39,6 +39,12 @@ export interface UIHandleProps {
     show: boolean;
     handleSettings: HandleSettings;
 }
+export interface MagnifierProps {
+    imageSrc: string;
+    size?: number;
+    zoom?: number;
+    gap?: number;
+}
 
 export interface UIKit {
     highlightColor: string;
@@ -59,6 +65,7 @@ export interface UIKit {
         borderRadius: number;
         handleType: HandleSettings["handleType"];
     }>;
+    Magnifier: React.FC<MagnifierProps>;
 }
 
 const defaultMaterialConfig: MaterialThemeConfig = {

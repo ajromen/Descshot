@@ -16,6 +16,7 @@ export function ResizableSelection({Handle, handleSettings, children,}: Resizabl
         hidden,
         width, height, setSize,
         setMenuVisibility,
+        setActiveHandle,
     } = useResizableBounds();
     const handlesFit = width >= handleSettings.handleSize * 2 - 8 && height >= handleSettings.handleSize * 2 - 8;
 
@@ -33,7 +34,11 @@ export function ResizableSelection({Handle, handleSettings, children,}: Resizabl
                 setMenuVisibility(false);
                 setPosition(position.x, position.y);
             }}
-            onResizeStop={() => setMenuVisibility(true)}
+            onResizeStart={(_, dir) => setActiveHandle(dir)}
+            onResizeStop={() => {
+                setActiveHandle(null);
+                setMenuVisibility(true);
+            }}
             onDragStart={() => setMenuVisibility(false)}
             onDragStop={() => setMenuVisibility(true)}
             resizeHandleStyles={handleSettings.resizeHandleStyles}

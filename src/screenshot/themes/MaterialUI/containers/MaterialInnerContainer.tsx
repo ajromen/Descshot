@@ -9,7 +9,7 @@ export function MaterialInnerContainer({children, borderRadius, handleType}: {
     const {width, height} = useResizableBounds();
     const borderColor: string = handleType == "none" ?
         "var(--md-sys-color-secondary)"
-        : "color-mix(in srgb, var(--md-ref-palette-primary-95) 20%, transparent)"
+        : "color-mix(in srgb, var(--md-sys-color-outline) 20%, transparent)"
 
 
     const ctrlPressed = useKeyPressedStore(state => state.ctrlPressed);

@@ -105,8 +105,9 @@ export default function App() {
         boundsStore.setMenuVisibility(false);
         boundsStore.setHidden(true);
         boundsStore.setSize(0, 0);
-        useActionsStore.getState().setOcrResults([]);
+        boundsStore.setActiveHandle(null);
         boundsStore.setPosition(0, 0);
+        useActionsStore.getState().setOcrResults([]);
         setAppHidden(true);
         invoke("hide_overlay");
     }
