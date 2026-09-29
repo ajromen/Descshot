@@ -2,6 +2,7 @@ import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {Rnd} from "react-rnd";
 import React, {ReactNode} from "react";
 import {HandleSettings, UIHandleProps} from "@/screenshot/themes/UIKit.ts";
+import {useViewport} from "@/screenshot/stores/ViewportStore.ts";
 
 interface ResizableSelectionProps {
     Handle: React.FC<UIHandleProps>,
@@ -18,6 +19,7 @@ export function ResizableSelection({Handle, handleSettings, children,}: Resizabl
         setMenuVisibility,
         setActiveHandle,
     } = useResizableBounds();
+    const viewport = useViewport();
     const handlesFit = width >= handleSettings.handleSize * 2 - 8 && height >= handleSettings.handleSize * 2 - 8;
 
 
@@ -25,8 +27,8 @@ export function ResizableSelection({Handle, handleSettings, children,}: Resizabl
         <Rnd
             position={{x, y}}
             size={{width, height}}
-            maxWidth={screen.width}
-            maxHeight={screen.height}
+            maxWidth={viewport.width}
+            maxHeight={viewport.height}
             bounds="parent"
             onDrag={(_, data) => setPosition(data.x, data.y)}
             onResize={(_, __, ref, ___, position) => {

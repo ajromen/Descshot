@@ -2,6 +2,7 @@ import {ButtonsContainerProps} from "@/screenshot/themes/UIKit.ts";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {useLayoutEffect, useRef, useState} from "react";
 import {useShallow} from "zustand/react/shallow";
+import {useViewport} from "@/screenshot/stores/ViewportStore.ts";
 
 const menuColors = {
     filled: {
@@ -36,6 +37,7 @@ export function MaterialButtonsContainer({children, menuVertical, buttonsVariant
             height: state.height,
         }))
     );
+    const {width: viewportWidth, height: viewportHeight} = useViewport();
     const OFFSET = 20;
     const [verticalOffset, setVerticalOffset] = useState(0);
     const colors = menuColors[buttonsVariant as keyof typeof menuColors];
@@ -73,14 +75,14 @@ export function MaterialButtonsContainer({children, menuVertical, buttonsVariant
         }
 
         const rect = menuRef.current.getBoundingClientRect();
+        let offset = 0;
 
         if (rect.top < 0) {
-            setVerticalOffset(-rect.top);
-        } else if (rect.bottom > window.innerHeight) {
-            setVerticalOffset(window.innerHeight - rect.bottom);
-        } else {
-            setVerticalOffset(0);
+            offset = -rect.top;
+        } else if (rect.bottom > viewportHeight) {
+            offset = viewportHeight - rect.bottom;
         }
+        setVerticalOffset((previous) => (previous === offset ? previous : offset));
     }, [menuVertical, menuSize, x, y, width, height]);
 
 
@@ -88,7 +90,7 @@ export function MaterialButtonsContainer({children, menuVertical, buttonsVariant
         const MENU_WIDTH = menuSize.width || 120;
 
         const fitsRight =
-            x + width + OFFSET + MENU_WIDTH <= window.innerWidth;
+            x + width + OFFSET + MENU_WIDTH <= viewportWidth;
 
         const fitsLeft =
             x - OFFSET - MENU_WIDTH >= 0;
@@ -141,7 +143,7 @@ export function MaterialButtonsContainer({children, menuVertical, buttonsVariant
     const OFFSET_H = 10;
 
     const fitsBottom =
-        y + height + OFFSET_H + MENU_HEIGHT <= window.innerHeight;
+        y + height + OFFSET_H + MENU_HEIGHT <= viewportHeight;
 
     const fitsTop =
         y - OFFSET_H - MENU_HEIGHT >= 0;

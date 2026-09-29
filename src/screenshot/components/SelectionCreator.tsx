@@ -1,9 +1,11 @@
 import React, {ReactNode, useEffect, useRef} from "react";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
+import {useViewport} from "@/screenshot/stores/ViewportStore.ts";
 
 export interface SelectionCreatorProps {
     children: ReactNode
 }
+
 export function SelectionCreator({children}: SelectionCreatorProps) {
     const {setPosition, hidden, setHidden, setSize, setMenuVisibility} = useResizableBounds();
     const isDrawing = useRef(false);
@@ -41,8 +43,9 @@ export function SelectionCreator({children}: SelectionCreatorProps) {
     async function handleMouseUp() {
         cleanupListeners();
         if (!isDrawing.current) {
+            const {width, height} = useViewport.getState();
             setPosition(0, 0);
-            setSize(window.innerWidth, window.innerHeight);
+            setSize(width, height);
             setHidden(false);
         }
         setMenuVisibility(true);

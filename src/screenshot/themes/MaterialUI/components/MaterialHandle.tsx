@@ -2,6 +2,7 @@ import {Corner, HandleIcon} from "@/screenshot/themes/shared/handle.tsx";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {UIHandleProps} from "@/screenshot/themes/UIKit.ts";
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
+import {useViewport} from "@/screenshot/stores/ViewportStore.ts";
 
 const edgeCorners: Corner[] = ["top", "right", "bottom", "left"];
 const isEdge = (corner: Corner) => edgeCorners.includes(corner);
@@ -11,6 +12,7 @@ const isVertical = (corner: Corner) => corner === "left" || corner === "right";
 export function MaterialHandle({corner, show, handleSettings}: UIHandleProps) {
     const {x, y, width, height} = useResizableBounds()
     const ctrlPressed = useKeyPressedStore(state => state.ctrlPressed);
+    const viewport = useViewport();
 
     if (!show) return null;
     if (handleSettings.handleType == "none") return null;
@@ -20,9 +22,9 @@ export function MaterialHandle({corner, show, handleSettings}: UIHandleProps) {
 
     const touching = {
         top: y === 0,
-        bottom: y + height >= window.innerHeight,
+        bottom: y + height >= viewport.height,
         left: x === 0,
-        right: x + width >= window.innerWidth,
+        right: x + width >= viewport.width,
     };
 
     const hiddenByEdge: Record<Corner, boolean> = {

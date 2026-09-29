@@ -14,6 +14,7 @@ import {ColorModeProvider} from "@/setup/providers/ColorModeProvider.tsx";
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 import {useActionsStore} from "@/screenshot/stores/ActionsStore.ts";
 import {listen} from "@tauri-apps/api/event";
+import {syncViewport} from "@/screenshot/stores/ViewportStore.ts";
 import {initScreenshotImageStore} from "@/screenshot/stores/ScreenshotImageStore.ts";
 
 export let UI: UIKit;
@@ -58,6 +59,7 @@ export default function App() {
 
 
         const unlisten = listen("overlay-shown", () => {
+            syncViewport();
             setAppHidden(false);
         });
 
