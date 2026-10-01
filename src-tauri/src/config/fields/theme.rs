@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 #[serde(rename_all = "snake_case")]
 pub enum Theme {
     Material,
+    Descshot,
     LiquidGlass,
     Fluent,
     Adwaita,
@@ -16,6 +17,7 @@ impl Theme {
     pub fn id(self) -> &'static str {
         match self {
             Theme::Material => "material",
+            Theme::Descshot => "descshot",
             Theme::LiquidGlass => "liquid_glass",
             Theme::Fluent => "fluent",
             Theme::Adwaita => "adwaita",

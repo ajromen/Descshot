@@ -1,4 +1,5 @@
 mod base;
+mod descshot;
 pub mod fields;
 mod fluent;
 mod material;
@@ -7,6 +8,7 @@ mod storage;
 
 use crate::config::config;
 use crate::config::fields::theme::Theme;
+use crate::config::themes::descshot::DescshotThemeConfig;
 use fluent::FluentThemeConfig;
 use material::MaterialThemeConfig;
 use material_colors::color::Argb;
@@ -21,12 +23,14 @@ use ts_rs::TS;
 pub enum ThemeConfig {
     Material(MaterialThemeConfig),
     Fluent(FluentThemeConfig),
+    Descshot(DescshotThemeConfig),
 }
 
 impl ThemeConfig {
     pub fn default_for(theme: Theme) -> Self {
         match theme {
             Theme::Fluent => Self::Fluent(FluentThemeConfig::default()),
+            Theme::Descshot => Self::Descshot(DescshotThemeConfig::default()),
             _ => Self::Material(MaterialThemeConfig::default()),
         }
     }
@@ -35,6 +39,7 @@ impl ThemeConfig {
         match self {
             Self::Material(_) => Theme::Material,
             Self::Fluent(_) => Theme::Fluent,
+            Self::Descshot(_) => Theme::Descshot,
         }
     }
 
@@ -42,6 +47,7 @@ impl ThemeConfig {
         match self {
             Self::Material(config) => config.css(source),
             Self::Fluent(config) => config.css(source),
+            Self::Descshot(config) => config.css(source),
         }
     }
 }

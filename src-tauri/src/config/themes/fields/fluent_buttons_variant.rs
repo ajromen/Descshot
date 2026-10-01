@@ -7,6 +7,6 @@ use ts_rs::TS;
 pub enum FluentButtonsVariant {
     Standard,
     Accent,
-    Subtle,
     Outline,
+    Text,
 }

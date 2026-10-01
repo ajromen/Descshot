@@ -2,6 +2,7 @@ import type {ThemeConfig} from "@/../src-tauri/bindings/ThemeConfig.ts";
 import {buildFluentTheme} from "@/screenshot/themes/FluentUI/FluentUI.tsx";
 import {buildMaterialTheme} from "@/screenshot/themes/MaterialUI/MaterialUI.tsx";
 import type {UIKit} from "@/screenshot/themes/UIKit.ts";
+import {buildDescshotTheme} from "@/screenshot/themes/DescshotUI/DescshotUI.tsx";
 
 type ThemeType = ThemeConfig["type"];
 
@@ -12,6 +13,7 @@ type ThemeBuilders = {
 const builders: ThemeBuilders = {
     material: buildMaterialTheme,
     fluent: buildFluentTheme,
+    descshot: buildDescshotTheme,
 };
 
 export function buildTheme(config: ThemeConfig): UIKit {
