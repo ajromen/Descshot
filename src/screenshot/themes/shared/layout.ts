@@ -1,0 +1,25 @@
+import type {BaseThemeConfig} from "@/../src-tauri/bindings/BaseThemeConfig.ts";
+import type {resizeHandleStylesType} from "@/screenshot/themes/shared/handle.tsx";
+import type {UIKit} from "@/screenshot/themes/UIKit.ts";
+
+export function buildBaseKit(
+    base: BaseThemeConfig,
+    handleSize: number,
+    resizeHandleStyles: resizeHandleStylesType,
+): Pick<UIKit, "borderRadius" | "menuVertical" | "showGuides" | "handleSettings"> {
+    return {
+        borderRadius: base.borderRadius,
+        menuVertical: base.menuVertical,
+        showGuides: base.showGuides,
+        handleSettings: {
+            handleType: base.handleType,
+            r: base.borderRadius,
+            w: base.handleWidth,
+            handleSize,
+            pillLength: base.pillLength,
+            pillThickness: base.pillThickness,
+            resizeHandleStyles,
+            allAxesResize: base.allAxesResize,
+        },
+    };
+}

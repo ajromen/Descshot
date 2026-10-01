@@ -36,6 +36,7 @@ export function ColorModeProvider({children}: { children: React.ReactNode }) {
     // Apply class to <html>
     useEffect(() => {
         document.documentElement.classList.toggle("dark", resolvedColorMode === "dark");
+        document.documentElement.classList.toggle("light", resolvedColorMode === "light");
     }, [resolvedColorMode]);
 
     useEffect(() => {

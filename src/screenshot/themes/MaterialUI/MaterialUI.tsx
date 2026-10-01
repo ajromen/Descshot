@@ -1,35 +1,33 @@
-import {HandleSettings, UIKit} from "@/screenshot/themes/UIKit.ts";
+import {UIKit} from "@/screenshot/themes/UIKit.ts";
 import {MaterialButton} from "@/screenshot/themes/MaterialUI/components/buttons/MaterialButton.tsx";
 import {MaterialButtonsContainer} from "@/screenshot/themes/MaterialUI/containers/MaterialButtonsContainer.tsx";
 import {MaterialHandle} from "@/screenshot/themes/MaterialUI/components/MaterialHandle.tsx";
 import {MaterialInnerContainer} from "@/screenshot/themes/MaterialUI/containers/MaterialInnerContainer.tsx";
 import {MaterialToast} from "@/screenshot/themes/MaterialUI/components/MaterialToast.tsx";
-import {MaterialThemeConfig} from "../../../../src-tauri/bindings/MaterialThemeConfig.ts";
-import {MaterialGuides} from "@/screenshot/themes/MaterialUI/components/MaterialGuides.tsx";
-import "./MaterialUI.css"
+import {MaterialThemeConfig} from "@/../src-tauri/bindings/MaterialThemeConfig.ts";
 import {MaterialWaitIndicator} from "@/screenshot/themes/MaterialUI/components/MaterialLoadingIndicator.tsx";
 import {MaterialMagnifier} from "@/screenshot/themes/MaterialUI/components/MaterialMagnifier.tsx";
+import {Guides} from "@/screenshot/themes/shared/Guides.tsx";
+import {buildBaseKit} from "@/screenshot/themes/shared/layout.ts";
+import "./MaterialUI.css"
+
+const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--md-sys-color-primary), transparent 50%)";
+const GUIDES_COLOR = "color-mix(in srgb, var(--md-sys-color-secondary) 20%, transparent)";
 
 const MaterialUI = {
     Toast: MaterialToast,
     Handle: MaterialHandle,
-    Button: MaterialButton,
-    ButtonsContainer: MaterialButtonsContainer,
     InnerContainer: MaterialInnerContainer,
     WaitIndicator: MaterialWaitIndicator,
-    Guides: MaterialGuides,
     Magnifier: MaterialMagnifier,
 };
 
-
 export function buildMaterialTheme(config: MaterialThemeConfig): UIKit {
-    const {borderRadius: r, handleWidth: w, pillLength, pillThickness, showGuides, handleType} = config;
+    const {borderRadius: r, handleWidth: w, pillLength, pillThickness, handleType, buttonsVariant} = config;
     const w2 = w / 2;
     const r2 = r / 2;
     const handleSize = r + w + 4;
     const baseHandleStyle = {width: `${handleSize}px`, height: `${handleSize}px`};
-    const buttonsVariant = config.buttonsVariant;
-    const variant = config.variant;
 
     const pillHandleStyle = {
         top: {
@@ -82,27 +80,14 @@ export function buildMaterialTheme(config: MaterialThemeConfig): UIKit {
         ...pillHandleStyle,
     };
 
-    const handleSettings: HandleSettings = {
-        handleType,
-        r,
-        w,
-        handleSize,
-        pillLength,
-        pillThickness,
-        resizeHandleStyles: handleType === "circle" ? circleResizeHandleStyles : pillResizeHandleStyles,
-        allAxesResize: config.allAxesResize,
-    };
-
-    const highlightColor = "color-mix(in srgb, var(--md-sys-color-primary), transparent 50%)"
+    const resizeHandleStyles = handleType === "circle" ? circleResizeHandleStyles : pillResizeHandleStyles;
 
     return {
+        ...buildBaseKit(config, handleSize, resizeHandleStyles),
         ...MaterialUI,
-        showGuides,
-        handleSettings,
-        variant,
-        buttonsVariant,
-        highlightColor,
-        borderRadius: r,
-        menuVertical: config.menuVertical,
+        highlightColor: HIGHLIGHT_COLOR,
+        Guides: (props) => <Guides {...props} color={GUIDES_COLOR}/>,
+        Button: (props) => <MaterialButton {...props} variant={buttonsVariant}/>,
+        ButtonsContainer: (props) => <MaterialButtonsContainer {...props} variant={buttonsVariant}/>,
     };
 }

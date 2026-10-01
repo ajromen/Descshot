@@ -1,26 +1,25 @@
-import { createContext, ReactNode, useContext, useEffect, useState } from "react";
-import type { ThemeConfig } from "@/../src-tauri/bindings/ThemeConfig";
-import { buildMaterialTheme } from "@/screenshot/themes/MaterialUI/MaterialUI.tsx";
-import { UIKit } from "@/screenshot/themes/UIKit.ts";
-import { invoke } from "@tauri-apps/api/core";
-
-export function buildTheme(config: ThemeConfig): UIKit {
-    switch (config.type) {
-        case "material":
-            return buildMaterialTheme(config);
-    }
-}
+import {createContext, ReactNode, useContext, useEffect, useState} from "react";
+import {loadTheme} from "@/screenshot/themes/loadTheme.ts";
+import type {UIKit} from "@/screenshot/themes/UIKit.ts";
 
 const ThemeContext = createContext<UIKit | null>(null);
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
+export function ThemeProvider({children}: { children: ReactNode }) {
     const [theme, setTheme] = useState<UIKit | null>(null);
+
     useEffect(() => {
-        invoke<ThemeConfig>("get_theme_config").then((cfg) => setTheme(buildTheme(cfg)));
+        loadTheme().then(setTheme).catch(console.error);
     }, []);
-    if (!theme) return null;
+
     return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
 }
 
+export function useThemeReady() {
+    return useContext(ThemeContext) !== null;
+}
 
-export const useTheme = () => useContext(ThemeContext)!;
+export function useTheme(): UIKit {
+    const theme = useContext(ThemeContext);
+    if (!theme) throw new Error("useTheme must be used after the theme has loaded");
+    return theme;
+}

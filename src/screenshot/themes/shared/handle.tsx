@@ -1,4 +1,4 @@
-import {useMemo} from "react";
+import {CSSProperties, useMemo} from "react";
 
 export type Corner = "bottomRight" | "bottomLeft" | "topLeft" | "topRight" | "top" | "right" | "left" | "bottom";
 
@@ -96,25 +96,4 @@ export function HandleIcon({corner, r, w, size, show, fill, stroke, strokeLineca
 }
 
 
-export interface resizeHandleStylesType {
-    topLeft: {
-        transform: string
-        width: string
-        height: string
-    }
-    topRight: {
-        transform: string
-        width: string
-        height: string
-    }
-    bottomLeft: {
-        transform: string
-        width: string
-        height: string
-    }
-    bottomRight: {
-        transform: string
-        width: string
-        height: string
-    }
-}
+export type resizeHandleStylesType = Record<Corner, CSSProperties>;

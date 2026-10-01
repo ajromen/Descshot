@@ -1,9 +1,12 @@
 import {ButtonProps} from "@/screenshot/themes/UIKit.ts";
+import type {ButtonsVariant} from "@/../src-tauri/bindings/ButtonsVariant.ts";
 import {ButtonVertical} from "@/screenshot/themes/MaterialUI/components/buttons/ButtonVertical.tsx";
 import {ButtonHorizontal} from "@/screenshot/themes/MaterialUI/components/buttons/ButtonHorizontal.tsx";
 
 
-export function MaterialButton({onAction, buttonConfig, isLast, position, menuVertical, buttonsVariant}: ButtonProps) {
+export function MaterialButton({onAction, buttonConfig, isLast, position, menuVertical, variant}: ButtonProps & {
+    variant: ButtonsVariant
+}) {
     const action = buttonConfig.action;
     const title = buttonConfig.title;
     const icon = buttonConfig.icon;
@@ -17,6 +20,6 @@ export function MaterialButton({onAction, buttonConfig, isLast, position, menuVe
     }
 
     return <ButtonHorizontal onAction={onActionClick} icon={icon} position={position} title={title} isLast={isLast}
-                             variant={buttonsVariant}/>
+                             variant={variant}/>
 
 }

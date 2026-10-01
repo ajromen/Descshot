@@ -1,6 +1,7 @@
 import {OverlayBackground} from "@/screenshot/components/OverlayBackground.tsx";
 import {ResizableSelection} from "@/screenshot/components/ResizableSelection.tsx";
-import {UI} from "@/App.tsx";
+import {useTheme} from "@/screenshot/themes/ThemeProvider.tsx";
+import {subscribeToast} from "@/screenshot/notificationStore.ts";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {SelectionCreator} from "@/screenshot/components/SelectionCreator.tsx";
 import {settings} from "@/screenshot/settings.ts";
@@ -19,6 +20,7 @@ interface ScreenshotAppProps {
 }
 
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
+    const UI = useTheme();
     useNudgeSelection()
     const {x, y, width, height, showMenu} = useResizableBounds();
     const {waitingForAction, setWaitingForAction} = useActionsStore(
@@ -28,6 +30,10 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
         }))
     );
     const fontReady = useIconFontReady();
+
+    useEffect(() => subscribeToast((toast) => {
+        if (toast) setWaitingForAction(false);
+    }), [setWaitingForAction]);
 
 
     async function runAction(action: Action, button: ButtonConfig) {
@@ -90,17 +96,16 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
                 />
             </ResizableSelection>
             {showMenu && fontReady && (
-                <UI.ButtonsContainer menuVertical={UI.menuVertical} buttonsVariant={UI.buttonsVariant}>
+                <UI.ButtonsContainer menuVertical={UI.menuVertical}>
                     {settings?.buttons.slice().reverse().map((bc, i, arr) => (
                         <UI.Button key={bc.id} buttonConfig={bc} position={arr.length - i - 1} isLast={i === 0}
-                                   onAction={runAction} buttonsVariant={UI.buttonsVariant}
-                                   menuVertical={UI.menuVertical}/>
+                                   onAction={runAction} menuVertical={UI.menuVertical}/>
                     ))}
                 </UI.ButtonsContainer>
             )}
 
         </SelectionCreator>
-        <UI.Magnifier imageSrc={settings!.screenshot_tmp_location}/>
+        <UI.Magnifier/>
         <UI.Toast/>
         <UI.WaitIndicator waiting={waitingForAction}/>
     </>)

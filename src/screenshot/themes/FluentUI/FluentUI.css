@@ -1,0 +1,238 @@
+:root[data-theme="fluent"] {
+    --theme-overlay-bg: rgb(0 0 0 / 0.4);
+    --fluent-font: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+
+    --fluent-text: #1a1a1a;
+    --fluent-surface: #fcfcfc;
+    --fluent-control: #ffffff;
+    --fluent-control-hover: #f6f6f6;
+    --fluent-control-pressed: #f0f0f0;
+    --fluent-subtle-hover: rgb(0 0 0 / 0.06);
+    --fluent-subtle-pressed: rgb(0 0 0 / 0.04);
+    --fluent-stroke: rgb(0 0 0 / 0.1);
+    --fluent-stroke-strong: rgb(0 0 0 / 0.3);
+    --fluent-accent-hover: color-mix(in srgb, var(--fluent-accent) 88%, black);
+    --fluent-accent-pressed: color-mix(in srgb, var(--fluent-accent) 76%, black);
+    --fluent-handle-fill: #ffffff;
+    --fluent-handle-stroke: var(--fluent-accent);
+    --fluent-selection-stroke: #ffffff;
+    --fluent-success: #0f7b0f;
+    --fluent-danger: #c42b1c;
+    --fluent-shadow-4: 0 0 2px rgb(0 0 0 / 0.12), 0 2px 4px rgb(0 0 0 / 0.14);
+    --fluent-shadow-16: 0 0 2px rgb(0 0 0 / 0.12), 0 8px 16px rgb(0 0 0 / 0.14);
+}
+
+:root.dark[data-theme="fluent"] {
+    --fluent-text: #ffffff;
+    --fluent-surface: #2c2c2c;
+    --fluent-control: rgb(255 255 255 / 0.06);
+    --fluent-control-hover: rgb(255 255 255 / 0.09);
+    --fluent-control-pressed: rgb(255 255 255 / 0.03);
+    --fluent-subtle-hover: rgb(255 255 255 / 0.08);
+    --fluent-subtle-pressed: rgb(255 255 255 / 0.05);
+    --fluent-stroke: rgb(255 255 255 / 0.1);
+    --fluent-stroke-strong: rgb(255 255 255 / 0.3);
+    --fluent-accent-hover: color-mix(in srgb, var(--fluent-accent) 88%, white);
+    --fluent-accent-pressed: color-mix(in srgb, var(--fluent-accent) 76%, white);
+    --fluent-success: #6ccb5f;
+    --fluent-danger: #ff99a4;
+}
+
+@keyframes fluent-pop-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes fluent-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.fluent-menu {
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    background: var(--fluent-surface);
+    color: var(--fluent-text);
+    border: 1px solid var(--fluent-stroke);
+    border-radius: 8px;
+    box-shadow: var(--fluent-shadow-16);
+    font-family: var(--fluent-font);
+    font-size: 14px;
+    transform-origin: top center;
+}
+
+.fluent-menu[data-vertical="true"] {
+    flex-direction: column;
+    min-width: 160px;
+    transform-origin: bottom center;
+}
+
+.fluent-menu[data-animate="true"] {
+    animation: fluent-pop-in 167ms cubic-bezier(0, 0, 0, 1);
+}
+
+.fluent-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+    cursor: default;
+    transition: background-color 83ms linear;
+}
+
+.fluent-button .material-symbols-rounded {
+    font-size: 20px;
+}
+
+.fluent-button:hover {
+    background: var(--fluent-subtle-hover);
+}
+
+.fluent-button:active {
+    background: var(--fluent-subtle-pressed);
+}
+
+.fluent-button[data-variant="standard"] {
+    background: var(--fluent-control);
+    border-color: var(--fluent-stroke);
+}
+
+.fluent-button[data-variant="standard"]:hover {
+    background: var(--fluent-control-hover);
+}
+
+.fluent-button[data-variant="standard"]:active {
+    background: var(--fluent-control-pressed);
+}
+
+.fluent-button[data-variant="accent"] {
+    background: var(--fluent-accent);
+    color: var(--fluent-on-accent);
+}
+
+.fluent-button[data-variant="accent"]:hover {
+    background: var(--fluent-accent-hover);
+}
+
+.fluent-button[data-variant="accent"]:active {
+    background: var(--fluent-accent-pressed);
+}
+
+.fluent-button[data-variant="outline"] {
+    border-color: var(--fluent-stroke-strong);
+}
+
+.fluent-button[data-variant="menu"] {
+    width: 100%;
+    justify-content: flex-start;
+}
+
+.fluent-shortcut {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: grid;
+    place-items: center;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--fluent-accent);
+    color: var(--fluent-on-accent);
+    font-size: 11px;
+}
+
+.fluent-selection {
+    box-sizing: border-box;
+    border: 2px solid var(--fluent-selection-stroke);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+
+.fluent-handle {
+    box-sizing: border-box;
+    border: 2px solid var(--fluent-handle-stroke);
+    border-radius: 50%;
+    background: var(--fluent-handle-fill);
+    box-shadow: var(--fluent-shadow-4);
+}
+
+.fluent-magnifier {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--fluent-surface);
+    box-shadow: 0 0 0 1px var(--fluent-stroke-strong), var(--fluent-shadow-16);
+    transition: transform 167ms cubic-bezier(0, 0, 0, 1);
+}
+
+.fluent-toast-anchor,
+.fluent-wait-anchor {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 30;
+}
+
+.fluent-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid var(--fluent-stroke);
+    border-radius: 8px;
+    background: var(--fluent-surface);
+    color: var(--fluent-text);
+    box-shadow: var(--fluent-shadow-16);
+    font-family: var(--fluent-font);
+    font-size: 14px;
+    animation: fluent-pop-in 167ms cubic-bezier(0, 0, 0, 1);
+}
+
+.fluent-toast::before {
+    content: "";
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--fluent-success);
+}
+
+.fluent-toast[data-tone="error"]::before {
+    background: var(--fluent-danger);
+}
+
+.fluent-wait {
+    padding: 10px;
+    border: 1px solid var(--fluent-stroke);
+    border-radius: 999px;
+    background: var(--fluent-surface);
+    box-shadow: var(--fluent-shadow-16);
+    animation: fluent-pop-in 167ms cubic-bezier(0, 0, 0, 1);
+}
+
+.fluent-progress-ring {
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border: 3px solid color-mix(in srgb, var(--fluent-accent) 25%, transparent);
+    border-top-color: var(--fluent-accent);
+    border-radius: 50%;
+    animation: fluent-spin 800ms linear infinite;
+}

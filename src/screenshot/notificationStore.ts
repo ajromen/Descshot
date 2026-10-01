@@ -1,4 +1,4 @@
-type ToastState = { message: string; success: boolean } | null;
+export type ToastState = { message: string; success: boolean } | null;
 type Listener = (state: ToastState) => void;
 
 let state: ToastState = null;

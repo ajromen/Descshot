@@ -1,4 +1,3 @@
-import {resolveTheme, UIKit} from "@/screenshot/themes/UIKit.ts";
 import {useEffect, useState} from "react";
 import {ScreenshotApp} from "@/screenshot/ScreenshotApp.tsx";
 import {invoke} from "@tauri-apps/api/core";
@@ -6,9 +5,7 @@ import {Config} from "../src-tauri/bindings/Config.ts";
 import {initializeSettings} from "@/screenshot/settings.ts";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {NotificationListener} from "@/NotificationListener.ts";
-import {ThemeConfig} from "@/../src-tauri/bindings/ThemeConfig.ts";
-import {buildTheme} from "@/screenshot/themes/ThemeProvider.tsx";
-import {loadThemeCss} from "@/screenshot/themes/loadThemeCss.ts";
+import {useThemeReady} from "@/screenshot/themes/ThemeProvider.tsx";
 import {startIconFontLoad} from "@/screenshot/iconFont.ts";
 import {ColorModeProvider} from "@/setup/providers/ColorModeProvider.tsx";
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
@@ -17,14 +14,11 @@ import {listen} from "@tauri-apps/api/event";
 import {syncViewport} from "@/screenshot/stores/ViewportStore.ts";
 import {initScreenshotImageStore} from "@/screenshot/stores/ScreenshotImageStore.ts";
 
-export let UI: UIKit;
-UI = resolveTheme("material");
-
-
 export default function App() {
     const [loaded, setLoaded] = useState(false);
     const boundsStore = useResizableBounds();
     const [appHidden, setAppHidden] = useState(false);
+    const themeReady = useThemeReady();
 
     startIconFontLoad();
 
@@ -50,11 +44,7 @@ export default function App() {
 
             void initScreenshotImageStore();
 
-            invoke<ThemeConfig>("get_theme_config").then(async (themeCfg) => {
-                UI = buildTheme(themeCfg);
-                await loadThemeCss(themeCfg);
-                setLoaded(true);
-            });
+            setLoaded(true);
         });
 
 
@@ -99,7 +89,7 @@ export default function App() {
         return null;
     }
 
-    if (!loaded) {
+    if (!loaded || !themeReady) {
         return null;
     }
 

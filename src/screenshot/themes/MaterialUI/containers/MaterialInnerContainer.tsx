@@ -1,26 +1,12 @@
-import {ReactNode} from "react";
-import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
-import {HandleSettings} from "@/screenshot/themes/UIKit.ts";
-import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
-import {useViewport} from "@/screenshot/stores/ViewportStore.ts";
+import {InnerContainerProps} from "@/screenshot/themes/UIKit.ts";
+import {useSelectionRadius} from "@/screenshot/themes/shared/useSelectionRadius.ts";
 
-export function MaterialInnerContainer({children, borderRadius, handleType}: {
-    children?: ReactNode; borderRadius: number; handleType: HandleSettings["handleType"];
-}) {
-    const {width, height} = useResizableBounds();
+export function MaterialInnerContainer({children, borderRadius, handleType}: InnerContainerProps) {
+    const radius = useSelectionRadius(borderRadius);
 
     const borderColor: string = handleType == "none" ?
         "var(--md-sys-color-secondary)"
         : "color-mix(in srgb, var(--md-sys-color-outline) 20%, transparent)"
-
-
-    const ctrlPressed = useKeyPressedStore(state => state.ctrlPressed);
-    const viewport = useViewport();
-
-    let radius = width === viewport.width && height === viewport.height ? 0 : borderRadius
-    if (ctrlPressed) {
-        radius = 0;
-    }
 
     return (
         <div
