@@ -8,8 +8,7 @@ mod window;
 
 use actions::commands::{copy, custom_command, ocr, save, save_as, web_search};
 use config::commands::{get_config, set_config};
-use config::themes::css::read_theme_css;
-use config::themes::{get_theme_config, load_material_theme, save_material_theme};
+use config::themes::{get_theme_config, load_theme_config, read_theme_css, save_theme_config};
 use screenshot::get_screenshot_temp_dir;
 use window::overlay::{hide_overlay, show_overlay};
 use window::setup::{close_setup, show_setup};
@@ -39,8 +38,8 @@ pub fn run() {
             custom_command,
             web_search,
             get_theme_config,
-            load_material_theme,
-            save_material_theme,
+            load_theme_config,
+            save_theme_config,
             read_theme_css,
         ])
         .run(tauri::generate_context!())

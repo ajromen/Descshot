@@ -12,15 +12,21 @@ pub enum Theme {
     UserDefined,
 }
 
+impl Theme {
+    pub fn id(self) -> &'static str {
+        match self {
+            Theme::Material => "material",
+            Theme::LiquidGlass => "liquid_glass",
+            Theme::Fluent => "fluent",
+            Theme::Adwaita => "adwaita",
+            Theme::Performance => "performance",
+            Theme::UserDefined => "user_defined",
+        }
+    }
+}
+
 impl From<Theme> for String {
     fn from(theme: Theme) -> Self {
-        match theme {
-            Theme::Material => "material".into(),
-            Theme::LiquidGlass => "liquid_glass".into(),
-            Theme::Fluent => "fluent".into(),
-            Theme::Adwaita => "adwaita".into(),
-            Theme::Performance => "performance".into(),
-            Theme::UserDefined => "user_defined".into(),
-        }
+        theme.id().into()
     }
 }
