@@ -41,7 +41,6 @@ export interface InnerContainerProps {
 }
 
 export interface UIKit {
-    highlightColor: string;
     handleSettings: HandleSettings;
     borderRadius: number;
     menuVertical: boolean;

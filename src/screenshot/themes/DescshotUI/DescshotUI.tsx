@@ -1,5 +1,4 @@
 import {UIKit} from "@/screenshot/themes/UIKit.ts";
-import {MaterialHandle} from "@/screenshot/themes/MaterialUI/components/MaterialHandle.tsx";
 import {MaterialToast} from "@/screenshot/themes/MaterialUI/components/MaterialToast.tsx";
 import {MaterialWaitIndicator} from "@/screenshot/themes/MaterialUI/components/MaterialLoadingIndicator.tsx";
 import {MaterialMagnifier} from "@/screenshot/themes/MaterialUI/components/MaterialMagnifier.tsx";
@@ -10,25 +9,31 @@ import {DescshotThemeConfig} from "../../../../src-tauri/bindings/DescshotThemeC
 import {FluentButton} from "@/screenshot/themes/FluentUI/components/FluentButton.tsx";
 import {DescshotInnerContainer} from "@/screenshot/themes/DescshotUI/containers/DescshotInnerContainer.tsx";
 import {DescshotButtonsContainer} from "@/screenshot/themes/DescshotUI/containers/DescshotButtonsContainer.tsx";
+import {DescshotHandle} from "@/screenshot/themes/DescshotUI/components/DescshotHandle.tsx";
+import {anchorCorners} from "@/screenshot/themes/shared/handle.tsx";
 
-const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--md-sys-color-primary), transparent 50%)";
-const GUIDES_COLOR = "color-mix(in srgb, var(--md-sys-color-secondary) 20%, transparent)";
+const GUIDES_COLOR = "color-mix(in srgb, var(--color-primary) 20%, transparent)";
 
 const DescshotUI = {
     Toast: MaterialToast,
-    Handle: MaterialHandle,
+    Handle: DescshotHandle,
     InnerContainer: DescshotInnerContainer,
     WaitIndicator: MaterialWaitIndicator,
     Magnifier: MaterialMagnifier,
 };
 
+
+const OFF = 12;
+const RND_HANDLE_OVERHANG = 10;
+
+
 export function buildDescshotTheme(config: DescshotThemeConfig): UIKit {
     const {borderRadius: r, handleWidth: w, pillLength, pillThickness, handleType, buttonsVariant} = config;
-    const w2 = w / 2;
-    const r2 = r / 2;
     const handleSize = r + w + 4;
-    const baseHandleStyle = {width: `${handleSize}px`, height: `${handleSize}px`};
+    const pillOffset = OFF - w - RND_HANDLE_OVERHANG;
 
+    const arcCenterInset = w / 2 + 4;
+    const circleOffset = r - (handleSize - arcCenterInset);
     const pillHandleStyle = {
         top: {
             position: "absolute" as const,
@@ -64,28 +69,15 @@ export function buildDescshotTheme(config: DescshotThemeConfig): UIKit {
         },
     };
 
-    const pillResizeHandleStyles = {
-        topLeft: {...baseHandleStyle, transform: `translate(${w2}px, ${w2}px)`},
-        topRight: {...baseHandleStyle, transform: `translate(-${w2}px, ${w2}px)`},
-        bottomLeft: {...baseHandleStyle, transform: `translate(${w2}px, -${w2}px)`},
-        bottomRight: {...baseHandleStyle, transform: `translate(-${w2}px, -${w2}px)`},
+
+    const resizeHandleStyles = {
+        ...anchorCorners(handleSize, handleType === "circle" ? circleOffset : pillOffset),
         ...pillHandleStyle,
     };
-
-    const circleResizeHandleStyles = {
-        topLeft: {...baseHandleStyle, transform: `translate(${r2 - 5}px, ${r2 - 5}px)`},
-        topRight: {...baseHandleStyle, transform: `translate(0px, ${r2 - 5}px)`},
-        bottomLeft: {...baseHandleStyle, transform: `translate(${r2 - 5}px, 0px)`},
-        bottomRight: {...baseHandleStyle, transform: `translate(0px, 0px)`},
-        ...pillHandleStyle,
-    };
-
-    const resizeHandleStyles = handleType === "circle" ? circleResizeHandleStyles : pillResizeHandleStyles;
 
     return {
         ...buildBaseKit(config, handleSize, resizeHandleStyles),
         ...DescshotUI,
-        highlightColor: HIGHLIGHT_COLOR,
         Guides: (props) => <Guides {...props} color={GUIDES_COLOR}/>,
         Button: (props) => <FluentButton {...props} variant={buttonsVariant}/>,
         ButtonsContainer: (props) => <DescshotButtonsContainer {...props} variant={buttonsVariant}/>,

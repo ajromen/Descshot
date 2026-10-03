@@ -36,7 +36,7 @@ pub struct BoundingBox {
     pub x: u32,
     pub y: u32,
 
-    //optional if text is rotated represents 4 corners (x,y)
+    /// optional if text is rotated represents 4 corners (x,y)
     pub points: Option<[[f32; 2]; 4]>,
 }
 
@@ -68,8 +68,6 @@ pub fn ocr_image(
 
     let mut results = Vec::new();
     for item in res {
-        println!("{:?}", item.text);
-
         let points = item
             .bbox
             .points

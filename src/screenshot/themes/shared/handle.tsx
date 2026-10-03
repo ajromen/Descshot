@@ -18,6 +18,17 @@ function rotate([x, y]: Point, corner: Corner, s: number): Point {
     }
 }
 
+export function anchorCorners(handleSize: number, offset: number) {
+    const size = {width: `${handleSize}px`, height: `${handleSize}px`};
+
+    return {
+        topLeft: {...size, top: offset, left: offset},
+        topRight: {...size, top: offset, right: offset},
+        bottomLeft: {...size, bottom: offset, left: offset},
+        bottomRight: {...size, bottom: offset, right: offset},
+    };
+}
+
 export function createHandle(corner: Corner, r: number, w: number): string {
     const o = w / 2;
     const s = r + w + 4;
@@ -67,23 +78,21 @@ export interface HandleIconProperties {
 }
 
 export function HandleIcon({corner, r, w, size, show, fill, stroke, strokeLinecap}: HandleIconProperties) {
-    if (!show) return null;
-
     const d = getHandleIconPath(corner, r, w);
 
+    if (!show) return null;
+
+    const layout = size;
+
     return (
-        <div
-            style={{
-                width: size,
-                height: size,
-                filter: "drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35))",
-            }}
-        >
+        <div style={{width: layout, height: layout}}>
             <svg
                 viewBox={`0 0 ${size} ${size}`}
                 width={size}
                 height={size}
+                style={{overflow: "visible"}}
             >
+
                 <path
                     d={d}
                     fill={fill}

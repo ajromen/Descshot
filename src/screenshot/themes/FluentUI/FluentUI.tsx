@@ -12,7 +12,6 @@ import type {resizeHandleStylesType} from "@/screenshot/themes/shared/handle.tsx
 import type {UIKit} from "@/screenshot/themes/UIKit.ts";
 import "./FluentUI.css";
 
-const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--fluent-accent), transparent 50%)";
 const GUIDES_COLOR = "color-mix(in srgb, var(--fluent-accent) 40%, transparent)";
 const HANDLE_HIT_PADDING = 8;
 
@@ -45,7 +44,6 @@ export function buildFluentTheme(config: FluentThemeConfig): UIKit {
     return {
         ...buildBaseKit(config, handleSize, resizeHandleStyles),
         ...FluentUI,
-        highlightColor: HIGHLIGHT_COLOR,
         Guides: (props) => <Guides {...props} color={GUIDES_COLOR}/>,
         Button: (props) => <FluentButton {...props} variant={buttonsVariant}/>,
     };

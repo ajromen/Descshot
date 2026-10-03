@@ -6,7 +6,7 @@ export function DescshotInnerContainer({children, borderRadius, handleType}: Inn
 
     const borderColor: string = handleType == "none" ?
         "var(--color-ring)"
-        : "color-mix(in srgb, var(--color-border) 20%, transparent)"
+        : "color-mix(in srgb, var(--color-ring) 20%, transparent)"
 
     return (
         <div

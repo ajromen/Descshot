@@ -57,9 +57,9 @@ export function MaterialButtonsContainer({children, menuVertical, variant}: Butt
     }
 
     return (
-        <div ref={menuRef} className="absolute z-10 rounded-full font-light" style={style}>
+        <div ref={menuRef} className="absolute z-10 font-light" style={style}>
             <div
-                className="flex items-center gap-0.5 py-2"
+                className="flex items-center gap-0.5"
                 style={{
                     transformOrigin: "top center",
                     animation: animate ? "material-menu-expand-down 150ms cubic-bezier(0.2, 0, 0, 1)" : "none"

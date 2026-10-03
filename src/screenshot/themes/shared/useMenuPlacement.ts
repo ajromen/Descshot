@@ -4,7 +4,7 @@ import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {useViewport} from "@/screenshot/stores/ViewportStore.ts";
 
 const VERTICAL_MENU_OFFSET = 20;
-const HORIZONTAL_MENU_OFFSET = 10;
+const HORIZONTAL_MENU_OFFSET = 15;
 const FALLBACK_MENU_WIDTH = 120;
 
 export function useMenuPlacement(menuVertical: boolean, children: ReactNode) {

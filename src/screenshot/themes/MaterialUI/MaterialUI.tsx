@@ -10,8 +10,8 @@ import {MaterialMagnifier} from "@/screenshot/themes/MaterialUI/components/Mater
 import {Guides} from "@/screenshot/themes/shared/Guides.tsx";
 import {buildBaseKit} from "@/screenshot/themes/shared/layout.ts";
 import "./MaterialUI.css"
+import {anchorCorners} from "@/screenshot/themes/shared/handle.tsx";
 
-const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--md-sys-color-primary), transparent 50%)";
 const GUIDES_COLOR = "color-mix(in srgb, var(--md-sys-color-secondary) 20%, transparent)";
 
 const MaterialUI = {
@@ -22,13 +22,16 @@ const MaterialUI = {
     Magnifier: MaterialMagnifier,
 };
 
+const OFF = 12;
+const RND_HANDLE_OVERHANG = 10;
+
 export function buildMaterialTheme(config: MaterialThemeConfig): UIKit {
     const {borderRadius: r, handleWidth: w, pillLength, pillThickness, handleType, buttonsVariant} = config;
-    const w2 = w / 2;
-    const r2 = r / 2;
     const handleSize = r + w + 4;
-    const baseHandleStyle = {width: `${handleSize}px`, height: `${handleSize}px`};
+    const pillOffset = OFF - w - RND_HANDLE_OVERHANG;
 
+    const arcCenterInset = w / 2 + 4;
+    const circleOffset = r - (handleSize - arcCenterInset);
     const pillHandleStyle = {
         top: {
             position: "absolute" as const,
@@ -64,28 +67,15 @@ export function buildMaterialTheme(config: MaterialThemeConfig): UIKit {
         },
     };
 
-    const pillResizeHandleStyles = {
-        topLeft: {...baseHandleStyle, transform: `translate(${w2}px, ${w2}px)`},
-        topRight: {...baseHandleStyle, transform: `translate(-${w2}px, ${w2}px)`},
-        bottomLeft: {...baseHandleStyle, transform: `translate(${w2}px, -${w2}px)`},
-        bottomRight: {...baseHandleStyle, transform: `translate(-${w2}px, -${w2}px)`},
+
+    const resizeHandleStyles = {
+        ...anchorCorners(handleSize, handleType === "circle" ? circleOffset : pillOffset),
         ...pillHandleStyle,
     };
-
-    const circleResizeHandleStyles = {
-        topLeft: {...baseHandleStyle, transform: `translate(${r2 - 5}px, ${r2 - 5}px)`},
-        topRight: {...baseHandleStyle, transform: `translate(0px, ${r2 - 5}px)`},
-        bottomLeft: {...baseHandleStyle, transform: `translate(${r2 - 5}px, 0px)`},
-        bottomRight: {...baseHandleStyle, transform: `translate(0px, 0px)`},
-        ...pillHandleStyle,
-    };
-
-    const resizeHandleStyles = handleType === "circle" ? circleResizeHandleStyles : pillResizeHandleStyles;
 
     return {
         ...buildBaseKit(config, handleSize, resizeHandleStyles),
         ...MaterialUI,
-        highlightColor: HIGHLIGHT_COLOR,
         Guides: (props) => <Guides {...props} color={GUIDES_COLOR}/>,
         Button: (props) => <MaterialButton {...props} variant={buttonsVariant}/>,
         ButtonsContainer: (props) => <MaterialButtonsContainer {...props} variant={buttonsVariant}/>,
