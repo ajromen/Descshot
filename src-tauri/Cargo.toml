@@ -31,7 +31,7 @@ image = "0.25.10"
 chrono = "0.4.45"
 libblur = { version = "0.24.0", features = ["image"] }
 ocr-rs = { git = "https://github.com/zibo-chen/rust-paddle-ocr.git", rev = "f838a085c39beb722a315727ec13a90eed496f2c" }
-material-colors = { version = "0.4.2", features = ["image"] }
+material-colors  = { version = "0.4.2", features = ["image"] }
 which = "8.0.6"
 pollster = "1.0.1"
 mimalloc = "0.1.52"

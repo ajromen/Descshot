@@ -1,4 +1,5 @@
 mod base;
+mod colors_generator;
 mod descshot;
 pub mod fields;
 mod fluent;
@@ -8,7 +9,9 @@ mod storage;
 
 use crate::config::config;
 use crate::config::fields::theme::Theme;
+use crate::config::themes::colors_generator::css;
 use crate::config::themes::descshot::DescshotThemeConfig;
+use crate::config::themes::source::Sources;
 use fluent::FluentThemeConfig;
 use material::MaterialThemeConfig;
 use material_colors::color::Argb;
@@ -43,11 +46,11 @@ impl ThemeConfig {
         }
     }
 
-    pub fn css(&self, source: Argb) -> String {
+    pub fn css(&self, source: Sources) -> String {
         match self {
-            Self::Material(config) => config.css(source),
-            Self::Fluent(config) => config.css(source),
-            Self::Descshot(config) => config.css(source),
+            Self::Material(config) => config.css(source.accent),
+            Self::Fluent(config) => config.css(source.accent),
+            Self::Descshot(config) => css(source.accent, source.secondary),
         }
     }
 }
@@ -67,8 +70,8 @@ fn load_or_create(theme: Theme) -> Result<ThemeConfig, String> {
 }
 
 fn regenerate_css(app: &AppHandle, theme_config: &ThemeConfig) -> Result<(), String> {
-    let source = source::resolve_source()?;
-    let accent_color = source.to_string();
+    let source = source::resolve_sources()?;
+    let accent_color = source.accent.to_string();
     storage::write_css(app, theme_config.theme(), &theme_config.css(source))?;
 
     let mut cfg = config().write().unwrap();

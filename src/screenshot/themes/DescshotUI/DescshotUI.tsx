@@ -1,9 +1,9 @@
 import {UIKit} from "@/screenshot/themes/UIKit.ts";
 import {MaterialToast} from "@/screenshot/themes/MaterialUI/components/MaterialToast.tsx";
 import {MaterialWaitIndicator} from "@/screenshot/themes/MaterialUI/components/MaterialLoadingIndicator.tsx";
-import {MaterialMagnifier} from "@/screenshot/themes/MaterialUI/components/MaterialMagnifier.tsx";
 import {Guides} from "@/screenshot/themes/shared/Guides.tsx";
 import {buildBaseKit} from "@/screenshot/themes/shared/layout.ts";
+import "@/App.css"
 import "./DescshotUI.css"
 import {DescshotThemeConfig} from "../../../../src-tauri/bindings/DescshotThemeConfig.ts";
 import {FluentButton} from "@/screenshot/themes/FluentUI/components/FluentButton.tsx";
@@ -11,22 +11,22 @@ import {DescshotInnerContainer} from "@/screenshot/themes/DescshotUI/containers/
 import {DescshotButtonsContainer} from "@/screenshot/themes/DescshotUI/containers/DescshotButtonsContainer.tsx";
 import {DescshotHandle} from "@/screenshot/themes/DescshotUI/components/DescshotHandle.tsx";
 import {anchorCorners} from "@/screenshot/themes/shared/handle.tsx";
+import {DescshotMagnifier} from "@/screenshot/themes/DescshotUI/components/DescshotMagnifier.tsx";
 
 const GUIDES_COLOR = "color-mix(in srgb, var(--color-primary) 20%, transparent)";
-const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--md-sys-color-primary), transparent 50%)";
+const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--descshot-accent), transparent 50%)";
 
 const DescshotUI = {
     Toast: MaterialToast,
     Handle: DescshotHandle,
     InnerContainer: DescshotInnerContainer,
     WaitIndicator: MaterialWaitIndicator,
-    Magnifier: MaterialMagnifier,
+    Magnifier: DescshotMagnifier,
 };
 
 
 const OFF = 12;
 const RND_HANDLE_OVERHANG = 10;
-
 
 export function buildDescshotTheme(config: DescshotThemeConfig): UIKit {
     const {borderRadius: r, handleWidth: w, pillLength, pillThickness, handleType, buttonsVariant} = config;
