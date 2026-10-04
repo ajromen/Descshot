@@ -22,12 +22,12 @@ async function loadAsBlobUrl(path: string): Promise<string> {
     return URL.createObjectURL(blob);
 }
 
-async function refresh() {
+async function refresh(loadBlur: boolean) {
     if (!settings) return;
 
     const [imgUrl, blurUrl] = await Promise.all([
         loadAsBlobUrl(settings.screenshot_tmp_location),
-        loadAsBlobUrl(settings.screenshot_blurred_tmp_location),
+        loadBlur ? loadAsBlobUrl(settings.screenshot_blurred_tmp_location) : "",
     ]);
 
     if (current.img) URL.revokeObjectURL(current.img);
@@ -38,11 +38,13 @@ async function refresh() {
     useScreenshotImageStore.setState({imageUrl: imgUrl, blurredUrl: blurUrl});
 }
 
-export function initScreenshotImageStore(): Promise<void> {
+export function initScreenshotImageStore(loadBlur: boolean): Promise<void> {
     if (initialized) return Promise.resolve();
     initialized = true;
 
-    listen("screenshot-updated", refresh);
+    listen("screenshot-updated", () => {
+        refresh(loadBlur).catch(console.error);
+    });
 
-    return refresh();
+    return refresh(loadBlur);
 }

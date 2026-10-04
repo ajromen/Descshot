@@ -14,6 +14,10 @@ export function ThemeProvider({children}: { children: ReactNode }) {
     return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
 }
 
+export function useThemeOptional(): UIKit | null {
+    return useContext(ThemeContext);
+}
+
 export function useThemeReady() {
     return useContext(ThemeContext) !== null;
 }

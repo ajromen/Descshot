@@ -13,6 +13,7 @@ import {DescshotHandle} from "@/screenshot/themes/DescshotUI/components/Descshot
 import {anchorCorners} from "@/screenshot/themes/shared/handle.tsx";
 
 const GUIDES_COLOR = "color-mix(in srgb, var(--color-primary) 20%, transparent)";
+const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--md-sys-color-primary), transparent 50%)";
 
 const DescshotUI = {
     Toast: MaterialToast,
@@ -76,10 +77,11 @@ export function buildDescshotTheme(config: DescshotThemeConfig): UIKit {
     };
 
     return {
+        highlightColor: HIGHLIGHT_COLOR,
         ...buildBaseKit(config, handleSize, resizeHandleStyles),
         ...DescshotUI,
         Guides: (props) => <Guides {...props} color={GUIDES_COLOR}/>,
         Button: (props) => <FluentButton {...props} variant={buttonsVariant}/>,
-        ButtonsContainer: (props) => <DescshotButtonsContainer {...props} variant={buttonsVariant}/>,
+        ButtonsContainer: (props) => <DescshotButtonsContainer {...props} variant={buttonsVariant}/>
     };
 }

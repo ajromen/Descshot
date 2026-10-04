@@ -5,6 +5,7 @@ import {useViewport} from "@/screenshot/stores/ViewportStore.ts";
 
 interface ResizableSelectionProps {
     borderRadius: number,
+    showBlurred: boolean,
 }
 
 interface Cutout {
@@ -23,11 +24,12 @@ function getClipPath(cutout: Cutout, viewportWidth: number, viewportHeight: numb
     return `path(evenodd, "M0,0 H${viewportWidth} V${viewportHeight} H0 Z M${x + rad},${y} H${x + width - rad} A${rad},${rad} 0 0 1 ${x + width},${y + rad} V${y + height - rad} A${rad},${rad} 0 0 1 ${x + width - rad},${y + height} H${x + rad} A${rad},${rad} 0 0 1 ${x},${y + height - rad} V${y + rad} A${rad},${rad} 0 0 1 ${x + rad},${y} Z")`;
 }
 
-export function OverlayBackground({borderRadius}: ResizableSelectionProps) {
+export function OverlayBackground({borderRadius, showBlurred}: ResizableSelectionProps) {
     const {x, y, hidden, width, height, showMenu} = useResizableBounds();
     const {imageUrl, blurredUrl} = useScreenshotImageStore();
     const {width: viewportWidth, height: viewportHeight} = useViewport();
     const ctrlPressed = useKeyPressedStore(state => state.ctrlPressed);
+    console.log("showBlurred: ", showBlurred);
 
     if (imageUrl == "") return null;
 
@@ -47,7 +49,7 @@ export function OverlayBackground({borderRadius}: ResizableSelectionProps) {
             onContextMenu={(e) => e.preventDefault()}
         />
 
-        {blurredUrl && (
+        {blurredUrl && showBlurred && (
             <img
                 src={blurredUrl}
                 className="absolute inset-0 w-full h-full object-cover"

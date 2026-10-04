@@ -41,10 +41,12 @@ export interface InnerContainerProps {
 }
 
 export interface UIKit {
+    highlightColor: string;
     handleSettings: HandleSettings;
     borderRadius: number;
     menuVertical: boolean;
     showGuides: boolean;
+    showBlurred: boolean;
     Toast: React.FC;
     Guides: React.FC<{ showGuides: boolean }>;
     Button: React.FC<ButtonProps>;

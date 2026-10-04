@@ -12,6 +12,7 @@ import {buildBaseKit} from "@/screenshot/themes/shared/layout.ts";
 import "./MaterialUI.css"
 import {anchorCorners} from "@/screenshot/themes/shared/handle.tsx";
 
+const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--md-sys-color-primary), transparent 50%)";
 const GUIDES_COLOR = "color-mix(in srgb, var(--md-sys-color-secondary) 20%, transparent)";
 
 const MaterialUI = {
@@ -74,10 +75,11 @@ export function buildMaterialTheme(config: MaterialThemeConfig): UIKit {
     };
 
     return {
+        highlightColor: HIGHLIGHT_COLOR,
         ...buildBaseKit(config, handleSize, resizeHandleStyles),
         ...MaterialUI,
         Guides: (props) => <Guides {...props} color={GUIDES_COLOR}/>,
         Button: (props) => <MaterialButton {...props} variant={buttonsVariant}/>,
-        ButtonsContainer: (props) => <MaterialButtonsContainer {...props} variant={buttonsVariant}/>,
+        ButtonsContainer: (props) => <MaterialButtonsContainer {...props} variant={buttonsVariant}/>
     };
 }

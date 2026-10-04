@@ -18,15 +18,16 @@ impl Default for DescshotThemeConfig {
     fn default() -> Self {
         Self {
             base: BaseThemeConfig {
-                border_radius: 8,
-                handle_width: 6,
-                handle_type: HandleType::Circle,
+                border_radius: 16,
+                handle_width: 8,
+                handle_type: HandleType::Handle,
                 all_axes_resize: true,
                 menu_vertical: false,
                 show_guides: false,
                 pill_length: 40,
-                pill_thickness: 6,
+                pill_thickness: 8,
                 show_animations: true,
+                blur_background: true,
             },
             buttons_variant: FluentButtonsVariant::Standard,
         }

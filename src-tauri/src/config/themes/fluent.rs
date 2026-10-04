@@ -27,6 +27,7 @@ impl Default for FluentThemeConfig {
                 pill_length: 40,
                 pill_thickness: 6,
                 show_animations: true,
+                blur_background: false,
             },
             buttons_variant: FluentButtonsVariant::Standard,
         }

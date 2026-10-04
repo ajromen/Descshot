@@ -82,7 +82,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
 
     return (<>
         <SelectionCreator>
-            <OverlayBackground borderRadius={UI.borderRadius}/>
+            <OverlayBackground borderRadius={UI.borderRadius} showBlurred={UI.showBlurred}/>
 
             <UI.Guides showGuides={UI.showGuides}/>
 

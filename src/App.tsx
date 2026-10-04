@@ -5,7 +5,7 @@ import {Config} from "../src-tauri/bindings/Config.ts";
 import {initializeSettings} from "@/screenshot/settings.ts";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {NotificationListener} from "@/NotificationListener.ts";
-import {useThemeReady} from "@/screenshot/themes/ThemeProvider.tsx";
+import {useThemeOptional} from "@/screenshot/themes/ThemeProvider.tsx";
 import {startIconFontLoad} from "@/screenshot/iconFont.ts";
 import {ColorModeProvider} from "@/setup/providers/ColorModeProvider.tsx";
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
@@ -18,13 +18,11 @@ export default function App() {
     const [loaded, setLoaded] = useState(false);
     const boundsStore = useResizableBounds();
     const [appHidden, setAppHidden] = useState(false);
-    const themeReady = useThemeReady();
+    const theme = useThemeOptional();
 
     startIconFontLoad();
 
-
     useEffect(() => {
-
         Promise.all([
             invoke<Config>("get_config"),
             invoke<string>("get_screenshot_temp_dir"),
@@ -42,11 +40,8 @@ export default function App() {
                     tempDir + separator + "circle_search_capture_blurred.bmp",
             });
 
-            void initScreenshotImageStore();
-
             setLoaded(true);
-        });
-
+        }).catch(console.error);
 
         const unlisten = listen("overlay-shown", () => {
             syncViewport();
@@ -85,11 +80,13 @@ export default function App() {
         };
     }, []);
 
-    if (appHidden) {
-        return null;
-    }
+    // runs once, when both settings and theme are ready
+    useEffect(() => {
+        if (!loaded || !theme) return;
+        void initScreenshotImageStore(theme.showBlurred);
+    }, [loaded, theme]);
 
-    if (!loaded || !themeReady) {
+    if (appHidden || !loaded || !theme) {
         return null;
     }
 
@@ -103,7 +100,6 @@ export default function App() {
         setAppHidden(true);
         invoke("hide_overlay");
     }
-
 
     return (<div>
         <NotificationListener/>

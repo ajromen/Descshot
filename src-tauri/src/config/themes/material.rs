@@ -29,6 +29,7 @@ impl Default for MaterialThemeConfig {
                 pill_length: 40,
                 pill_thickness: 8,
                 show_animations: true,
+                blur_background: true,
             },
             variant: MaterialVariant::TonalSpot,
             buttons_variant: ButtonsVariant::Elevated,

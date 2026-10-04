@@ -2,4 +2,4 @@
 import type { FluentButtonsVariant } from "./FluentButtonsVariant";
 import type { HandleType } from "./HandleType";
 
-export type FluentThemeConfig = { buttonsVariant: FluentButtonsVariant, borderRadius: number, handleWidth: number, handleType: HandleType, allAxesResize: boolean, menuVertical: boolean, showGuides: boolean, pillLength: number, pillThickness: number, showAnimations: boolean, };
+export type FluentThemeConfig = { buttonsVariant: FluentButtonsVariant, borderRadius: number, handleWidth: number, handleType: HandleType, allAxesResize: boolean, menuVertical: boolean, showGuides: boolean, pillLength: number, pillThickness: number, showAnimations: boolean, blurBackground: boolean, };
