@@ -1,28 +1,43 @@
 import {ButtonsContainerProps} from "@/screenshot/themes/UIKit.ts";
 import {useMenuPlacement} from "@/screenshot/themes/shared/useMenuPlacement.ts";
-import {FluentButtonsVariant} from "../../../../../src-tauri/bindings/FluentButtonsVariant.ts";
+import {DescshotButtonsVariant} from "../../../../../src-tauri/bindings/DescshotButtonsVariant.ts";
 
-const menuColors = {
-    standard: {
-        backgroundColor: "var(--primary)",
-        color: "var(--primary-foreground)",
+import {CSSProperties} from "react";
+
+type MenuColors = Pick<CSSProperties, "backgroundColor" | "color">;
+
+const menuColors: Record<DescshotButtonsVariant, MenuColors> = {
+    default: {
+        backgroundColor: "var(--foreground)",
+        color: "var(--background)",
     },
-    accent: {
+    secondary: {
         backgroundColor: "var(--secondary)",
         color: "var(--secondary-foreground)",
     },
-    outline: {
+    link: {
         backgroundColor: "var(--background)",
         color: "var(--foreground)",
     },
-    text: {
+    ghost: {
         backgroundColor: "transparent",
         color: "var(--primary)",
     },
-} as const;
+    outline: {
+        backgroundColor: "transparent",
+        color: "var(--primary)",
+    },
+    destructive: {
+        backgroundColor: "transparent",
+        color: "var(--primary)",
+    }, accent: {
+        backgroundColor: "transparent",
+        color: "var(--primary)",
+    },
+};
 
 export function DescshotButtonsContainer({children, menuVertical, variant,}: ButtonsContainerProps & {
-    variant: FluentButtonsVariant;
+    variant: DescshotButtonsVariant;
 }) {
     const {menuRef, style, animate} = useMenuPlacement(menuVertical, children);
     const colors = menuColors[variant];
@@ -51,9 +66,9 @@ export function DescshotButtonsContainer({children, menuVertical, variant,}: But
     }
 
     return (
-        <div ref={menuRef} className="absolute z-10 font-light " style={style}>
+        <div ref={menuRef} className="absolute z-10  " style={style}>
             <div
-                className="flex items-center gap-0.5"
+                className="flex items-center gap-1"
                 style={{
                     transformOrigin: "top center",
                     animation: animate

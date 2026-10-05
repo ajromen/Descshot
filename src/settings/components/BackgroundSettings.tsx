@@ -17,8 +17,8 @@ import {
     ColorPickerFormat,
 } from "@/components/ui/color-picker";
 import {convertFileSrc} from "@tauri-apps/api/core";
-import placeholderBg from "@/assets/placeholder-bg.jpg";
-import placeholderBgLight from "@/assets/placeholder-bg-light.jpg";
+import placeholderBg from "@/assets/dev/placeholder-bg.jpg";
+import placeholderBgLight from "@/assets/dev/placeholder-bg-light.jpg";
 import {useColorMode} from "@/setup/providers/ColorModeProvider.tsx";
 
 type ImageInfo = {

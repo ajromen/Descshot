@@ -4,10 +4,12 @@ use ts_rs::TS;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "lowercase")]
 #[ts(export)]
-pub enum ButtonsVariant {
-    Filled,
-    Outlined,
-    Elevated,
-    Text,
-    Tonal,
+pub enum DescshotButtonsVariant {
+    Default,
+    Accent,
+    Destructive,
+    Outline,
+    Secondary,
+    Ghost,
+    Link,
 }

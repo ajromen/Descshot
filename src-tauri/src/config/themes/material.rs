@@ -1,5 +1,5 @@
 use crate::config::themes::base::BaseThemeConfig;
-use crate::config::themes::fields::buttons_variant::ButtonsVariant;
+use crate::config::themes::fields::material_buttons_variant::MaterialButtonsVariant;
 use crate::config::themes::fields::handle_type::HandleType;
 use crate::config::themes::fields::material_variant::MaterialVariant;
 use material_colors::{color::Argb, scheme::Scheme, theme::ThemeBuilder};
@@ -13,7 +13,7 @@ pub struct MaterialThemeConfig {
     #[serde(flatten)]
     pub base: BaseThemeConfig,
     pub variant: MaterialVariant,
-    pub buttons_variant: ButtonsVariant,
+    pub buttons_variant: MaterialButtonsVariant,
 }
 
 impl Default for MaterialThemeConfig {
@@ -32,7 +32,7 @@ impl Default for MaterialThemeConfig {
                 blur_background: true,
             },
             variant: MaterialVariant::TonalSpot,
-            buttons_variant: ButtonsVariant::Elevated,
+            buttons_variant: MaterialButtonsVariant::Elevated,
         }
     }
 }

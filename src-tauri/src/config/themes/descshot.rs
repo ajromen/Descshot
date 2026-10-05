@@ -1,4 +1,5 @@
 use crate::config::themes::base::BaseThemeConfig;
+use crate::config::themes::fields::descshot_buttons_variant::DescshotButtonsVariant;
 use crate::config::themes::fields::fluent_buttons_variant::FluentButtonsVariant;
 use crate::config::themes::fields::handle_type::HandleType;
 use material_colors::color::Argb;
@@ -11,7 +12,7 @@ use ts_rs::TS;
 pub struct DescshotThemeConfig {
     #[serde(flatten)]
     pub base: BaseThemeConfig,
-    pub buttons_variant: FluentButtonsVariant,
+    pub buttons_variant: DescshotButtonsVariant,
 }
 
 impl Default for DescshotThemeConfig {
@@ -29,7 +30,7 @@ impl Default for DescshotThemeConfig {
                 show_animations: true,
                 blur_background: true,
             },
-            buttons_variant: FluentButtonsVariant::Standard,
+            buttons_variant: DescshotButtonsVariant::Default,
         }
     }
 }

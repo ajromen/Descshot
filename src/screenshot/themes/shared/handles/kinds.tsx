@@ -82,7 +82,6 @@ export const handleKinds: Record<HandleType, HandleKind> = {
         <HandleIcon corner={corner} r={handleSettings.r} w={handleSettings.w} size={handleSettings.handleSize}
                     show={show} fill={color}/>
     ))),
-
     trapezoid: defineKind(({corner, handleSettings, color}) => (
         <TrapezoidHandle corner={corner} handleSettings={handleSettings} fill={color}/>
     ), {size: (r, w) => r + w + TRAPEZOID_EXTRA}),
@@ -138,4 +137,6 @@ export const handleKinds: Record<HandleType, HandleKind> = {
         cornerOffset: centeredOffset,
         edgeBox: centeredEdgeBox,
     }),
+
+    none: defineKind(() => null, {size: () => 0}),
 };

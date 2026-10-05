@@ -6,10 +6,10 @@ import {DescshotThemeConfig} from "../../../../src-tauri/bindings/DescshotThemeC
 import {UIKit} from "@/screenshot/themes/UIKit.ts";
 import {buildBaseKit} from "@/screenshot/themes/shared/layout.ts";
 import {Guides} from "@/screenshot/themes/shared/Guides.tsx";
-import {FluentButton} from "@/screenshot/themes/FluentUI/components/FluentButton.tsx";
 import {DescshotButtonsContainer} from "@/screenshot/themes/DescshotUI/containers/DescshotButtonsContainer.tsx";
 import {buildHandleLayout} from "@/screenshot/themes/shared/handles/layout.tsx";
 import {SharedHandle} from "@/screenshot/themes/shared/handles/SharedHandle.tsx";
+import {DescshotButton} from "@/screenshot/themes/DescshotUI/components/buttons/DescshotButton.tsx";
 
 const DescshotUI = {
     Toast: MaterialToast,
@@ -19,7 +19,7 @@ const DescshotUI = {
 };
 
 const GUIDES_COLOR = "color-mix(in srgb, var(--color-primary) 20%, transparent)";
-const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--descshot-accent), transparent 50%)";
+const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--primary), transparent 50%)";
 const HANDLE_COLOR = "color-mix(in srgb, var(--handle-primary) 90%, transparent)";
 
 export function buildDescshotTheme(config: DescshotThemeConfig): UIKit {
@@ -31,7 +31,7 @@ export function buildDescshotTheme(config: DescshotThemeConfig): UIKit {
         ...buildBaseKit(config, handleSize, resizeHandleStyles),
         ...DescshotUI,
         Guides: (props) => <Guides {...props} color={GUIDES_COLOR}/>,
-        Button: (props) => <FluentButton {...props} variant={buttonsVariant}/>,
+        Button: (props) => <DescshotButton {...props} variant={buttonsVariant}/>,
         Handle: (props) => <SharedHandle {...props} color={HANDLE_COLOR}/>,
         ButtonsContainer: (props) => <DescshotButtonsContainer {...props} variant={buttonsVariant}/>
     };

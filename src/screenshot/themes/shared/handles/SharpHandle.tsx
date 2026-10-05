@@ -52,11 +52,7 @@ const edgeShape = (
     };
 };
 
-export function SharpHandle({
-                                corner,
-                                handleSettings,
-                                fill,
-                            }: SharpHandleProps) {
+export function SharpHandle({corner, handleSettings, fill,}: SharpHandleProps) {
     const {r, w, pillLength, pillThickness} = handleSettings;
 
     const {width, height, path} = isEdgeCorner(corner)
