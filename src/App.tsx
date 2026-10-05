@@ -6,7 +6,6 @@ import {initializeSettings} from "@/screenshot/settings.ts";
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {NotificationListener} from "@/NotificationListener.ts";
 import {useThemeOptional} from "@/screenshot/themes/ThemeProvider.tsx";
-import {startIconFontLoad} from "@/screenshot/iconFont.ts";
 import {ColorModeProvider} from "@/setup/providers/ColorModeProvider.tsx";
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 import {useActionsStore} from "@/screenshot/stores/ActionsStore.ts";
@@ -20,7 +19,6 @@ export default function App() {
     const [appHidden, setAppHidden] = useState(false);
     const theme = useThemeOptional();
 
-    startIconFontLoad();
 
     useEffect(() => {
         Promise.all([

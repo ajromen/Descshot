@@ -10,7 +10,6 @@ import {Action} from "../../src-tauri/bindings/Action.ts";
 import {OcrResultsOverlay} from "@/screenshot/components/OcrResultsOverlay/OcrResultsOverlay.tsx";
 import {ButtonConfig} from "../../src-tauri/bindings/ButtonConfig.ts";
 import {useEffect} from "react";
-import {useIconFontReady} from "@/screenshot/iconFont.ts";
 import {useActionsStore} from "@/screenshot/stores/ActionsStore.ts";
 import {useShallow} from "zustand/react/shallow";
 import {useNudgeSelection} from "@/screenshot/useNudgeSelection.ts";
@@ -29,7 +28,6 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             setWaitingForAction: state.setWaitingForAction,
         }))
     );
-    const fontReady = useIconFontReady();
 
     useEffect(() => subscribeToast((toast) => {
         if (toast) setWaitingForAction(false);
@@ -95,7 +93,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
                     handleType={UI.handleSettings.handleType}
                 />
             </ResizableSelection>
-            {showMenu && fontReady && (
+            {showMenu  && (
                 <UI.ButtonsContainer menuVertical={UI.menuVertical}>
                     {settings?.buttons.slice().reverse().map((bc, i, arr) => (
                         <UI.Button key={bc.id} buttonConfig={bc} position={arr.length - i - 1} isLast={i === 0}

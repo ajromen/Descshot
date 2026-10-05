@@ -1,5 +1,5 @@
 import {Button} from "actify";
-import {MaterialIcon} from "@/screenshot/themes/MaterialUI/components/buttons/MaterialIcon.tsx";
+import {MaterialIcon} from "@/screenshot/themes/shared/icon/MaterialIcon.tsx";
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 import {MaterialButtonProps} from "@/screenshot/themes/MaterialUI/components/buttons/MaterialButtonProps.tsx";
 import {useState} from "react";

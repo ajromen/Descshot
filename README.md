@@ -54,14 +54,4 @@ npm run tauri:build-dev
 * `npm run tauri:settings`/`tauri dev -- --features force_settings` - run settings in dev mode 
 * `npm run tauri:build-dev-fast` - like `tauri:build-dev` with `--debug` flag
 
-## Change material icon set
 
-Run in `public/fonts/` after changing `icons.txt`:
-
-``` shell
-  pyftsubset MaterialSymbolsRounded.woff2 \                             
-  --text-file=icons.txt \
-  --layout-features='*' \
-  --flavor=woff2 \
-  --output-file=MaterialSymbolsRounded-subset.woff2
-```
