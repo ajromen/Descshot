@@ -13,9 +13,9 @@
   "app": {
     "macOSPrivateApi": true,
     "windows": [],
-
     "security": {
-      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' blob: asset: http://asset.localhost; style-src 'self' 'unsafe-inline' asset: http://asset.localhost; font-src 'self' asset: http://asset.localhost; connect-src 'self' ipc: http://ipc.localhost asset: http://asset.localhost",      "assetProtocol": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' blob: asset: http://asset.localhost; style-src 'self' 'unsafe-inline' asset: http://asset.localhost; font-src 'self' asset: http://asset.localhost; connect-src 'self' ipc: http://ipc.localhost asset: http://asset.localhost https://api.iconify.design",
+      "assetProtocol": {
         "enable": true,
         "scope": [
           "~/**",
@@ -45,12 +45,10 @@
     "resources": [
       "models/PP-OCRv6_medium_det.mnn",
       "models/PP-OCRv6_medium_rec.mnn",
-      "models/ppocr_keys_v6_medium.txt"
-    ,
+      "models/ppocr_keys_v6_medium.txt",
       "models/PP-OCRv6_small_det.mnn",
       "models/PP-OCRv6_small_rec.mnn",
       "models/ppocr_keys_v6_small.txt",
-
       "models/PP-OCRv6_tiny_det.mnn",
       "models/PP-OCRv6_tiny_rec.mnn",
       "models/ppocr_keys_v6_tiny.txt"
