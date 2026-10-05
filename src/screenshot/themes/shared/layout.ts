@@ -1,5 +1,5 @@
 import type {BaseThemeConfig} from "@/../src-tauri/bindings/BaseThemeConfig.ts";
-import type {resizeHandleStylesType} from "@/screenshot/themes/shared/handle.tsx";
+import type {resizeHandleStylesType} from "@/screenshot/themes/shared/handles/handle.tsx";
 import type {UIKit} from "@/screenshot/themes/UIKit.ts";
 
 export function buildBaseKit(

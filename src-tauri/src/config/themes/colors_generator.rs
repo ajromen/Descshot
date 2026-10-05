@@ -117,6 +117,18 @@ fn block(selector: &str, dark: bool, accent: Oklch, secondary: Oklch) -> String 
     let chart_l = if dark { 0.70 } else { 0.62 };
     let chart_c = (accent.c * 0.8).clamp(0.10, 0.17);
 
+    let handle_primary = if dark {
+        Oklch::new(0.94, (accent.c * 0.12).min(0.035), hue)
+    } else {
+        Oklch::new(0.18, (accent.c * 0.10).min(0.025), hue)
+    };
+
+    let handle_secondary = if dark {
+        Oklch::new(0.94, (secondary.c * 0.12).min(0.035), sec_hue)
+    } else {
+        Oklch::new(0.18, (secondary.c * 0.10).min(0.025), sec_hue)
+    };
+
     let mut v: Vec<(&str, String)> = Vec::new();
 
     if dark {
@@ -192,6 +204,9 @@ fn block(selector: &str, dark: bool, accent: Oklch, secondary: Oklch) -> String 
         v.push(("sidebar-border", border.css()));
         v.push(("sidebar-ring", primary.css()));
     }
+
+    v.push(("handle-primary", handle_primary.css()));
+    v.push(("handle-secondary", handle_secondary.css()));
 
     const CHART_NAMES: [&str; 5] = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"];
     for (i, name) in CHART_NAMES.iter().enumerate() {

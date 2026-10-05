@@ -20,7 +20,7 @@ impl Default for DescshotThemeConfig {
             base: BaseThemeConfig {
                 border_radius: 16,
                 handle_width: 8,
-                handle_type: HandleType::Handle,
+                handle_type: HandleType::Rounded,
                 all_axes_resize: true,
                 menu_vertical: false,
                 show_guides: false,

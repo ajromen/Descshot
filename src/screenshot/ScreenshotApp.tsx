@@ -108,6 +108,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
         <UI.Magnifier/>
         <UI.Toast/>
         <UI.WaitIndicator waiting={waitingForAction}/>
+        {/*<ColorsTest/>*/}
     </>)
 
 }

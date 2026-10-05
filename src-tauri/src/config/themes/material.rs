@@ -22,7 +22,7 @@ impl Default for MaterialThemeConfig {
             base: BaseThemeConfig {
                 border_radius: 20,
                 handle_width: 8,
-                handle_type: HandleType::Handle,
+                handle_type: HandleType::Rounded,
                 all_axes_resize: false,
                 menu_vertical: false,
                 show_guides: false,

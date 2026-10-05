@@ -2,7 +2,7 @@ import React, {ReactNode} from "react";
 import type {Action} from "@/../src-tauri/bindings/Action.ts";
 import type {ButtonConfig} from "@/../src-tauri/bindings/ButtonConfig.ts";
 import type {HandleType} from "@/../src-tauri/bindings/HandleType.ts";
-import type {Corner, resizeHandleStylesType} from "@/screenshot/themes/shared/handle.tsx";
+import type {Corner, resizeHandleStylesType} from "@/screenshot/themes/shared/handles/handle.tsx";
 
 export interface ButtonProps {
     onAction: (action: Action, buttonConfig: ButtonConfig) => void;
