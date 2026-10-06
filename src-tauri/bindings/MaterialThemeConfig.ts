@@ -3,4 +3,4 @@ import type { HandleType } from "./HandleType";
 import type { MaterialButtonsVariant } from "./MaterialButtonsVariant";
 import type { MaterialVariant } from "./MaterialVariant";
 
-export type MaterialThemeConfig = { variant: MaterialVariant, buttonsVariant: MaterialButtonsVariant, borderRadius: number, handleWidth: number, handleType: HandleType, allAxesResize: boolean, menuVertical: boolean, showGuides: boolean, pillLength: number, pillThickness: number, showAnimations: boolean, blurBackground: boolean, };
+export type MaterialThemeConfig = { variant: MaterialVariant, buttonsVariant: MaterialButtonsVariant, borderRadius: number, handleWidth: number, handleType: HandleType, allAxesResize: boolean, menuVertical: boolean, showGuides: boolean, pillLength: number, pillThickness: number, showAnimations: boolean, blurBackground: boolean, showButtonTitles: boolean, };

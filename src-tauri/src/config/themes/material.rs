@@ -30,6 +30,7 @@ impl Default for MaterialThemeConfig {
                 pill_thickness: 8,
                 show_animations: true,
                 blur_background: true,
+                show_button_titles: true,
             },
             variant: MaterialVariant::TonalSpot,
             buttons_variant: MaterialButtonsVariant::Elevated,

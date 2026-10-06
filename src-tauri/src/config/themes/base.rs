@@ -16,4 +16,5 @@ pub struct BaseThemeConfig {
     pub pill_thickness: i32,
     pub show_animations: bool,
     pub blur_background: bool,
+    pub show_button_titles: bool,
 }

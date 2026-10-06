@@ -1,7 +1,7 @@
 import type {FluentButtonsVariant} from "@/../src-tauri/bindings/FluentButtonsVariant.ts";
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
-import {SymbolIcon} from "@/screenshot/themes/shared/icon/SymbolIcon.tsx";
 import type {ButtonProps} from "@/screenshot/themes/UIKit.ts";
+import {MaterialIcon} from "@/screenshot/themes/shared/icon/MaterialIcon.tsx";
 
 export function FluentButton({onAction, buttonConfig, position, menuVertical, variant}: ButtonProps & {
     variant: FluentButtonsVariant
@@ -15,7 +15,7 @@ export function FluentButton({onAction, buttonConfig, position, menuVertical, va
             data-variant={menuVertical ? "menu" : variant}
             onClick={() => onAction(buttonConfig.action, buttonConfig)}
         >
-            <SymbolIcon name={buttonConfig.icon}/>
+            <MaterialIcon name={buttonConfig.icon}/>
             <span>{buttonConfig.title}</span>
             {altPressed && <span className="fluent-shortcut">{position + 1}</span>}
         </button>

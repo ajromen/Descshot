@@ -1,7 +1,7 @@
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 import {DescshotButtonProps} from "@/screenshot/themes/DescshotUI/components/buttons/DescshotButtonProps.ts";
 import {Button} from "@/components/animate-ui/components/buttons/button.tsx";
-import {LucideIcon} from "@/screenshot/themes/shared/icon/LucideIcon.tsx";
+import {MaterialIcon} from "@/screenshot/themes/shared/icon/MaterialIcon.tsx";
 
 
 export function ButtonHorizontal({onAction, variant, icon, title, position}: DescshotButtonProps) {
@@ -21,7 +21,7 @@ export function ButtonHorizontal({onAction, variant, icon, title, position}: Des
         variant={variant}
         className={"relative"}
     >
-        <LucideIcon name={icon}/>
+        <MaterialIcon name={icon} />
         {title}
 
         {altPressed && (

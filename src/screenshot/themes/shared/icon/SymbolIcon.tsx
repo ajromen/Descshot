@@ -1,7 +1,7 @@
 import {CSSProperties} from "react";
-import "../icons.css";
-import {useIcon} from "@/screenshot/themes/shared/IconStore.tsx";
-import {IconSet} from "@/screenshot/themes/shared/IconProvider.ts";
+import "./icons.css";
+import {IconSet} from "@/screenshot/themes/shared/icon/IconProvider.ts";
+import {useIcon} from "@/screenshot/themes/shared/icon/IconStore.tsx";
 
 interface SymbolIconProps {
     name: string;

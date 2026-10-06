@@ -45,11 +45,20 @@ pub(crate) fn send_message(app: &tauri::AppHandle, id: &str, action: Action, suc
         return;
     }
 
+    let save_message =
+        message.replace("{}", config().read().unwrap().screenshot_save_path.as_str());
+
     let notification = match action {
         Action::Copy => Notification::CopyDone { message, success },
         Action::Ocr => Notification::OcrDone { message, success },
-        Action::Save => Notification::SaveDone { message, success },
-        Action::SaveAs => Notification::SaveDone { message,  success },
+        Action::Save => Notification::SaveDone {
+            message: save_message,
+            success,
+        },
+        Action::SaveAs => Notification::SaveDone {
+            message: save_message,
+            success,
+        },
         Action::WebSearch { .. } => Notification::WebSearchDone { message, success },
         Action::CustomCommand { .. } => Notification::CustomCommandDone { message, success },
     };

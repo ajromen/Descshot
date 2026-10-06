@@ -28,6 +28,7 @@ impl Default for FluentThemeConfig {
                 pill_thickness: 6,
                 show_animations: true,
                 blur_background: false,
+                show_button_titles: true,
             },
             buttons_variant: FluentButtonsVariant::Standard,
         }

@@ -1,4 +1,3 @@
-import {MaterialToast} from "@/screenshot/themes/MaterialUI/components/MaterialToast.tsx";
 import {DescshotInnerContainer} from "@/screenshot/themes/DescshotUI/containers/DescshotInnerContainer.tsx";
 import {MaterialWaitIndicator} from "@/screenshot/themes/MaterialUI/components/MaterialLoadingIndicator.tsx";
 import {DescshotMagnifier} from "@/screenshot/themes/DescshotUI/components/DescshotMagnifier.tsx";
@@ -10,9 +9,10 @@ import {DescshotButtonsContainer} from "@/screenshot/themes/DescshotUI/container
 import {buildHandleLayout} from "@/screenshot/themes/shared/handles/layout.tsx";
 import {SharedHandle} from "@/screenshot/themes/shared/handles/SharedHandle.tsx";
 import {DescshotButton} from "@/screenshot/themes/DescshotUI/components/buttons/DescshotButton.tsx";
+import {DescshotToast} from "@/screenshot/themes/DescshotUI/components/DescshotToast.tsx";
 
 const DescshotUI = {
-    Toast: MaterialToast,
+    Toast: DescshotToast,
     InnerContainer: DescshotInnerContainer,
     WaitIndicator: MaterialWaitIndicator,
     Magnifier: DescshotMagnifier,

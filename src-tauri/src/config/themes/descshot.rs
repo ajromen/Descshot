@@ -29,6 +29,7 @@ impl Default for DescshotThemeConfig {
                 pill_thickness: 8,
                 show_animations: true,
                 blur_background: true,
+                show_button_titles: false,
             },
             buttons_variant: DescshotButtonsVariant::Default,
         }

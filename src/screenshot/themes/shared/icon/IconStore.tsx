@@ -1,5 +1,5 @@
 import {useEffect, useSyncExternalStore} from "react";
-import {iconProviders, IconSet} from "@/screenshot/themes/shared/IconProvider.ts";
+import {iconProviders, IconSet} from "@/screenshot/themes/shared/icon/IconProvider.ts";
 
 const CACHE_VERSION = 1;
 

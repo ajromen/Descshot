@@ -2,4 +2,4 @@
 import type { DescshotButtonsVariant } from "./DescshotButtonsVariant";
 import type { HandleType } from "./HandleType";
 
-export type DescshotThemeConfig = { buttonsVariant: DescshotButtonsVariant, borderRadius: number, handleWidth: number, handleType: HandleType, allAxesResize: boolean, menuVertical: boolean, showGuides: boolean, pillLength: number, pillThickness: number, showAnimations: boolean, blurBackground: boolean, };
+export type DescshotThemeConfig = { buttonsVariant: DescshotButtonsVariant, borderRadius: number, handleWidth: number, handleType: HandleType, allAxesResize: boolean, menuVertical: boolean, showGuides: boolean, pillLength: number, pillThickness: number, showAnimations: boolean, blurBackground: boolean, showButtonTitles: boolean, };
