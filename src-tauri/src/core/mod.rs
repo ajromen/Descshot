@@ -91,6 +91,7 @@ pub fn run_app(builder: Builder<Wry>) -> Builder<Wry> {
 
             Ok(())
         })
+        .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
 }

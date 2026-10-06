@@ -84,8 +84,8 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
 
             <UI.Guides showGuides={UI.showGuides}/>
 
-            <OcrResultsOverlay color={UI.highlightColor}/>
 
+            <OcrResultsOverlay color={UI.highlightColor}/>
             <ResizableSelection Handle={UI.Handle} borderRadius={UI.borderRadius}
                                 handleSettings={UI.handleSettings}>
                 <UI.InnerContainer

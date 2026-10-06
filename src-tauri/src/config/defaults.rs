@@ -140,5 +140,6 @@ pub(crate) fn default_config() -> Config {
             .unwrap(),
         single_instance_mode: false,
         ocr_model: OcrModel::Small,
+        send_notifications: true,
     }
 }

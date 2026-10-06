@@ -1,6 +1,6 @@
 use crate::config::themes::base::BaseThemeConfig;
-use crate::config::themes::fields::material_buttons_variant::MaterialButtonsVariant;
 use crate::config::themes::fields::handle_type::HandleType;
+use crate::config::themes::fields::material_buttons_variant::MaterialButtonsVariant;
 use crate::config::themes::fields::material_variant::MaterialVariant;
 use material_colors::{color::Argb, scheme::Scheme, theme::ThemeBuilder};
 use serde::{Deserialize, Serialize};

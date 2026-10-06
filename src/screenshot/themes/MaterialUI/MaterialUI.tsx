@@ -4,7 +4,7 @@ import {MaterialButtonsContainer} from "@/screenshot/themes/MaterialUI/container
 import {MaterialInnerContainer} from "@/screenshot/themes/MaterialUI/containers/MaterialInnerContainer.tsx";
 import {MaterialToast} from "@/screenshot/themes/MaterialUI/components/MaterialToast.tsx";
 import {MaterialThemeConfig} from "@/../src-tauri/bindings/MaterialThemeConfig.ts";
-import {MaterialWaitIndicator} from "@/screenshot/themes/MaterialUI/components/MaterialLoadingIndicator.tsx";
+import {MaterialWaitIndicator} from "@/screenshot/themes/shared/MaterialLoadingIndicator.tsx";
 import {MaterialMagnifier} from "@/screenshot/themes/MaterialUI/components/MaterialMagnifier.tsx";
 import {Guides} from "@/screenshot/themes/shared/Guides.tsx";
 import {buildBaseKit} from "@/screenshot/themes/shared/layout.ts";

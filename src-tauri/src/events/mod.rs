@@ -1,3 +1,6 @@
+pub mod notification;
+
+use crate::events::notification::{notify, Notice, NoticeLevel};
 use serde::Serialize;
 use tauri::Emitter;
 use ts_rs::TS;
@@ -16,5 +19,21 @@ pub enum Notification {
 }
 
 pub fn send_notification(app: &tauri::AppHandle, notification: Notification) {
+    if let Notification::SaveDone { message, success }
+    | Notification::CopyDone { message, success } = &notification
+    {
+        let level = if *success {
+            NoticeLevel::Success
+        } else {
+            NoticeLevel::Failure
+        };
+        notify(
+            app,
+            Notice {
+                level,
+                message: message.clone(),
+            },
+        );
+    }
     app.emit(NOTIFICATION, notification).ok();
 }

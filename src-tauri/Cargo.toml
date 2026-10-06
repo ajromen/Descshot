@@ -36,6 +36,8 @@ which = "8.0.6"
 pollster = "1.0.1"
 mimalloc = "0.1.52"
 tauri-plugin-dialog = { version = "2.5.0", default-features = false, features = ["xdg-portal"] }
+tauri-plugin-notification = "2.5.1 "
+notify-rust = "4.18.1"
 
 
 [target.'cfg(target_os = "linux")'.dependencies]
@@ -65,7 +67,7 @@ clipboard-win = "5.4.1"
 raw-window-handle = "0.6"
 
 [target.'cfg(target_os = "macos")'.dependencies]
-tauri = { version = "2", features = ["macos-private-api"] }
+tauri = { version = "2", features = ["protocol-asset", "macos-private-api"] }
 objc2-app-kit = { version = "0.3", features = ["NSPasteboard"] }
 objc2-foundation = { version = "0.3", features = ["NSData"] }
 

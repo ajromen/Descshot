@@ -3,14 +3,15 @@ import {M3LoadingIndicator} from "@alerix/m3-loading-indicator/react";
 
 interface MaterialWaitIndicatorProps {
     waiting: boolean;
+    color?: string;
 }
 
 
-export function MaterialWaitIndicator({waiting}: MaterialWaitIndicatorProps) {
+export function MaterialWaitIndicator({waiting, color}: MaterialWaitIndicatorProps) {
     const [mounted, setMounted] = useState(waiting);
     const [phase, setPhase] = useState<"enter" | "exit">("enter");
     const primaryColor = getComputedStyle(document.documentElement)
-        .getPropertyValue("--md-sys-color-primary")
+        .getPropertyValue(color ? color : "--md-sys-color-primary")
         .trim();
 
     useEffect(() => {

@@ -25,6 +25,7 @@ pub struct Config {
     pub platform: Platform,
     pub onboarding_complete: bool,
     pub single_instance_mode: bool,
+    pub send_notifications: bool,
     pub screenshot_save_path: String,
     pub ocr_model: OcrModel,
     pub color_mode: ColorMode,

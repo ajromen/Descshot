@@ -1,5 +1,5 @@
 import {DescshotInnerContainer} from "@/screenshot/themes/DescshotUI/containers/DescshotInnerContainer.tsx";
-import {MaterialWaitIndicator} from "@/screenshot/themes/MaterialUI/components/MaterialLoadingIndicator.tsx";
+import {MaterialWaitIndicator} from "@/screenshot/themes/shared/MaterialLoadingIndicator.tsx";
 import {DescshotMagnifier} from "@/screenshot/themes/DescshotUI/components/DescshotMagnifier.tsx";
 import {DescshotThemeConfig} from "../../../../src-tauri/bindings/DescshotThemeConfig.ts";
 import {UIKit} from "@/screenshot/themes/UIKit.ts";
@@ -15,7 +15,6 @@ import "./DescshotUI.css"
 const DescshotUI = {
     Toast: DescshotToast,
     InnerContainer: DescshotInnerContainer,
-    WaitIndicator: MaterialWaitIndicator,
     Magnifier: DescshotMagnifier,
 };
 
@@ -34,6 +33,8 @@ export function buildDescshotTheme(config: DescshotThemeConfig): UIKit {
         Guides: (props) => <Guides {...props} color={GUIDES_COLOR}/>,
         Button: (props) => <DescshotButton {...props} variant={buttonsVariant}/>,
         Handle: (props) => <SharedHandle {...props} color={HANDLE_COLOR}/>,
-        ButtonsContainer: (props) => <DescshotButtonsContainer {...props} variant={buttonsVariant}/>
+        ButtonsContainer: (props) => <DescshotButtonsContainer {...props} variant={buttonsVariant}/>,
+        WaitIndicator: (props) => (<MaterialWaitIndicator {...props} color="--color-primary"/>
+        ),
     };
 }
