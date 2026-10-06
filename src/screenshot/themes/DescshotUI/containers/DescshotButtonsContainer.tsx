@@ -46,7 +46,7 @@ export function DescshotButtonsContainer({children, menuVertical, variant,}: But
         return (
             <div ref={menuRef} className="absolute z-10" style={style}>
                 <div
-                    className="rounded-[12px]"
+                    className="rounded-[12px] flex flex-col gap-1 p-0.5 shadow-md"
                     style={{
                         transformOrigin: "bottom center",
                         animation: animate

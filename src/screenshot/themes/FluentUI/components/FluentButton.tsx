@@ -3,7 +3,7 @@ import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 import type {ButtonProps} from "@/screenshot/themes/UIKit.ts";
 import {MaterialIcon} from "@/screenshot/themes/shared/icon/MaterialIcon.tsx";
 
-export function FluentButton({onAction, buttonConfig, position, menuVertical, variant}: ButtonProps & {
+export function FluentButton({onAction, buttonConfig, position, menuVertical, variant, showButtonTitles}: ButtonProps & {
     variant: FluentButtonsVariant
 }) {
     const altPressed = useKeyPressedStore(state => state.altPressed);
@@ -16,7 +16,9 @@ export function FluentButton({onAction, buttonConfig, position, menuVertical, va
             onClick={() => onAction(buttonConfig.action, buttonConfig)}
         >
             <MaterialIcon name={buttonConfig.icon}/>
-            <span>{buttonConfig.title}</span>
+
+            {showButtonTitles && buttonConfig.title}
+
             {altPressed && <span className="fluent-shortcut">{position + 1}</span>}
         </button>
     );

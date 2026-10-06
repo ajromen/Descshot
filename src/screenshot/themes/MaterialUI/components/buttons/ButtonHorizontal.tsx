@@ -5,7 +5,7 @@ import {MaterialButtonProps} from "@/screenshot/themes/MaterialUI/components/but
 import {useState} from "react";
 
 
-export function ButtonHorizontal({onAction, variant, isLast, icon, title, position}: MaterialButtonProps) {
+export function ButtonHorizontal({onAction, variant, isLast, icon, title, position, showTitle}: MaterialButtonProps) {
     const altPressed = useKeyPressedStore(state => state.altPressed);
 
     const [pressed, setPressed] = useState(false);
@@ -34,7 +34,7 @@ export function ButtonHorizontal({onAction, variant, isLast, icon, title, positi
             (pressed ? "rounded-[12px]!" : "rounded-[8px]! " + rounding)}
     >
         <MaterialIcon name={icon}/>
-        {title}
+        {showTitle ? title : ""}
 
         {altPressed && (
             <div className="absolute top-1 right-1 w-4 h-4 text-center text-white text-xs"

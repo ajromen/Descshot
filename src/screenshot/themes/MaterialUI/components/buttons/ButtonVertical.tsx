@@ -22,7 +22,7 @@ const compactMenuVars = {
     "--md-menu-item-trailing-icon-size": "20px",
 } as React.CSSProperties;
 
-export function ButtonVertical({onAction, icon, title, position}: MaterialButtonProps) {
+export function ButtonVertical({onAction, icon, title, position, showTitle}: MaterialButtonProps) {
     const altPressed = useKeyPressedStore(state => state.altPressed);
 
     return <Menu style={{
@@ -30,7 +30,7 @@ export function ButtonVertical({onAction, icon, title, position}: MaterialButton
     }}>
         <MenuItem onPress={() => onAction()} textValue={title}>
             <MaterialIcon name={icon}/>
-            {title}
+            {showTitle ? title : ""}
 
             {altPressed && (
                 <div className="absolute top-1 right-1 w-4 h-4 text-center text-white text-xs"

@@ -29,7 +29,6 @@ export function OverlayBackground({borderRadius, showBlurred}: ResizableSelectio
     const {imageUrl, blurredUrl} = useScreenshotImageStore();
     const {width: viewportWidth, height: viewportHeight} = useViewport();
     const ctrlPressed = useKeyPressedStore(state => state.ctrlPressed);
-    console.log("showBlurred: ", showBlurred);
 
     if (imageUrl == "") return null;
 

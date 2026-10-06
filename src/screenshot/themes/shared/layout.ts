@@ -6,12 +6,13 @@ export function buildBaseKit(
     base: BaseThemeConfig,
     handleSize: number,
     resizeHandleStyles: resizeHandleStylesType,
-): Pick<UIKit, "borderRadius" | "menuVertical" | "showGuides" | "handleSettings" | "showBlurred"> {
+): Pick<UIKit, "borderRadius" | "menuVertical" | "showGuides" | "handleSettings" | "showBlurred" | "showButtonTitles"> {
     return {
         borderRadius: base.borderRadius,
         menuVertical: base.menuVertical,
         showBlurred: base.blurBackground,
         showGuides: base.showGuides,
+        showButtonTitles: base.showButtonTitles,
         handleSettings: {
             handleType: base.handleType,
             r: base.borderRadius,

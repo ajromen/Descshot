@@ -10,6 +10,7 @@ export interface ButtonProps {
     isLast: boolean;
     position: number;
     menuVertical: boolean;
+    showButtonTitles: boolean;
 }
 
 export interface ButtonsContainerProps {
@@ -47,6 +48,7 @@ export interface UIKit {
     menuVertical: boolean;
     showGuides: boolean;
     showBlurred: boolean;
+    showButtonTitles: boolean;
     Toast: React.FC;
     Guides: React.FC<{ showGuides: boolean }>;
     Button: React.FC<ButtonProps>;

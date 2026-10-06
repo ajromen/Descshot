@@ -10,6 +10,7 @@ import {buildHandleLayout} from "@/screenshot/themes/shared/handles/layout.tsx";
 import {SharedHandle} from "@/screenshot/themes/shared/handles/SharedHandle.tsx";
 import {DescshotButton} from "@/screenshot/themes/DescshotUI/components/buttons/DescshotButton.tsx";
 import {DescshotToast} from "@/screenshot/themes/DescshotUI/components/DescshotToast.tsx";
+import "./DescshotUI.css"
 
 const DescshotUI = {
     Toast: DescshotToast,

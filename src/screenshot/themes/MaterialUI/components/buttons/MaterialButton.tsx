@@ -4,7 +4,7 @@ import {ButtonVertical} from "@/screenshot/themes/MaterialUI/components/buttons/
 import {ButtonHorizontal} from "@/screenshot/themes/MaterialUI/components/buttons/ButtonHorizontal.tsx";
 
 
-export function MaterialButton({onAction, buttonConfig, isLast, position, menuVertical, variant}: ButtonProps & {
+export function MaterialButton({onAction, buttonConfig, isLast, position, menuVertical, variant, showButtonTitles}: ButtonProps & {
     variant: ButtonsVariant
 }) {
     const action = buttonConfig.action;
@@ -16,10 +16,10 @@ export function MaterialButton({onAction, buttonConfig, isLast, position, menuVe
     }
 
     if (menuVertical) {
-        return <ButtonVertical onAction={onActionClick} icon={icon} position={position} title={title}/>
+        return <ButtonVertical onAction={onActionClick} icon={icon} position={position} title={title} showTitle={showButtonTitles}/>
     }
 
     return <ButtonHorizontal onAction={onActionClick} icon={icon} position={position} title={title} isLast={isLast}
-                             variant={variant}/>
+                             variant={variant} showTitle={showButtonTitles}/>
 
 }
