@@ -7,17 +7,25 @@ use tauri::{
     tray::TrayIconBuilder,
     AppHandle, Wry,
 };
+use tauri::image::Image;
+use tauri_plugin_opener::OpenerExt;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Command {
     Screenshot,
     Settings,
     Reload,
+    OpenSavePath,
     Exit,
 }
 impl Command {
     pub const MENU: &'static [&'static [Command]] = &[
-        &[Command::Settings, Command::Screenshot, Command::Reload],
+        &[
+            Command::Screenshot,
+            Command::Settings,
+            Command::Reload,
+            Command::OpenSavePath,
+        ],
         &[Command::Exit],
     ];
 
@@ -31,6 +39,7 @@ impl Command {
             Command::Settings => "settings",
             Command::Reload => "reload",
             Command::Exit => "exit",
+            Command::OpenSavePath => "open_save_path",
         }
     }
     pub fn from_id(id: &str) -> Option<Self> {
@@ -43,6 +52,7 @@ impl Command {
             Command::Settings => "Open settings",
             Command::Reload => "Reload",
             Command::Exit => "Exit",
+            Command::OpenSavePath => "Open save path",
         }
     }
     pub fn run(self, app: &AppHandle) {
@@ -51,6 +61,7 @@ impl Command {
             Command::Screenshot => start_overlay(app),
             Command::Settings => start_settings(app.clone()),
             Command::Reload => handle_sys_tray_reload(app.clone(), single_instance_mode),
+            Command::OpenSavePath => open_save_path(app),
             Command::Exit => app.exit(0),
         }
     }
@@ -59,8 +70,11 @@ impl Command {
 const TRAY_ID: &str = "main";
 const TOOLTIP: &str = "Descshot";
 
+const TRAY_ICON: &[u8] = include_bytes!("../../icons/tray.png");
+
 pub fn init(app: &AppHandle) -> tauri::Result<()> {
-    let mut builder = TrayIconBuilder::with_id(TRAY_ID)
+    let builder = TrayIconBuilder::with_id(TRAY_ID)
+        .icon(Image::from_bytes(TRAY_ICON)?)
         .tooltip(TOOLTIP)
         .menu(&build_menu(app)?)
         .show_menu_on_left_click(true)
@@ -69,10 +83,6 @@ pub fn init(app: &AppHandle) -> tauri::Result<()> {
                 command.run(app);
             }
         });
-
-    if let Some(icon) = app.default_window_icon() {
-        builder = builder.icon(icon.clone());
-    }
 
     builder.build(app)?;
     Ok(())
@@ -97,4 +107,16 @@ fn build_menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     }
 
     Ok(menu)
+}
+fn open_save_path(app: &AppHandle) {
+    let path = config().read().unwrap().screenshot_save_path.clone();
+
+    if let Err(err) = std::fs::create_dir_all(&path) {
+        eprintln!("Failed to create screenshot folder {path}: {err}");
+        return;
+    }
+
+    if let Err(err) = app.opener().open_path(&path, None::<&str>) {
+        eprintln!("Failed to open screenshot folder {path}: {err}");
+    }
 }
