@@ -113,3 +113,9 @@ pub fn reload() -> Result<(), std::io::Error> {
 pub fn config() -> &'static RwLock<Config> {
     CONFIG.get().expect("Config not initialized")
 }
+
+pub fn update<F: FnOnce(&mut Config)>(apply: F) -> Result<(), std::io::Error> {
+    let mut guard = config().write().unwrap();
+    apply(&mut guard);
+    guard.save()
+}

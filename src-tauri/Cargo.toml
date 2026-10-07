@@ -20,7 +20,7 @@ force_float = []
 force_settings = []
 
 [dependencies]
-tauri = { version = "2", features = ["macos-private-api", "protocol-asset"] }
+tauri = { version = "2", features = ["macos-private-api", "protocol-asset", "tray-icon"] }
 tauri-plugin-opener = "2"
 tauri-plugin-single-instance = "2"
 serde = { version = "1", features = ["derive"] }
@@ -31,7 +31,7 @@ image = "0.25.10"
 chrono = "0.4.45"
 libblur = { version = "0.24.0", features = ["image"] }
 ocr-rs = { git = "https://github.com/zibo-chen/rust-paddle-ocr.git", rev = "f838a085c39beb722a315727ec13a90eed496f2c" }
-material-colors  = { version = "0.4.2", features = ["image"] }
+material-colors = { version = "0.4.2", features = ["image"] }
 which = "8.0.6"
 pollster = "1.0.1"
 mimalloc = "0.1.52"
@@ -61,7 +61,6 @@ windows = { version = "0.62.2", features = [
     "Win32_Graphics_Dwm",
     "Win32_Graphics_Gdi",
     "Win32_UI_WindowsAndMessaging",
-    
 ] }
 clipboard-win = "5.4.1"
 raw-window-handle = "0.6"

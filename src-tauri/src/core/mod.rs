@@ -1,8 +1,6 @@
 mod reload;
 mod theme_change;
-
-use crate::{cli, config, descshot_force_settings, screenshot};
-use tauri::{Builder, Wry};
+mod tray;
 
 use crate::cli::cli_commands::CliCommands;
 use crate::core::reload::handle_reload_app;
@@ -10,6 +8,9 @@ use crate::core::theme_change::{handle_accent_changed, handle_wallpaper_changed}
 use crate::window::overlay::{show_overlay, start_overlay};
 use crate::window::settings::start_settings;
 use crate::window::setup::create_setup;
+use crate::{cli, config, descshot_force_settings, screenshot};
+use tauri::{Builder, Wry};
+use which::NonFatalErrorHandler;
 
 fn handle_cli_commands(
     app: tauri::AppHandle,
@@ -25,13 +26,11 @@ fn handle_cli_commands(
                 handled = true;
                 handle_wallpaper_changed(app.clone(), path, single_instance_mode)
                     .expect("Failed to change config");
-                handle_reload_app(app.clone(), single_instance_mode);
             }
             CliCommands::ChangeAccent { accent } => {
                 handled = true;
                 handle_accent_changed(app.clone(), accent, single_instance_mode)
                     .expect("Failed to change config");
-                handle_reload_app(app.clone(), single_instance_mode);
             }
             CliCommands::ReloadApp => {
                 handle_reload_app(app.clone(), single_instance_mode);
@@ -69,6 +68,7 @@ pub fn handle_single_instance_mode(builder: Builder<Wry>) -> Builder<Wry> {
 pub fn run_app(builder: Builder<Wry>) -> Builder<Wry> {
     builder
         .setup(move |app| {
+            tray::init(app.handle()).unwrap();
             let handled =
                 handle_cli_commands(app.handle().clone(), std::env::args().collect(), false);
 
@@ -76,7 +76,7 @@ pub fn run_app(builder: Builder<Wry>) -> Builder<Wry> {
                 return Ok(());
             }
 
-            if descshot_force_settings(){
+            if descshot_force_settings() {
                 start_settings(app.handle().clone());
                 return Ok(());
             }
@@ -84,7 +84,7 @@ pub fn run_app(builder: Builder<Wry>) -> Builder<Wry> {
             let onboarding_complete = config::config().read().unwrap().onboarding_complete;
 
             if onboarding_complete {
-                start_overlay(app);
+                start_overlay(&app.handle().clone());
             } else {
                 create_setup(app.handle());
             }

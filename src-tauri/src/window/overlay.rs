@@ -88,7 +88,7 @@ pub fn create_overlay(app: tauri::AppHandle) {
 
 
 /// Starts overlay creation process
-pub fn start_overlay(app: &mut tauri::App) {
+pub fn start_overlay(app: & tauri::AppHandle) {
     let mut t = Instant::now();
     let mut lap = |label: &str| {
         if descshot_dev() {
@@ -97,19 +97,19 @@ pub fn start_overlay(app: &mut tauri::App) {
         }
     };
 
-    config::themes::init_theme_config(app.handle().clone())
+    config::themes::init_theme_config(app.clone())
         .expect("failed to initialize theme config");
     lap("start");
-    let handle = app.handle().clone();
+    let handle = app.clone();
     let handle = thread::spawn(move || {
         screenshot::capture_screen(handle).unwrap();
     });
-    create_overlay(app.handle().clone());
+    create_overlay(app.clone());
     lap("overlay created");
 
     handle.join().unwrap();
     lap("wait for screenshot");
 
-    window::overlay::show_overlay(app.handle().clone());
+    window::overlay::show_overlay(app.clone());
     lap("overlay shown");
 }
