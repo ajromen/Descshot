@@ -1,7 +1,7 @@
-import {Corner} from "@/screenshot/themes/shared/handles/handle.tsx";
+import {Corner} from "@/screenshot/themes/shared/components/handles/handle.tsx";
 import {UIHandleProps} from "@/screenshot/themes/UIKit.ts";
 import {isEdgeCorner, isVerticalEdge} from "@/screenshot/themes/shared/useHandleVisible.ts";
-import {cornerFlip} from "@/screenshot/themes/shared/handles/corner.ts";
+import {cornerFlip} from "@/screenshot/themes/shared/components/handles/corner.ts";
 
 type SharpHandleProps = {
     corner: Corner;

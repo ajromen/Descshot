@@ -14,7 +14,6 @@ use crate::config::themes::descshot::DescshotThemeConfig;
 use crate::config::themes::source::Sources;
 use fluent::FluentThemeConfig;
 use material::MaterialThemeConfig;
-use material_colors::color::Argb;
 use serde::{Deserialize, Serialize};
 use std::sync::{OnceLock, RwLock};
 use tauri::AppHandle;

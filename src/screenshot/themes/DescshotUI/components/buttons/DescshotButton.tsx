@@ -2,7 +2,7 @@ import {ButtonProps} from "@/screenshot/themes/UIKit.ts";
 import {DescshotButtonsVariant} from "../../../../../../src-tauri/bindings/DescshotButtonsVariant.ts";
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 import {Button} from "@/components/animate-ui/components/buttons/button.tsx";
-import {MaterialIcon} from "@/screenshot/themes/shared/icon/MaterialIcon.tsx";
+import {MaterialIcon} from "@/screenshot/themes/shared/components/icon/MaterialIcon.tsx";
 
 
 export function DescshotButton({

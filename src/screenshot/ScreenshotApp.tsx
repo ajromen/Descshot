@@ -88,10 +88,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             <OcrResultsOverlay color={UI.highlightColor}/>
             <ResizableSelection Handle={UI.Handle} borderRadius={UI.borderRadius}
                                 handleSettings={UI.handleSettings}>
-                <UI.InnerContainer
-                    borderRadius={UI.borderRadius}
-                    handleType={UI.handleSettings.handleType}
-                />
+                <UI.InnerContainer borderRadius={UI.borderRadius} handleType={UI.handleSettings.handleType}/>
             </ResizableSelection>
             {showMenu && (
                 <UI.ButtonsContainer menuVertical={UI.menuVertical}>
@@ -102,8 +99,8 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
                     ))}
                 </UI.ButtonsContainer>
             )}
-
         </SelectionCreator>
+        {UI.showSizeIndicator && <UI.SizeIndicator position={UI.sizeIndicatorPosition}/>}
         <UI.Magnifier/>
         <UI.Toast/>
         <UI.WaitIndicator waiting={waitingForAction}/>

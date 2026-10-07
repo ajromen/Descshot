@@ -1,4 +1,4 @@
-import {SymbolIcon} from "@/screenshot/themes/shared/icon/SymbolIcon.tsx";
+import {SymbolIcon} from "@/screenshot/themes/shared/components/icon/SymbolIcon.tsx";
 
 interface IconProps {
     name: string;

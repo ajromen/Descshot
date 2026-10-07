@@ -1,6 +1,6 @@
 import {UIHandleProps} from "@/screenshot/themes/UIKit.ts";
 import {useHandleVisible} from "@/screenshot/themes/shared/useHandleVisible.ts";
-import {handleKinds} from "@/screenshot/themes/shared/handles/kinds.tsx";
+import {handleKinds} from "@/screenshot/themes/shared/components/handles/kinds.tsx";
 
 const DEFAULT_HANDLE_COLOR = "var(--handle-primary)";
 

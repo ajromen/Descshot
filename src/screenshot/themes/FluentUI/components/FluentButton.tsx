@@ -1,7 +1,7 @@
 import type {FluentButtonsVariant} from "@/../src-tauri/bindings/FluentButtonsVariant.ts";
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 import type {ButtonProps} from "@/screenshot/themes/UIKit.ts";
-import {MaterialIcon} from "@/screenshot/themes/shared/icon/MaterialIcon.tsx";
+import {MaterialIcon} from "@/screenshot/themes/shared/components/icon/MaterialIcon.tsx";
 
 export function FluentButton({onAction, buttonConfig, position, menuVertical, variant, showButtonTitles}: ButtonProps & {
     variant: FluentButtonsVariant

@@ -5,6 +5,7 @@ use crate::config::themes::fields::material_variant::MaterialVariant;
 use material_colors::{color::Argb, scheme::Scheme, theme::ThemeBuilder};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
+use crate::config::themes::fields::size_indicator_settings::SizeIndicatorSettings;
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -31,6 +32,7 @@ impl Default for MaterialThemeConfig {
                 show_animations: true,
                 blur_background: true,
                 show_button_titles: true,
+                size_indicator: SizeIndicatorSettings::default(),
             },
             variant: MaterialVariant::TonalSpot,
             buttons_variant: MaterialButtonsVariant::Elevated,

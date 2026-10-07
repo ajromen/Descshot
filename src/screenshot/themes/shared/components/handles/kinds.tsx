@@ -1,10 +1,10 @@
 import {ReactNode} from "react";
-import {HandleIcon} from "@/screenshot/themes/shared/handles/handle.tsx";
+import {HandleIcon} from "@/screenshot/themes/shared/components/handles/handle.tsx";
 import {UIHandleProps} from "@/screenshot/themes/UIKit.ts";
 import {isEdgeCorner, isVerticalEdge} from "@/screenshot/themes/shared/useHandleVisible.ts";
-import {SHARP_EXTRA_SIZE, SharpHandle} from "@/screenshot/themes/shared/handles/SharpHandle.tsx";
-import {TRAPEZOID_EXTRA, TrapezoidHandle} from "@/screenshot/themes/shared/handles/TrapezoidHandle.tsx";
-import {PacmanHandle} from "@/screenshot/themes/shared/handles/PacmanHandle.tsx";
+import {SHARP_EXTRA_SIZE, SharpHandle} from "@/screenshot/themes/shared/components/handles/SharpHandle.tsx";
+import {TRAPEZOID_EXTRA, TrapezoidHandle} from "@/screenshot/themes/shared/components/handles/TrapezoidHandle.tsx";
+import {PacmanHandle} from "@/screenshot/themes/shared/components/handles/PacmanHandle.tsx";
 
 const OFF = 12;
 const RND_HANDLE_OVERHANG = 10;

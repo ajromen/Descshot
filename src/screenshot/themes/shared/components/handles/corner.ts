@@ -1,4 +1,4 @@
-import {Corner} from "@/screenshot/themes/shared/handles/handle.tsx";
+import {Corner} from "@/screenshot/themes/shared/components/handles/handle.tsx";
 
 const FLIP: Record<Corner, [number, number]> = {
     topLeft: [1, 1],

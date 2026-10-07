@@ -13,7 +13,7 @@
     --fluent-stroke-strong: rgb(0 0 0 / 0.3);
     --fluent-accent-hover: color-mix(in srgb, var(--fluent-accent) 88%, black);
     --fluent-accent-pressed: color-mix(in srgb, var(--fluent-accent) 76%, black);
-    --fluent-handle-fill: #ffffff;
+    --fluent-handle-fill: #dcdcdc;
     --fluent-handle-stroke: var(--fluent-accent);
     --fluent-selection-stroke: #ffffff;
     --fluent-success: #0f7b0f;
@@ -159,7 +159,7 @@
 
 .fluent-selection {
     box-sizing: border-box;
-    border: 2px solid var(--fluent-selection-stroke);
+    border: 2px solid var(--fluent-stroke);
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
 }
 

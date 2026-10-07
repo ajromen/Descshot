@@ -1,6 +1,6 @@
 import {MaterialButtonProps} from "@/screenshot/themes/MaterialUI/components/buttons/MaterialButtonProps.tsx";
 import {Menu, MenuItem} from "actify";
-import {MaterialIcon} from "@/screenshot/themes/shared/icon/MaterialIcon.tsx";
+import {MaterialIcon} from "@/screenshot/themes/shared/components/icon/MaterialIcon.tsx";
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 
 const compactMenuVars = {

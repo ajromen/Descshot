@@ -1,6 +1,6 @@
 import {CSSProperties} from "react";
-import {anchorCorners, resizeHandleStylesType} from "@/screenshot/themes/shared/handles/handle.tsx";
-import {EdgeBox, HandleType, handleKinds} from "@/screenshot/themes/shared/handles/kinds.tsx";
+import {anchorCorners, resizeHandleStylesType} from "@/screenshot/themes/shared/components/handles/handle.tsx";
+import {EdgeBox, HandleType, handleKinds} from "@/screenshot/themes/shared/components/handles/kinds.tsx";
 
 export type HandleConfig = {
     borderRadius: number;

@@ -1,7 +1,7 @@
 import {useResizableBounds} from "@/screenshot/stores/ResizableBoundsStore.ts";
 import {useKeyPressedStore} from "@/screenshot/stores/KeyPressedStore.ts";
 import {useViewport} from "@/screenshot/stores/ViewportStore.ts";
-import type {Corner} from "@/screenshot/themes/shared/handles/handle.tsx";
+import type {Corner} from "@/screenshot/themes/shared/components/handles/handle.tsx";
 import type {HandleSettings} from "@/screenshot/themes/UIKit.ts";
 
 const edgeCorners: Corner[] = ["top", "right", "bottom", "left"];

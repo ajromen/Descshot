@@ -5,12 +5,13 @@ import {FluentToast} from "@/screenshot/themes/FluentUI/components/FluentToast.t
 import {FluentWaitIndicator} from "@/screenshot/themes/FluentUI/components/FluentWaitIndicator.tsx";
 import {FluentButtonsContainer} from "@/screenshot/themes/FluentUI/containers/FluentButtonsContainer.tsx";
 import {FluentInnerContainer} from "@/screenshot/themes/FluentUI/containers/FluentInnerContainer.tsx";
-import {Guides} from "@/screenshot/themes/shared/Guides.tsx";
+import {Guides} from "@/screenshot/themes/shared/components/Guides.tsx";
 import {buildBaseKit} from "@/screenshot/themes/shared/layout.ts";
-import {SharedHandle} from "@/screenshot/themes/shared/handles/SharedHandle.tsx";
+import {SharedHandle} from "@/screenshot/themes/shared/components/handles/SharedHandle.tsx";
 import type {UIKit} from "@/screenshot/themes/UIKit.ts";
 import "./FluentUI.css";
-import {buildHandleLayout} from "@/screenshot/themes/shared/handles/layout.tsx";
+import {buildHandleLayout} from "@/screenshot/themes/shared/components/handles/layout.tsx";
+import {SizeIndicator} from "@/screenshot/themes/shared/components/SizeIndicator.tsx";
 
 const GUIDES_COLOR = "color-mix(in srgb, var(--fluent-accent) 40%, transparent)";
 const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--fluent-accent), transparent 50%)";
@@ -35,5 +36,13 @@ export function buildFluentTheme(config: FluentThemeConfig): UIKit {
         Guides: (props) => <Guides {...props} color={GUIDES_COLOR}/>,
         Button: (props) => <FluentButton {...props} variant={buttonsVariant}/>,
         Handle: (props) => <SharedHandle {...props} color={HANDLE_COLOR}/>,
+        SizeIndicator: (props) => <SizeIndicator {...props} style={{
+            backgroundColor: "var(--fluent-surface)",
+            border: "1px solid var(--fluent-stroke)",
+            color: "var(--color-foreground)",
+            borderRadius: "4px",
+            padding: "4px 6px",
+            minWidth: "90px",
+        }} showLocation={config.sizeIndicator.show_location}/>,
     };
 }

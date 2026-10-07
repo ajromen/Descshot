@@ -1,7 +1,7 @@
 use crate::config::themes::base::BaseThemeConfig;
 use crate::config::themes::fields::descshot_buttons_variant::DescshotButtonsVariant;
-use crate::config::themes::fields::fluent_buttons_variant::FluentButtonsVariant;
 use crate::config::themes::fields::handle_type::HandleType;
+use crate::config::themes::fields::size_indicator_settings::SizeIndicatorSettings;
 use material_colors::color::Argb;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -30,6 +30,7 @@ impl Default for DescshotThemeConfig {
                 show_animations: true,
                 blur_background: true,
                 show_button_titles: false,
+                size_indicator: SizeIndicatorSettings::default(),
             },
             buttons_variant: DescshotButtonsVariant::Default,
         }

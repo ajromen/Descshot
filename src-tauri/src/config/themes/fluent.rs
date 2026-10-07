@@ -4,6 +4,7 @@ use crate::config::themes::fields::handle_type::HandleType;
 use material_colors::color::Argb;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
+use crate::config::themes::fields::size_indicator_settings::SizeIndicatorSettings;
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -29,6 +30,7 @@ impl Default for FluentThemeConfig {
                 show_animations: true,
                 blur_background: false,
                 show_button_titles: true,
+                size_indicator: SizeIndicatorSettings::default(),
             },
             buttons_variant: FluentButtonsVariant::Standard,
         }
