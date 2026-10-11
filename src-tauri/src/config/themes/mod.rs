@@ -6,6 +6,7 @@ mod fluent;
 mod material;
 mod source;
 mod storage;
+mod user_defined;
 
 use crate::config::config;
 use crate::config::fields::theme::Theme;
@@ -18,6 +19,7 @@ use serde::{Deserialize, Serialize};
 use std::sync::{OnceLock, RwLock};
 use tauri::AppHandle;
 use ts_rs::TS;
+use crate::config::themes::user_defined::UserDefinedThemeConfig;
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[serde(tag = "type", rename_all = "snake_case")]
@@ -26,6 +28,7 @@ pub enum ThemeConfig {
     Material(MaterialThemeConfig),
     Fluent(FluentThemeConfig),
     Descshot(DescshotThemeConfig),
+    UserDefined(UserDefinedThemeConfig),
 }
 
 impl ThemeConfig {
@@ -33,6 +36,7 @@ impl ThemeConfig {
         match theme {
             Theme::Fluent => Self::Fluent(FluentThemeConfig::default()),
             Theme::Descshot => Self::Descshot(DescshotThemeConfig::default()),
+            Theme::UserDefined => Self::UserDefined(UserDefinedThemeConfig::default()),
             _ => Self::Material(MaterialThemeConfig::default()),
         }
     }
@@ -42,6 +46,7 @@ impl ThemeConfig {
             Self::Material(_) => Theme::Material,
             Self::Fluent(_) => Theme::Fluent,
             Self::Descshot(_) => Theme::Descshot,
+            Self::UserDefined(_) => Theme::UserDefined,
         }
     }
 
@@ -50,6 +55,7 @@ impl ThemeConfig {
             Self::Material(config) => config.css(source.accent),
             Self::Fluent(config) => config.css(source.accent),
             Self::Descshot(config) => css(source.accent, source.secondary),
+            Self::UserDefined(config)=> config.css(source.accent, source.secondary),
         }
     }
 }

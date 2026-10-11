@@ -51,7 +51,8 @@
       "models/ppocr_keys_v6_small.txt",
       "models/PP-OCRv6_tiny_det.mnn",
       "models/PP-OCRv6_tiny_rec.mnn",
-      "models/ppocr_keys_v6_tiny.txt"
+      "models/ppocr_keys_v6_tiny.txt",
+      "../public/**/*"
     ]
   }
 }

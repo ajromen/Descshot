@@ -2,5 +2,6 @@
 import type { DescshotThemeConfig } from "./DescshotThemeConfig";
 import type { FluentThemeConfig } from "./FluentThemeConfig";
 import type { MaterialThemeConfig } from "./MaterialThemeConfig";
+import type { UserDefinedThemeConfig } from "./UserDefinedThemeConfig";
 
-export type ThemeConfig = { "type": "material" } & MaterialThemeConfig | { "type": "fluent" } & FluentThemeConfig | { "type": "descshot" } & DescshotThemeConfig;
+export type ThemeConfig = { "type": "material" } & MaterialThemeConfig | { "type": "fluent" } & FluentThemeConfig | { "type": "descshot" } & DescshotThemeConfig | { "type": "user_defined" } & UserDefinedThemeConfig;
