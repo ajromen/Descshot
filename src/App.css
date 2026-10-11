@@ -149,3 +149,8 @@ html, body {
     --radius: 0.625rem;
 
 }
+
+.fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to bottom, black calc(100% - 3rem), transparent);
+}

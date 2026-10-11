@@ -8,6 +8,7 @@ import AnimatedStepper from "@/components/smoothui/animated-stepper";
 import {Button} from "@/components/animate-ui/components/buttons/button";
 import {AnimatePresence, motion} from "motion/react";
 import {ChooseModePanel} from "@/setup/panels/ChooseModePanel.tsx";
+import {ChooseThemePanel} from "@/setup/panels/ChooseThemePanel.tsx";
 
 interface SetupProps {
     initialConfig: Config;
@@ -25,9 +26,14 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
             content: <WelcomePanel onComplete={incrementStep}/>,
         },
         {
-            label: "Theme",
+            label: "Color mode",
             description: "Pick a color",
             content: <ChooseModePanel/>,
+        },
+        {
+            label: "Look & feel",
+            description: "Pick your style",
+            content: <ChooseThemePanel/>,
         },
         {
             label: "Look & feel",
@@ -75,9 +81,9 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
 
             {/* Content */}
             <div className="relative z-10 h-full mx-auto max-w-5xl p-4 flex flex-col">
-                <div className="flex-1 min-h-0 ">
+                <div className="flex-1 min-h-0 overflow-hidden">
                     <AnimatedStepper
-                        className="h-full items-center "
+                        className="h-full min-h-0 items-center"
                         currentStep={currentStep}
                         onStepChange={setCurrentStep}
                         steps={steps}
@@ -87,7 +93,7 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
                 <AnimatePresence>
                     {currentStep > 0 && (
                         <motion.div
-                            className="flex shrink-0 justify-between px-24"
+                            className="flex shrink-0 justify-between px-24 pt-3"
                             initial={{opacity: 0, y: 24}}
                             animate={{opacity: 1, y: 0}}
                             exit={{opacity: 0, y: 24}}

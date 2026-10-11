@@ -268,14 +268,14 @@ export default function AnimatedStepper({
                                 <div className="ml-2 hidden sm:block">
                                     <p
                                         className={cn(
-                                            "font-medium text-sm transition-colors duration-200",
+                                            "font-medium text-sm w-full transition-colors duration-200",
                                             isActive ? "text-foreground" : "text-muted-foreground"
                                         )}
                                     >
                                         {step.label}
                                     </p>
                                     {step.description && (
-                                        <p className="text-muted-foreground text-xs">
+                                        <p className="text-muted-foreground w-23 text-xs">
                                             {step.description}
                                         </p>
                                     )}

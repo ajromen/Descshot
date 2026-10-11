@@ -56,3 +56,6 @@ pub fn descshot_float() -> bool {
 pub fn descshot_force_settings() -> bool {
     cfg!(feature = "force_settings")
 }
+pub fn descshot_force_setup() -> bool {
+    cfg!(feature = "force_setup")
+}

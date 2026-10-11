@@ -2,9 +2,8 @@
 
 Cross-platform configurable Screenshot, OCR, WebSearch utility.
 
-
-
 ## CLI commands
+
 * `descshot --set-wallpaper [path]` - changes the app colors based on the given wallpaper
 * `descshot --reload` - reloads config if app is in single instance mode
 
@@ -35,6 +34,7 @@ npm run tauri dev
 ## Windows
 
 Install dependencies:
+
 ```cmd
 choco install llvm -y
 ```
@@ -49,9 +49,9 @@ npm run tauri:build-dev
 
 ## Additional scripts
 
-* `npm run tauri:float`/`tauri dev -- --features force_float` - runs app in floating window (uses normal gtk window not
-  gtk_layer_shell for wlroots)
-* `npm run tauri:settings`/`tauri dev -- --features force_settings` - run settings in dev mode 
+* `npm run tauri:float` - runs app in floating window (uses normal gtk window not gtk_layer_shell for wlroots)
+* `npm run tauri:settings` - run settings in dev mode
+* `npm run tauri:setup` - run setup in dev mode
 * `npm run tauri:build-dev-fast` - like `tauri:build-dev` with `--debug` flag
 
 

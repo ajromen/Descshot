@@ -14,7 +14,7 @@ pub(crate) const CONFIG_FILE_NAME: &str = "config.json";
 pub(crate) fn default_theme_for(platform: Platform) -> Theme {
     match platform {
         Platform::Windows => Theme::Fluent,
-        Platform::Macos => Theme::LiquidGlass,
+        Platform::Macos => Theme::Material,
         Platform::Linux => Theme::Material,
     }
 }

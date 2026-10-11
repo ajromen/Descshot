@@ -18,6 +18,7 @@ cc = "1.4.0"
 force_dev = []
 force_float = []
 force_settings = []
+force_setup = []
 
 [dependencies]
 tauri = { version = "2", features = ["macos-private-api", "protocol-asset", "tray-icon", "image-png"] }

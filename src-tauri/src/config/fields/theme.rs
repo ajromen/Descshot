@@ -6,10 +6,7 @@ use serde::{Deserialize, Serialize};
 pub enum Theme {
     Material,
     Descshot,
-    LiquidGlass,
     Fluent,
-    Adwaita,
-    Performance,
     UserDefined,
 }
 
@@ -18,10 +15,7 @@ impl Theme {
         match self {
             Theme::Material => "material",
             Theme::Descshot => "descshot",
-            Theme::LiquidGlass => "liquid_glass",
             Theme::Fluent => "fluent",
-            Theme::Adwaita => "adwaita",
-            Theme::Performance => "performance",
             Theme::UserDefined => "user_defined",
         }
     }
