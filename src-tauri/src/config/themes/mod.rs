@@ -55,7 +55,21 @@ impl ThemeConfig {
             Self::Material(config) => config.css(source.accent),
             Self::Fluent(config) => config.css(source.accent),
             Self::Descshot(config) => css(source.accent, source.secondary),
-            Self::UserDefined(config)=> config.css(source.accent, source.secondary),
+            Self::UserDefined(_) => css(source.accent, source.secondary),
+        }
+    }
+
+    pub fn ensure_assets(&self) -> Result<(), String> {
+        match self {
+            Self::UserDefined(_) => user_defined::ensure_user_css(),
+            _ => Ok(()),
+        }
+    }
+
+    pub fn runtime_css(&self) -> String {
+        match self {
+            Self::UserDefined(_) => user_defined::read_user_css(),
+            _ => String::new(),
         }
     }
 }
@@ -65,13 +79,16 @@ static THEME_CONFIG: OnceLock<RwLock<ThemeConfig>> = OnceLock::new();
 fn load_or_create(theme: Theme) -> Result<ThemeConfig, String> {
     let default = ThemeConfig::default_for(theme);
 
-    match storage::load(default.theme())? {
-        Some(theme_config) => Ok(theme_config),
+    let theme_config = match storage::load(default.theme())? {
+        Some(theme_config) => theme_config,
         None => {
             storage::save(&default)?;
-            Ok(default)
+            default
         }
-    }
+    };
+
+    theme_config.ensure_assets()?;
+    Ok(theme_config)
 }
 
 fn regenerate_css(app: &AppHandle, theme_config: &ThemeConfig) -> Result<(), String> {
@@ -131,11 +148,14 @@ pub fn get_theme_config(app: AppHandle) -> Result<ThemeConfig, String> {
 
 #[tauri::command]
 pub fn read_theme_css(app: AppHandle) -> Result<String, String> {
-    let theme = theme_state(&app)?
-        .read()
-        .map_err(|_| "Failed to lock theme config".to_string())?
-        .theme();
-    storage::read_css(&app, theme)
+    let theme_config = get_theme_config(app.clone())?;
+    let generated = storage::read_css(&app, theme_config.theme())?;
+    Ok(format!("{generated}\n{}", theme_config.runtime_css()))
+}
+
+#[tauri::command]
+pub fn get_user_css_path() -> String {
+    user_defined::user_css_path().to_string_lossy().into_owned()
 }
 
 #[tauri::command]

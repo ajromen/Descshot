@@ -3,4 +3,4 @@ import type { DescshotButtonsVariant } from "./DescshotButtonsVariant";
 import type { HandleType } from "./HandleType";
 import type { SizeIndicatorSettings } from "./SizeIndicatorSettings";
 
-export type UserDefinedThemeConfig = { buttonsVariant: DescshotButtonsVariant, borderRadius: number, handleWidth: number, pillLength: number, pillThickness: number, handleType: HandleType, allAxesResize: boolean, menuVertical: boolean, showGuides: boolean, showAnimations: boolean, blurBackground: boolean, showButtonTitles: boolean, sizeIndicator: SizeIndicatorSettings, };
+export type UserDefinedThemeConfig = { buttonsVariant: DescshotButtonsVariant, showDefaultMessage: boolean, borderRadius: number, handleWidth: number, pillLength: number, pillThickness: number, handleType: HandleType, allAxesResize: boolean, menuVertical: boolean, showGuides: boolean, showAnimations: boolean, blurBackground: boolean, showButtonTitles: boolean, sizeIndicator: SizeIndicatorSettings, };

@@ -1,0 +1,18 @@
+export const classNames = {
+    innerContainer: "inner-container",
+    buttonsContainer: "buttons-container",
+    buttonsMenu: "buttons-menu",
+    button: "button",
+    buttonIcon: "button-icon",
+    buttonTitle: "button-title",
+    buttonShortcut: "button-shortcut",
+    guideLine: "guide-line",
+    sizeIndicator: "size-indicator",
+    magnifier: "magnifier",
+    magnifierCanvas: "magnifier-canvas",
+    toastAnchor: "toast-anchor",
+    toast: "toast",
+    waitIndicatorAnchor: "wait-indicator-anchor",
+    waitIndicator: "wait-indicator",
+    waitIndicatorSpinner: "wait-indicator-spinner",
+} as const;

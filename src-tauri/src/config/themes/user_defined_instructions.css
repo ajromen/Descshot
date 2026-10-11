@@ -1,0 +1,176 @@
+/*
+ * Descshot user defined theme. Edit, save, take a new screenshot.
+ * Delete this file to get the default back.
+ *
+ * Generated colors you can override in :root / :root.dark:
+ * --background --foreground --card --popover --primary --secondary --muted
+ * --accent --destructive --border --ring --handle-primary (each has a
+ * -foreground)
+ *
+ * State attributes:
+ * data-variant       default | accent | destructive | outline | secondary | ghost | link
+ * data-vertical      true | false
+ * data-animate       true | false
+ * data-handle-type   rounded | circle | pacman | trapezoid | sharp | square | rounded_square | none
+ * data-tone          success | error
+ * data-orientation   vertical | horizontal
+ * data-id            button id, e.g. .button[data-id="copy"]
+ *
+ * Set in user_defined.json, not here: borderRadius, handleType, handleWidth,
+ * pillLength, pillThickness, allAxesResize, menuVertical, showGuides,
+ * blurBackground, showButtonTitles, sizeIndicator, buttonsVariant,
+ * showDefaultMessage
+ */
+
+:root {
+    --theme-overlay-bg: rgb(0 0 0 / 0.5);
+    --highlight-color: rgb(140 140 140 / 0.5);
+    --handle-color: #8c8c8c;
+
+    --bg: #1c1c1c;
+    --bg-hover: #2a2a2a;
+    --fg: #b0b0b0;
+    --border-color: #3a3a3a;
+}
+
+/* Frame around the selection. --inner-container-radius is set by the app */
+.inner-container {
+    border: 2px solid #4a4a4a;
+    border-radius: var(--inner-container-radius);
+}
+
+/* Moved by the app, do not set position or transform */
+.buttons-container {
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+/* Bar or column of buttons */
+.buttons-menu {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg);
+}
+
+.buttons-menu[data-vertical="true"] {
+    flex-direction: column;
+}
+
+.button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 10px;
+    border: 0;
+    background-color: transparent;
+    color: var(--fg);
+    font: inherit;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: var(--bg-hover);
+}
+
+.button-icon {
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+}
+
+.button-title {
+    line-height: 1;
+}
+
+/* Number shown while Alt is held */
+.button-shortcut {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 11px;
+    color: var(--fg);
+}
+
+.guide-line {
+    border-style: dashed;
+    border-color: #5a5a5a;
+}
+
+/* Placed by the app, do not set position or transform */
+.size-indicator {
+    min-width: 90px;
+    padding: 4px 6px;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+/* Size is set by the app */
+.magnifier {
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg);
+}
+
+.magnifier-canvas {
+    display: block;
+}
+
+.toast-anchor {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    z-index: 100;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.toast {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+.toast[data-tone="error"] {
+    color: #c0c0c0;
+    border-color: #6a6a6a;
+}
+
+.wait-indicator-anchor {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    z-index: 30;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.wait-indicator {
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg);
+}
+
+.wait-indicator-spinner {
+    width: 22px;
+    height: 22px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--fg);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

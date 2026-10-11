@@ -9,6 +9,8 @@ import {Button} from "@/components/animate-ui/components/buttons/button";
 import {AnimatePresence, motion} from "motion/react";
 import {ChooseModePanel} from "@/setup/panels/ChooseModePanel.tsx";
 import {ChooseThemePanel} from "@/setup/panels/ChooseThemePanel.tsx";
+import {Theme} from "../../src-tauri/bindings/Theme.ts";
+import {FinishPanel} from "@/setup/panels/FinishPanel.tsx";
 
 interface SetupProps {
     initialConfig: Config;
@@ -18,6 +20,7 @@ interface SetupProps {
 // @ts-ignore
 export function Setup({initialConfig, onComplete}: SetupProps) {
     let theme = useColorMode()
+    let finalConfig = initialConfig;
 
     const steps = [
         {
@@ -33,12 +36,12 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
         {
             label: "Look & feel",
             description: "Pick your style",
-            content: <ChooseThemePanel/>,
+            content: <ChooseThemePanel value={finalConfig.theme} onChange={onThemeChange}/>,
         },
         {
-            label: "Look & feel",
-            description: "Pick your style",
-            content: <WelcomePanel onComplete={incrementStep}/>,
+            label: "Finish",
+            description: "Complete the setup",
+            content: <FinishPanel onComplete={incrementStep}/>,
         },
     ];
 
@@ -46,7 +49,7 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
 
     function incrementStep() {
         if (currentStep >= steps.length - 1) {
-            onComplete(initialConfig)
+            onComplete(finalConfig)
             return
         }
         setCurrentStep(currentStep + 1)
@@ -56,6 +59,10 @@ export function Setup({initialConfig, onComplete}: SetupProps) {
         setCurrentStep((prev) =>
             prev > 0 ? prev - 1 : prev
         );
+    }
+
+    function onThemeChange(theme: Theme) {
+        finalConfig.theme = theme;
     }
 
     return (

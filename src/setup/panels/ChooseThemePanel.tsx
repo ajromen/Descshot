@@ -8,6 +8,11 @@ type ThemeInfo = {
 };
 
 const themes: Partial<Record<Theme, ThemeInfo>> = {
+    material: {
+        label: "Material",
+        photo: "/theme_previews/material.png",
+        description: "Based on Google's Material Design.",
+    },
     descshot: {
         label: "Descshot",
         photo: "/theme_previews/descshot.png",
@@ -18,14 +23,9 @@ const themes: Partial<Record<Theme, ThemeInfo>> = {
         photo: "/theme_previews/fluent.png",
         description: "Minimal layout with simple styling.",
     },
-    material: {
-        label: "Material",
-        photo: "/theme_previews/material.png",
-        description: "Based on Google's Material Design.",
-    },
     user_defined: {
         label: "User defined",
-        photo: "/theme_previews/material.png",
+        photo: "/theme_previews/user_defined.png",
         description: "Custom theme, write CSS to edit elements.",
     },
 };
@@ -55,7 +55,7 @@ export function ChooseThemePanel({value, onChange,}: ChooseThemePanelProps) {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-2">
                     {(
                         Object.entries(themes) as [
                             Theme,
@@ -70,7 +70,7 @@ export function ChooseThemePanel({value, onChange,}: ChooseThemePanelProps) {
                                 type="button"
                                 onClick={() => selectTheme(theme)}
                                 aria-pressed={isSelected}
-                                className={`group overflow-hidden rounded-xl border-2 text-left transition-all
+                                className={`group bg-background/50 overflow-hidden rounded-xl border-2 text-left transition-all
                                     ${isSelected ? "border-primary ring-2 ring-primary/20" : "border-border hover:border-primary/50"}`}
                             >
                                 <div className="aspect-16/11 overflow-hidden bg-muted">
@@ -103,6 +103,9 @@ export function ChooseThemePanel({value, onChange,}: ChooseThemePanelProps) {
                         );
                     })}
                 </div>
+                <h2 className="text-center text-xl font-semibold bg-background/50 rounded-md py-10 border boder-primary">
+                    For more themes Theme Store coming soon!
+                </h2>
             </div>
         </div>
     );

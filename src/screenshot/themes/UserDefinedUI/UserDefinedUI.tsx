@@ -1,47 +1,49 @@
-import {MaterialWaitIndicator} from "@/screenshot/themes/shared/components/MaterialLoadingIndicator.tsx";
-import {DescshotMagnifier} from "@/screenshot/themes/DescshotUI/components/DescshotMagnifier.tsx";
-import {UIKit} from "@/screenshot/themes/UIKit.ts";
-import {buildBaseKit} from "@/screenshot/themes/shared/layout.ts";
+import type {UserDefinedThemeConfig} from "@/../src-tauri/bindings/UserDefinedThemeConfig.ts";
 import {Guides} from "@/screenshot/themes/shared/components/Guides.tsx";
-import {DescshotButtonsContainer} from "@/screenshot/themes/DescshotUI/containers/DescshotButtonsContainer.tsx";
-import {buildHandleLayout} from "@/screenshot/themes/shared/components/handles/layout.tsx";
 import {SharedHandle} from "@/screenshot/themes/shared/components/handles/SharedHandle.tsx";
-import {DescshotButton} from "@/screenshot/themes/DescshotUI/components/buttons/DescshotButton.tsx";
-import {DescshotToast} from "@/screenshot/themes/DescshotUI/components/DescshotToast.tsx";
-import "./DescshotUI.css"
+import {buildHandleLayout} from "@/screenshot/themes/shared/components/handles/layout.tsx";
 import {SizeIndicator} from "@/screenshot/themes/shared/components/SizeIndicator.tsx";
-import {UserDefinedThemeConfig} from "../../../../src-tauri/bindings/UserDefinedThemeConfig.ts";
+import {buildBaseKit} from "@/screenshot/themes/shared/layout.ts";
+import type {UIKit} from "@/screenshot/themes/UIKit.ts";
+import {classNames} from "@/screenshot/themes/UserDefinedUI/classNames.ts";
+import {UserDefinedButton} from "@/screenshot/themes/UserDefinedUI/components/UserDefinedButton.tsx";
+import {UserDefinedDefaultMessage} from "@/screenshot/themes/UserDefinedUI/components/UserDefinedDefaultMessage.tsx";
+import {UserDefinedMagnifier} from "@/screenshot/themes/UserDefinedUI/components/UserDefinedMagnifier.tsx";
+import {UserDefinedToast} from "@/screenshot/themes/UserDefinedUI/components/UserDefinedToast.tsx";
+import {UserDefinedWaitIndicator} from "@/screenshot/themes/UserDefinedUI/components/UserDefinedWaitIndicator.tsx";
+import {UserDefinedButtonsContainer} from "@/screenshot/themes/UserDefinedUI/containers/UserDefinedButtonsContainer.tsx";
 import {UserDefinedInnerContainer} from "@/screenshot/themes/UserDefinedUI/containers/UserDefinedInnerContainer.tsx";
 
+const HIGHLIGHT_COLOR = "var(--highlight-color, color-mix(in srgb, var(--primary), transparent 50%))";
+const HANDLE_COLOR = "var(--handle-color, var(--handle-primary))";
+
 const UserDefinedUI = {
-    Toast: DescshotToast,
     InnerContainer: UserDefinedInnerContainer,
-    Magnifier: DescshotMagnifier,
+    Magnifier: UserDefinedMagnifier,
+    WaitIndicator: UserDefinedWaitIndicator,
 };
 
-const GUIDES_COLOR = "color-mix(in srgb, var(--color-primary) 20%, transparent)";
-const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--primary), transparent 50%)";
-const HANDLE_COLOR = "color-mix(in srgb, var(--handle-primary) 90%, transparent)";
-
 export function buildUserDefinedTheme(config: UserDefinedThemeConfig): UIKit {
-    const {buttonsVariant} = config;
+    const {buttonsVariant, showDefaultMessage} = config;
     const {handleSize, resizeHandleStyles} = buildHandleLayout(config);
 
     return {
         highlightColor: HIGHLIGHT_COLOR,
         ...buildBaseKit(config, handleSize, resizeHandleStyles),
         ...UserDefinedUI,
-        Guides: (props) => <Guides {...props} color={GUIDES_COLOR}/>,
-        Button: (props) => <DescshotButton {...props} variant={buttonsVariant}/>,
+        Toast: () => (
+            <>
+                <UserDefinedToast/>
+                {showDefaultMessage && <UserDefinedDefaultMessage/>}
+            </>
+        ),
+        Guides: (props) => <Guides {...props} lineClassName={classNames.guideLine}/>,
+        Button: (props) => <UserDefinedButton {...props} variant={buttonsVariant}/>,
+        ButtonsContainer: (props) => <UserDefinedButtonsContainer {...props} variant={buttonsVariant}/>,
         Handle: (props) => <SharedHandle {...props} color={HANDLE_COLOR}/>,
-        ButtonsContainer: (props) => <DescshotButtonsContainer {...props} variant={buttonsVariant}/>,
-        WaitIndicator: (props) => <MaterialWaitIndicator {...props} color="--color-primary"/>,
-        SizeIndicator: (props) => <SizeIndicator {...props} style={{
-            backgroundColor: "var(--color-foreground)",
-            color: "var(--color-background)",
-            borderRadius: "8px",
-            padding: "4px 6px",
-            minWidth: "90px",
-        }} showLocation={config.sizeIndicator.show_location}/>,
+        SizeIndicator: (props) => (
+            <SizeIndicator {...props} className={classNames.sizeIndicator}
+                           showLocation={config.sizeIndicator.show_location}/>
+        ),
     };
 }

@@ -14,7 +14,7 @@ pub fn css_path(app: &AppHandle, theme: Theme) -> Result<PathBuf, String> {
     Ok(dir.join(format!("{}.css", theme.id())))
 }
 
-fn write_file(path: PathBuf, contents: &str) -> Result<(), String> {
+pub(super) fn write_file(path: PathBuf, contents: &str) -> Result<(), String> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).map_err(|e| e.to_string())?;
     }
