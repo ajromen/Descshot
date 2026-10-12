@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {ChevronDownIcon, ChevronUpIcon, PlusIcon, Trash2Icon} from "lucide-react";
 import {
     Accordion,
@@ -8,48 +8,56 @@ import {
 } from "@/components/animate-ui/components/headless/accordion.tsx";
 import {Switch} from "@/components/ui/motion-switch.tsx";
 import {ComplexLabel} from "@/settings/components/ComplexLabel.tsx";
-import ToggleGroupTheme from "@/components/shadcn-studio/toggle-group/toggle-group-16.tsx";
+import ToggleGroupTheme from "@/settings/components/ToggleGroupTheme.tsx";
 import ModelToggleGroup from "@/settings/components/ModelToggleGroup.tsx";
-import Combobox04 from "@/components/shadcn-studio/combobox/combobox-04.tsx";
 import {BackgroundSettings} from "@/settings/components/BackgroundSettings.tsx";
 import {ButtonSettings} from "@/settings/components/ButtonSettings.tsx";
-import type {ButtonConfig} from "@/../src-tauri/bindings/ButtonConfig";
+import type {ButtonConfig} from "../../src-tauri/bindings/ButtonConfig.ts";
+import {invoke} from "@tauri-apps/api/core";
+import {Config} from "../../src-tauri/bindings/Config.ts";
+import ThemeCombobox from "@/settings/components/ThemeCombobox.tsx";
 
-
-const DEFAULT_BUTTONS: ButtonConfig[] = [
-    {
-        id: "save-button",
-        title: "Save",
-        icon: "Save",
-        action: {type: "save"},
-        close_on_action_completed: true,
-        success_message: "Screenshot saved",
-        fail_message: "Failed to save screenshot",
-    },
-    {
-        id: "copy-button",
-        title: "Copy",
-        icon: "Copy",
-        action: {type: "copy"},
-        close_on_action_completed: true,
-        success_message: "Copied to clipboard",
-        fail_message: "Failed to copy screenshot",
-    },
-];
 
 export function GeneralSettings() {
-    const [buttons, setButtons] = useState<ButtonConfig[]>(DEFAULT_BUTTONS);
+    const [config, setConfig] = useState<Config>();
+
+    useEffect(() => {
+        invoke<Config>("get_config").then(setConfig);
+    }, [])
+
+    function setButtons(updater: (prev: ButtonConfig[]) => ButtonConfig[]) {
+        updateConfig((prev) => prev ? {...prev, buttons: updater(prev.buttons)} : prev);
+    }
+
+
+    async function updateConfig(updater: (prev: Config) => Config) {
+        if (!config) return;
+
+        const next = updater(config);
+
+        setConfig(next);
+
+        try {
+            await invoke("set_config", {newConfig: next});
+        } catch (error) {
+            console.error("Failed to save config:", error);
+        }
+    }
 
     const updateButton = (id: string, updated: ButtonConfig) => {
-        setButtons((prev) => prev.map((b) => (b.id === id ? updated : b)));
+        setButtons((prev) =>
+            prev.map((b) => (b.id === id ? updated : b))
+        );
     };
 
     const moveButton = (index: number, direction: -1 | 1) => {
         setButtons((prev) => {
             const target = index + direction;
             if (target < 0 || target >= prev.length) return prev;
+
             const next = [...prev];
             [next[index], next[target]] = [next[target], next[index]];
+
             return next;
         });
     };
@@ -95,7 +103,12 @@ export function GeneralSettings() {
                         id="single-instance"
                         size="md"
                         aria-label="Enable single instance mode"
+                        checked={config?.single_instance_mode ?? false}
+                        onCheckedChange={(checked) =>
+                            updateConfig((prev) => ({...prev, single_instance_mode: checked,}))
+                        }
                     />
+
                 </div>
 
 
@@ -105,7 +118,12 @@ export function GeneralSettings() {
                         description="Preffered app color mode."
                     />
 
-                    <ToggleGroupTheme/>
+                    <ToggleGroupTheme
+                        value={config?.color_mode.type}
+                        onChange={(mode) =>
+                            updateConfig((prev) => ({...prev, color_mode: {type: mode},}))
+                        }
+                    />
                 </div>
 
                 <div className="flex items-center justify-between gap-4">
@@ -115,7 +133,15 @@ export function GeneralSettings() {
                         tooltip={"Tiny model supports English and Chinese only."}
                     />
 
-                    <ModelToggleGroup/>
+                    <ModelToggleGroup
+                        value={config?.ocr_model ?? "small"}
+                        onChange={(mode) =>
+                            updateConfig((prev) => ({
+                                ...prev,
+                                ocr_model: mode,
+                            }))
+                        }
+                    />
                 </div>
 
                 <div className="flex items-center justify-between gap-4">
@@ -124,7 +150,12 @@ export function GeneralSettings() {
                         description="Selected theme"
                     />
 
-                    <Combobox04/>
+                    <ThemeCombobox
+                        value={config?.theme ?? "material"}
+                        onChange={(theme) =>
+                            updateConfig((prev) => ({...prev, theme}))
+                        }
+                    />
                 </div>
 
 
@@ -163,12 +194,12 @@ export function GeneralSettings() {
 
                 <div className="h-px w-full bg-border"/>
 
-                {buttons.length === 0 ? (
+                {config?.buttons.length === 0 ? (
                     <p className="text-sm text-muted-foreground">No buttons configured.</p>
                 ) : (
                     <Accordion>
                         <div className="flex flex-col gap-1">
-                            {buttons.map((button, index) => (
+                            {config?.buttons.map((button, index) => (
                                 <AccordionItem key={button.id}>
                                     <div
                                         className="border px-2 border-transparent rounded-md bg-background dark:border-input dark:bg-input/30 shadow-sm">
@@ -191,7 +222,7 @@ export function GeneralSettings() {
                                                 <button
                                                     type="button"
                                                     onClick={() => moveButton(index, 1)}
-                                                    disabled={index === buttons.length - 1}
+                                                    disabled={index === config.buttons.length - 1}
                                                     aria-label="Move down"
                                                     title="Move down"
                                                     className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-30"

@@ -1,15 +1,27 @@
-import {useEffect, useState} from 'react'
-import {ToggleGroup, ToggleGroupItem} from '@/components/ui/motion-toggle-group'
+import {useEffect} from 'react'
+import {ToggleGroup, ToggleGroupItem} from '@/components/ui/motion-toggle-group.tsx'
 import {SunMediumIcon, MoonIcon, LaptopMinimalIcon} from "lucide-react"
 import {useColorMode} from "@/setup/providers/ColorModeProvider.tsx";
 
-const ToggleGroupTheme = () => {
+
+interface ToggleGroupThemeProps {
+    onChange?: (mode: "light" | "dark" | "system") => void;
+    value?: "light" | "dark" | "system";
+}
+
+const ToggleGroupTheme = ({onChange, value}: ToggleGroupThemeProps) => {
     const {colorMode, setColorMode} = useColorMode();
-    const [mode, setMode] = useState<'light' | 'dark' | 'system'>(colorMode)
+    const mode = value ?? colorMode;
+
 
     useEffect(() => {
-        setColorMode(mode)
-    }, [mode])
+        setColorMode(mode);
+    }, [mode, setColorMode]);
+
+    const handleChange = (newMode: "light" | "dark" | "system") => {
+        setColorMode(newMode);
+        onChange?.(newMode);
+    };
 
     return (
         <ToggleGroup
@@ -26,7 +38,7 @@ const ToggleGroupTheme = () => {
                     className:
                         '[&_[data-slot=active-toggle-group-item]]:bg-background text-foreground [&_[data-slot=active-toggle-group-item]]:!rounded-full'
                 }}
-                onClick={() => setMode('light')}
+                onClick={() => handleChange("light")}
             >
                 <SunMediumIcon className='text-primary size-4'/>
             </ToggleGroupItem>
@@ -38,7 +50,7 @@ const ToggleGroupTheme = () => {
                     className:
                         '[&_[data-slot=active-toggle-group-item]]:bg-background text-foreground [&_[data-slot=active-toggle-group-item]]:!rounded-full'
                 }}
-                onClick={() => setMode('dark')}
+                onClick={() => handleChange("dark")}
             >
                 <MoonIcon className='text-primary size-4'/>
             </ToggleGroupItem>
@@ -50,7 +62,7 @@ const ToggleGroupTheme = () => {
                     className:
                         '[&_[data-slot=active-toggle-group-item]]:bg-background text-foreground [&_[data-slot=active-toggle-group-item]]:!rounded-full'
                 }}
-                onClick={() => setMode('system')}
+                onClick={() => handleChange("system")}
             >
                 <LaptopMinimalIcon className='text-primary size-4'/>
             </ToggleGroupItem>

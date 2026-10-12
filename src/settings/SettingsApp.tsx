@@ -7,7 +7,7 @@ import {
 } from "@/components/animate-ui/components/animate/tabs.tsx";
 import ColorBends from "../../components/ColorBends.tsx";
 import {useColorMode} from "@/setup/providers/ColorModeProvider.tsx";
-import {GeneralSettings} from "@/settings/components/GeneralSettings.tsx";
+import {GeneralSettings} from "@/settings/GeneralSettings.tsx";
 
 export default function SettingsApp() {
     const theme = useColorMode();

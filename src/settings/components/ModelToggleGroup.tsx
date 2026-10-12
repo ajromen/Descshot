@@ -1,4 +1,3 @@
-import {useState} from "react";
 import {
     LeafIcon, RocketIcon, ScaleIcon,
 } from "lucide-react";
@@ -25,18 +24,22 @@ const models = [
     },
 ];
 
-const ModelToggleGroup = () => {
-    const [model, setModel] = useState<"tiny" | "medium" | "small">("small");
+interface ModelToggleGroupProps {
+    onChange: (mode: "tiny" | "small" | "medium") => void;
+    value: "tiny" | "small" | "medium";
+}
+
+const ModelToggleGroup = ({onChange, value}: ModelToggleGroupProps) => {
 
     return (
         <ToggleGroup
             type="single"
-            // @ts-ignore
-            value={model}
-            onValueChange={(value) => {
-                if (value) {
-                    // @ts-ignore
-                    setModel(value);
+            value={[value]}
+            onValueChange={(newValue) => {
+                const selected = newValue[0];
+
+                if (selected === "tiny" || selected === "small" || selected === "medium") {
+                    onChange(selected);
                 }
             }}
             className="w-fit overflow-hidden rounded-full bg-primary/10 p-0.5"
