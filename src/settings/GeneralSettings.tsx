@@ -16,6 +16,7 @@ import type {ButtonConfig} from "../../src-tauri/bindings/ButtonConfig.ts";
 import {invoke} from "@tauri-apps/api/core";
 import {Config} from "../../src-tauri/bindings/Config.ts";
 import ThemeCombobox from "@/settings/components/ThemeCombobox.tsx";
+import {ScreenshotSavePathSettings} from "@/settings/components/ScreenshotSavePath.tsx";
 
 
 export function GeneralSettings() {
@@ -159,6 +160,15 @@ export function GeneralSettings() {
                 </div>
 
 
+                <ScreenshotSavePathSettings
+                    value={config?.screenshot_save_path ?? ""}
+                    onChange={(path) =>
+                        updateConfig((prev) => ({
+                            ...prev,
+                            screenshot_save_path: path,
+                        }))
+                    }
+                />
                 <div>
                     <h2 className="text-xl font-semibold">
                         App colors
@@ -171,6 +181,8 @@ export function GeneralSettings() {
                 <div className="h-px w-full bg-border"/>
 
                 <BackgroundSettings/>
+
+
 
 
             </section>
