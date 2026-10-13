@@ -16,7 +16,7 @@ function applyThemeCss(css: string) {
 }
 
 export async function loadTheme(): Promise<UIKit> {
-    const config = await invoke<ThemeConfig>("get_theme_config");
+    const config = await invoke<ThemeConfig>("get_current_theme_config");
     applyThemeCss(await invoke<string>("read_theme_css"));
     document.documentElement.dataset.theme = config.type;
     return buildTheme(config);

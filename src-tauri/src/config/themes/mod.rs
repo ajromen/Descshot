@@ -13,13 +13,13 @@ use crate::config::fields::theme::Theme;
 use crate::config::themes::colors_generator::css;
 use crate::config::themes::descshot::DescshotThemeConfig;
 use crate::config::themes::source::Sources;
+use crate::config::themes::user_defined::UserDefinedThemeConfig;
 use fluent::FluentThemeConfig;
 use material::MaterialThemeConfig;
 use serde::{Deserialize, Serialize};
 use std::sync::{OnceLock, RwLock};
 use tauri::AppHandle;
 use ts_rs::TS;
-use crate::config::themes::user_defined::UserDefinedThemeConfig;
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[serde(tag = "type", rename_all = "snake_case")]
@@ -138,7 +138,7 @@ pub fn reload_theme_config(app: AppHandle) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub fn get_theme_config(app: AppHandle) -> Result<ThemeConfig, String> {
+pub fn get_current_theme_config(app: AppHandle) -> Result<ThemeConfig, String> {
     let theme_config = theme_state(&app)?
         .read()
         .map_err(|_| "Failed to lock theme config".to_string())?
@@ -147,8 +147,13 @@ pub fn get_theme_config(app: AppHandle) -> Result<ThemeConfig, String> {
 }
 
 #[tauri::command]
+pub fn get_theme_config(theme: Theme) -> Result<ThemeConfig, String> {
+    load_or_create(theme)
+}
+
+#[tauri::command]
 pub fn read_theme_css(app: AppHandle) -> Result<String, String> {
-    let theme_config = get_theme_config(app.clone())?;
+    let theme_config = get_current_theme_config(app.clone())?;
     let generated = storage::read_css(&app, theme_config.theme())?;
     Ok(format!("{generated}\n{}", theme_config.runtime_css()))
 }
@@ -158,10 +163,6 @@ pub fn get_user_css_path() -> String {
     user_defined::user_css_path().to_string_lossy().into_owned()
 }
 
-#[tauri::command]
-pub fn load_theme_config(theme: Theme) -> Result<ThemeConfig, String> {
-    load_or_create(theme)
-}
 
 #[tauri::command]
 pub fn save_theme_config(theme_config: ThemeConfig) -> Result<(), String> {

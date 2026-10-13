@@ -19,5 +19,4 @@ pub struct BaseThemeConfig {
     pub blur_background: bool,
     pub show_button_titles: bool,
     pub size_indicator: SizeIndicatorSettings,
-
 }

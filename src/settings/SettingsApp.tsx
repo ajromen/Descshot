@@ -8,6 +8,7 @@ import {
 import ColorBends from "../../components/ColorBends.tsx";
 import {useColorMode} from "@/setup/providers/ColorModeProvider.tsx";
 import {GeneralSettings} from "@/settings/GeneralSettings.tsx";
+import {ThemeSettings} from "@/settings/ThemeSettings.tsx";
 
 export default function SettingsApp() {
     const theme = useColorMode();
@@ -59,11 +60,7 @@ export default function SettingsApp() {
                             </TabsContent>
 
                             <TabsContent value="theme">
-                                <div className="flex items-center justify-center p-5">
-                                <span className="text-2xl font-semibold">
-                                    Under construction
-                                </span>
-                                </div>
+                                <ThemeSettings/>
                             </TabsContent>
                         </TabsContents>
                     </Tabs>

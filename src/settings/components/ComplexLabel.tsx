@@ -34,8 +34,6 @@ export function ComplexLabel({label, description, tooltip}: ComplexLabelProps) {
                     </TooltipContent>
                 </Tooltip>)}
 
-
-
             </div>
             {description && (<p className="text-sm  text-muted-foreground"> {description}</p>)}
 
