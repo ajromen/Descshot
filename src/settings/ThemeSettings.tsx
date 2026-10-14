@@ -3,6 +3,9 @@ import {invoke} from "@tauri-apps/api/core";
 import {ThemeConfig} from "../../src-tauri/bindings/ThemeConfig.ts";
 import {Theme} from "../../src-tauri/bindings/Theme.ts";
 import ThemeCombobox from "@/settings/components/ThemeCombobox.tsx";
+import {ComplexLabel} from "@/settings/components/ComplexLabel.tsx";
+import {CircleIcon, SquareIcon} from "lucide-react";
+import {Slider} from "@/components/ui/slider.tsx";
 
 export function ThemeSettings() {
     const [theme, setTheme] = useState<ThemeConfig>();
@@ -13,6 +16,9 @@ export function ThemeSettings() {
         })
     }, [])
 
+    if (!theme) {
+        return <div className="p-5">Loading theme settings...</div>;
+    }
 
     function onThemeChange(theme: Theme) {
         invoke<ThemeConfig>("get_theme_config", {theme}).then((cfg) => {
@@ -29,7 +35,7 @@ export function ThemeSettings() {
         setTheme(next);
 
         try {
-            await invoke("save_theme_config", {next});
+            await invoke("save_theme_config", {themeConfig: next});
         } catch (error) {
             console.error("Failed to save theme config:", error);
         }
@@ -58,7 +64,33 @@ export function ThemeSettings() {
 
                     <div className="h-px w-full bg-border"/>
 
+                    <div className="flex items-center justify-between gap-4">
+                        <ComplexLabel
+                            label={"Border radius: " + theme?.borderRadius}
+                            description="Selecetion and handle radius."
+                        />
+
+                        <div className='flex w-full items-center gap-4'>
+                            <SquareIcon className='text-muted-foreground size-5 shrink-0'/>
+                            <Slider
+                                value={theme?.borderRadius}
+                                onValueChange={(val) =>
+                                    updateTheme((prev) => {
+                                        if (typeof val !== "number") return prev;
+                                        return {...prev, borderRadius: val,}
+                                    })}
+                                max={100}
+                                step={1}
+                                className='flex-1 cursor-pointer'
+                                aria-label='Adjust corner radius'
+                                showValue={true}
+                            />
+                            <CircleIcon className='text-muted-foreground size-5 shrink-0'/>
+                        </div>
+                    </div>
+
                     {theme?.type}
+
                 </section>
             </div>
         </div>
