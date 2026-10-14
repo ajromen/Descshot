@@ -12,7 +12,7 @@ type ColorModeContextType = {
 const ColorModeContext = createContext<ColorModeContextType | undefined>(undefined);
 
 export function ColorModeProvider({children}: { children: React.ReactNode }) {
-    const [colorMode, setColorModeState] = useState<ColorMode>("system");
+    const [colorMode, setColorModeState] = useState<ColorMode>("dark");
     const [resolvedColorMode, setResolvedColorMode] = useState<"light" | "dark">("dark");
 
     useEffect(() => {

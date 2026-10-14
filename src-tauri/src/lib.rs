@@ -6,6 +6,7 @@ mod events;
 mod screenshot;
 mod tray;
 mod window;
+mod webkit_env;
 
 use actions::commands::{copy, custom_command, ocr, save, save_as, web_search};
 use config::commands::{get_config, set_config};
@@ -18,6 +19,8 @@ use window::overlay::{close_overlay, show_overlay};
 use window::setup::{close_setup, show_setup};
 
 pub fn run() {
+    webkit_env::apply();
+
     if tray::is_requested() {
         tray::run();
         return;
