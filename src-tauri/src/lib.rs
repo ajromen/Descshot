@@ -4,34 +4,34 @@ mod config;
 mod core;
 mod events;
 mod screenshot;
+mod tray;
 mod window;
 
 use actions::commands::{copy, custom_command, ocr, save, save_as, web_search};
 use config::commands::{get_config, set_config};
 use config::themes::{
-    get_current_theme_config, get_theme_config, get_user_css_path,
-    read_theme_css, save_theme_config,
+    get_current_theme_config, get_theme_config, get_user_css_path, read_theme_css,
+    save_theme_config,
 };
 use screenshot::get_screenshot_temp_dir;
-use window::overlay::{hide_overlay, show_overlay};
+use window::overlay::{close_overlay, show_overlay};
 use window::setup::{close_setup, show_setup};
 
 pub fn run() {
-    config::init().expect("failed to initialize config");
-
-    let mut builder = tauri::Builder::default().plugin(tauri_plugin_opener::init());
-
-    if config::config().read().unwrap().single_instance_mode {
-        builder = core::handle_single_instance_mode(builder);
+    if tray::is_requested() {
+        tray::run();
+        return;
     }
 
-    core::run_app(builder)
+    config::init().expect("failed to initialize config");
+
+    core::run_app(tauri::Builder::default())
         .invoke_handler(tauri::generate_handler![
             get_config,
             set_config,
             get_screenshot_temp_dir,
             show_overlay,
-            hide_overlay,
+            close_overlay,
             show_setup,
             close_setup,
             copy,

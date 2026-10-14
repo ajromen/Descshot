@@ -15,7 +15,7 @@ export function ComplexLabel({label, description, tooltip}: ComplexLabelProps) {
 
             <div className="flex items-center gap-2">
 
-                <Label htmlFor="single-instance"> {label} </Label>
+                <Label> {label} </Label>
 
                 {tooltip && (<Tooltip>
                     <TooltipTrigger
@@ -33,6 +33,8 @@ export function ComplexLabel({label, description, tooltip}: ComplexLabelProps) {
                         </div>
                     </TooltipContent>
                 </Tooltip>)}
+
+
 
             </div>
             {description && (<p className="text-sm  text-muted-foreground"> {description}</p>)}

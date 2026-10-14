@@ -4,7 +4,6 @@ pub mod macos;
 mod wait_group;
 pub mod windows;
 
-use crate::config::config;
 use crate::descshot_dev;
 use crate::screenshot::wait_group::wait_for_pending_saves;
 use image::{DynamicImage, ImageFormat};
@@ -69,14 +68,6 @@ pub fn capture_screen(app: tauri::AppHandle) -> Result<(), String> {
     app.emit("screenshot-updated", ())
         .expect("Error sending screenshot-updated message");
     Ok(())
-}
-
-pub fn hide_or_close_overlay(app: tauri::AppHandle) {
-    if config().read().unwrap().single_instance_mode {
-        hide_overlay(app)
-    } else {
-        close_overlay(app)
-    }
 }
 
 pub fn hide_overlay(app: tauri::AppHandle) {

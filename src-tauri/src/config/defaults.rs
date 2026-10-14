@@ -138,7 +138,6 @@ pub(crate) fn default_config() -> Config {
         screenshot_save_path: default_screenshot_save_path(platform)
             .into_string()
             .unwrap(),
-        single_instance_mode: false,
         ocr_model: OcrModel::Small,
         send_notifications: true,
     }

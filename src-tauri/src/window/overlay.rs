@@ -34,8 +34,8 @@ pub fn show_overlay(app: tauri::AppHandle) {
 
 
 #[tauri::command]
-pub fn hide_overlay(app: tauri::AppHandle) {
-    screenshot::hide_or_close_overlay(app);
+pub fn close_overlay(app: tauri::AppHandle) {
+    screenshot::close_overlay(app);
 }
 
 /// Creates but doesn't show the overlay window

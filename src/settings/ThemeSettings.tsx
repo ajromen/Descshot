@@ -83,7 +83,7 @@ export function ThemeSettings() {
                                 step={1}
                                 className='flex-1 cursor-pointer'
                                 aria-label='Adjust corner radius'
-                                showValue={true}
+                                // showValue={true}
                             />
                             <CircleIcon className='text-muted-foreground size-5 shrink-0'/>
                         </div>

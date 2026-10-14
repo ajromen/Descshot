@@ -96,7 +96,7 @@ export default function App() {
         boundsStore.setPosition(0, 0);
         useActionsStore.getState().setOcrResults([]);
         setAppHidden(true);
-        invoke("hide_overlay");
+        invoke("close_overlay");
     }
 
     return (<div>

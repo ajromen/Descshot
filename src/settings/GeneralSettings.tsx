@@ -6,7 +6,6 @@ import {
     AccordionItem,
     AccordionPanel,
 } from "@/components/animate-ui/components/headless/accordion.tsx";
-import {Switch} from "@/components/ui/motion-switch.tsx";
 import {ComplexLabel} from "@/settings/components/ComplexLabel.tsx";
 import ToggleGroupTheme from "@/settings/components/ToggleGroupTheme.tsx";
 import ModelToggleGroup from "@/settings/components/ModelToggleGroup.tsx";
@@ -91,26 +90,6 @@ export function GeneralSettings() {
                 </div>
 
                 <div className="h-px w-full bg-border"/>
-
-
-                <div className="flex items-center justify-between gap-4">
-                    <ComplexLabel
-                        label="Enable single instance mode"
-                        tooltip="Faster performance, but uses more RAM."
-                        description="Prevent multiple instances of Descshot from running. "
-                    />
-
-                    <Switch
-                        id="single-instance"
-                        size="md"
-                        aria-label="Enable single instance mode"
-                        checked={config?.single_instance_mode ?? false}
-                        onCheckedChange={(checked) =>
-                            updateConfig((prev) => ({...prev, single_instance_mode: checked,}))
-                        }
-                    />
-
-                </div>
 
 
                 <div className="flex items-center justify-between gap-4">

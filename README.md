@@ -5,7 +5,7 @@ Cross-platform configurable Screenshot, OCR, WebSearch utility.
 ## CLI commands
 
 * `descshot --set-wallpaper [path]` - changes the app colors based on the given wallpaper
-* `descshot --reload` - reloads config if app is in single instance mode
+* `descshot --settings` - opens the settings window
 
 ## Hyprland layer rule
 

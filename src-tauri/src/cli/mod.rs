@@ -1,6 +1,6 @@
 use crate::cli::cli_commands::CliCommands;
 use crate::cli::cli_commands::CliCommands::{
-    ChangeAccent, ChangeWallpaper, ReloadApp, ReloadSilent, RunSettings,
+    ChangeAccent, ChangeWallpaper, RunSettings,
 };
 use std::vec::IntoIter;
 
@@ -15,8 +15,6 @@ Usage:
 Options:
     --set-wallpaper <PATH>    Set the wallpaper
     --set-accent <COLOR>      Set the accent color
-    --reload                  Reload the application
-    --reload-silent           Reload without showing the overlay
     --settings                Open settings
     -h, --help                Show this help message
 ";
@@ -39,13 +37,11 @@ pub fn parse_args(mut args: IntoIter<String>) -> Vec<CliCommands> {
             "--set-accent" => {
                 let accent = args
                     .next()
-                    .ok_or_else(|| "--set-accent requires a path".to_string());
+                    .ok_or_else(|| "--set-accent requires a color".to_string());
                 commands.push(ChangeAccent {
                     accent: accent.unwrap(),
                 });
             }
-            "--reload" => commands.push(ReloadApp),
-            "--reload-silent" => commands.push(ReloadSilent),
             "--settings" => commands.push(RunSettings),
             "--help" | "-h" => {
                 println!("{}", HELP_MESSAGE);

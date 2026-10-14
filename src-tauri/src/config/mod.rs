@@ -24,7 +24,6 @@ pub struct Config {
     pub wallpaper_changed: bool,
     pub platform: Platform,
     pub onboarding_complete: bool,
-    pub single_instance_mode: bool,
     pub send_notifications: bool,
     pub screenshot_save_path: String,
     pub ocr_model: OcrModel,
@@ -102,12 +101,6 @@ pub fn init() -> Result<bool, std::io::Error> {
         .expect("Config already initialized");
 
     Ok(onboarding_complete)
-}
-
-pub fn reload() -> Result<(), std::io::Error> {
-    let new_config = Config::load_or_init()?;
-    *config().write().unwrap() = new_config;
-    Ok(())
 }
 
 pub fn config() -> &'static RwLock<Config> {

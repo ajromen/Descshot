@@ -5,4 +5,4 @@ import type { OcrModel } from "./OcrModel";
 import type { Platform } from "./Platform";
 import type { Theme } from "./Theme";
 
-export type Config = { accent_color: string, wallpaper_path: string, wallpaper_changed: boolean, platform: Platform, onboarding_complete: boolean, single_instance_mode: boolean, send_notifications: boolean, screenshot_save_path: string, ocr_model: OcrModel, color_mode: ColorMode, theme: Theme, buttons: Array<ButtonConfig>, };
+export type Config = { accent_color: string, wallpaper_path: string, wallpaper_changed: boolean, platform: Platform, onboarding_complete: boolean, send_notifications: boolean, screenshot_save_path: string, ocr_model: OcrModel, color_mode: ColorMode, theme: Theme, buttons: Array<ButtonConfig>, };
