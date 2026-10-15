@@ -5,14 +5,14 @@ mod core;
 mod events;
 mod screenshot;
 mod tray;
-mod window;
 mod webkit_env;
+mod window;
 
 use actions::commands::{copy, custom_command, ocr, save, save_as, web_search};
 use config::commands::{get_config, set_config};
 use config::themes::{
     get_current_theme_config, get_theme_config, get_user_css_path, read_theme_css,
-    save_theme_config,
+    restore_theme_defaults, save_theme_config,
 };
 use screenshot::get_screenshot_temp_dir;
 use window::overlay::{close_overlay, show_overlay};
@@ -45,6 +45,7 @@ pub fn run() {
             web_search,
             get_theme_config,
             get_current_theme_config,
+            restore_theme_defaults,
             save_theme_config,
             read_theme_css,
             get_user_css_path,

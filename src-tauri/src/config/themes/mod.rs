@@ -165,6 +165,13 @@ pub fn get_user_css_path() -> String {
 
 
 #[tauri::command]
+pub fn restore_theme_defaults(theme: Theme) -> Result<ThemeConfig, String> {
+    let config = ThemeConfig::default_for(theme);
+    save_theme_config(config.clone())?;
+    Ok(config)
+}
+
+#[tauri::command]
 pub fn save_theme_config(theme_config: ThemeConfig) -> Result<(), String> {
     storage::save(&theme_config)
 }
