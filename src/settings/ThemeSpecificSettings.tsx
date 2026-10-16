@@ -9,6 +9,7 @@ import {
 } from "@/settings/themeVariantOptions.tsx";
 import {ThemeConfig} from "../../src-tauri/bindings/ThemeConfig.ts";
 import {ReactNode} from "react";
+import {invoke} from "@tauri-apps/api/core";
 
 type ThemeOf<T extends ThemeConfig["type"]> = Extract<ThemeConfig, { type: T }>;
 
@@ -28,15 +29,19 @@ function Row({label, description, children}: {
 interface FieldsProps<T extends ThemeConfig["type"]> {
     theme: ThemeOf<T>;
     onChange: (next: ThemeOf<T>) => void;
+    setWallpaperChanged?: (changed: boolean) => void;
 }
 
-function MaterialFields({theme, onChange}: FieldsProps<"material">) {
+function MaterialFields({theme, onChange, setWallpaperChanged}: FieldsProps<"material">) {
     return <>
         <Row label="Variant" description="Overall Material style.">
             <IconCombobox
                 value={theme.variant}
                 options={materialVariantOptions}
-                onChange={(variant) => onChange({...theme, variant})}
+                onChange={(variant) => {
+                    onChange({...theme, variant})
+                    setWallpaperChanged!(true);
+                }}
                 placeholder="Select a variant"
             />
         </Row>
@@ -57,7 +62,9 @@ function FluentFields({theme, onChange}: FieldsProps<"fluent">) {
             <IconCombobox
                 value={theme.buttonsVariant}
                 options={fluentButtonsVariantOptions}
-                onChange={(buttonsVariant) => onChange({...theme, buttonsVariant})}
+                onChange={(buttonsVariant) => {
+                    onChange({...theme, buttonsVariant})
+                }}
                 placeholder="Select a buttons variant"
             />
         </Row>
@@ -102,9 +109,13 @@ interface ThemeSpecificSettingsProps {
 }
 
 export function ThemeSpecificSettings({theme, onChange}: ThemeSpecificSettingsProps) {
-    return <>
+    function setWallpaperChanged(changed: boolean) {
+        invoke("set_wallpaper_changed", {changed});
+    }
 
-        {theme.type === "material" && <MaterialFields theme={theme} onChange={onChange}/>}
+    return <>
+        {theme.type === "material" &&
+            <MaterialFields theme={theme} onChange={onChange} setWallpaperChanged={setWallpaperChanged}/>}
         {theme.type === "fluent" && <FluentFields theme={theme} onChange={onChange}/>}
         {theme.type === "descshot" && <DescshotFields theme={theme} onChange={onChange}/>}
         {theme.type === "user_defined" && <UserDefinedFields theme={theme} onChange={onChange}/>}

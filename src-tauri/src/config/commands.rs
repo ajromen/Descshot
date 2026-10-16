@@ -13,3 +13,10 @@ pub fn set_config(new_config: Config) -> Result<(), String> {
     *guard = new_config;
     Ok(())
 }
+
+#[tauri::command]
+pub fn set_wallpaper_changed(changed: bool) -> Result<(), String> {
+    let mut config = Config::load_or_init().map_err(|e| e.to_string())?;
+    config.wallpaper_changed = changed;
+    set_config(config)
+}

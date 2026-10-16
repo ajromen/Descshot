@@ -1,5 +1,5 @@
 [package]
-name = "Descshot"
+name = "descshot"
 version = "0.1.0"
 description = "Cross platform Screenshot, WebSearch, OCR utility"
 authors = ["ajromen"]

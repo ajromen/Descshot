@@ -3,47 +3,6 @@
 version = 4
 
 [[package]]
-name = "Descshot"
-version = "0.1.0"
-dependencies = [
- "ashpd 0.13.13",
- "cc",
- "chrono",
- "clipboard-win",
- "dark-light",
- "glib",
- "gtk",
- "gtk-layer-shell",
- "image",
- "libblur",
- "libwayshot",
- "material-colors",
- "mimalloc",
- "notify-rust",
- "objc2-app-kit",
- "objc2-foundation",
- "ocr-rs",
- "opener",
- "pollster 1.0.1",
- "raw-window-handle",
- "serde",
- "serde_json",
- "tao",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-notification",
- "tauri-plugin-opener",
- "tray-icon 0.26.1",
- "ts-rs",
- "webkit2gtk",
- "which 8.0.6",
- "windows 0.62.2",
- "wl-clipboard-rs",
- "x11rb",
-]
-
-[[package]]
 name = "ab_glyph"
 version = "0.2.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1063,6 +1022,47 @@ dependencies = [
  "quote",
  "rustc_version",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "descshot"
+version = "0.1.0"
+dependencies = [
+ "ashpd 0.13.13",
+ "cc",
+ "chrono",
+ "clipboard-win",
+ "dark-light",
+ "glib",
+ "gtk",
+ "gtk-layer-shell",
+ "image",
+ "libblur",
+ "libwayshot",
+ "material-colors",
+ "mimalloc",
+ "notify-rust",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "ocr-rs",
+ "opener",
+ "pollster 1.0.1",
+ "raw-window-handle",
+ "serde",
+ "serde_json",
+ "tao",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-notification",
+ "tauri-plugin-opener",
+ "tray-icon 0.26.1",
+ "ts-rs",
+ "webkit2gtk",
+ "which 8.0.6",
+ "windows 0.62.2",
+ "wl-clipboard-rs",
+ "x11rb",
 ]
 
 [[package]]

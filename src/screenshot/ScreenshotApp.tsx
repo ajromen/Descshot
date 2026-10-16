@@ -157,9 +157,11 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
                     Back to screenshot
                 </button>
 
-                <h1 className="mt-6 text-2xl font-semibold">
-                    Second screen
-                </h1>
+                <iframe
+                src="https://www.google.com"
+                title="Google"
+                className="h-full w-full border-0"
+                />
             </section>
         </div>
     );

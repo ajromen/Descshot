@@ -9,7 +9,7 @@ mod webkit_env;
 mod window;
 
 use actions::commands::{copy, custom_command, ocr, save, save_as, web_search};
-use config::commands::{get_config, set_config};
+use config::commands::{get_config, set_config, set_wallpaper_changed};
 use config::themes::{
     get_current_theme_config, get_theme_config, get_user_css_path, read_theme_css,
     restore_theme_defaults, save_theme_config,
@@ -32,6 +32,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             get_config,
             set_config,
+            set_wallpaper_changed,
             get_screenshot_temp_dir,
             show_overlay,
             close_overlay,
