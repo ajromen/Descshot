@@ -92,7 +92,6 @@ export function ThemeSettings() {
 
                                 <AccordionPanel>
                                     <div className="flex flex-col gap-4">
-                                        <div className="h-px w-full bg-border"/>
 
                                         <BorderRadiusSlider
                                             value={theme.borderRadius}
@@ -186,7 +185,6 @@ export function ThemeSettings() {
 
                                 <AccordionPanel>
                                     <div className="flex flex-col gap-4">
-                                        <div className="h-px w-full bg-border"/>
 
                                         <ComplexSlider
                                             label="Handle width"
@@ -198,9 +196,7 @@ export function ThemeSettings() {
                                                     handleWidth: val,
                                                 }))
                                             }
-                                            min={0}
-                                            max={30}
-                                            step={1}
+                                            min={0} max={30} step={1}
                                         />
 
                                         <div className="flex items-center justify-between gap-4">
@@ -213,8 +209,7 @@ export function ThemeSettings() {
                                                 value={theme.handleType}
                                                 onChange={(handleType) =>
                                                     updateTheme((prev) => ({
-                                                        ...prev,
-                                                        handleType,
+                                                        ...prev, handleType,
                                                     }))
                                                 }
                                             />
@@ -284,7 +279,6 @@ export function ThemeSettings() {
 
                                 <AccordionPanel>
                                     <div className="flex flex-col gap-4">
-                                        <div className="h-px w-full bg-border"/>
 
                                         <ComplexCheckbox
                                             id="size-indicator"
@@ -359,7 +353,6 @@ export function ThemeSettings() {
 
                                 <AccordionPanel>
                                     <div className="flex flex-col gap-4">
-                                        <div className="h-px w-full bg-border"/>
 
                                         <ThemeSpecificSettings
                                             theme={theme}

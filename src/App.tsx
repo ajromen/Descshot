@@ -99,7 +99,7 @@ export default function App() {
         invoke("close_overlay");
     }
 
-    return (<div>
+    return (<div className="overflow-y-scroll">
         <NotificationListener/>
         <ColorModeProvider>
             <ScreenshotApp onComplete={restartVariablesAndHide}/>
