@@ -12,3 +12,4 @@ export const webSearchAction: ActionHandler<{ type: "web_search", search_engine:
             height: ctx.height,
         });
     };
+

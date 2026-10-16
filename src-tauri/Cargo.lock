@@ -1029,6 +1029,7 @@ name = "descshot"
 version = "0.1.0"
 dependencies = [
  "ashpd 0.13.13",
+ "base64 0.22.1",
  "cc",
  "chrono",
  "clipboard-win",

@@ -36,6 +36,9 @@ interface ResizableBoundsStore {
     activeHandle: ResizeHandle | null;
     setActiveHandle: (handle: ResizeHandle | null) => void;
     moveBy: (dx: number, dy: number) => void;
+    webSearchTitle: string;
+    setWebSearchTitle: (title: string) => void;
+
 }
 
 export const useResizableBounds = create<ResizableBoundsStore>((set) => ({
@@ -55,4 +58,6 @@ export const useResizableBounds = create<ResizableBoundsStore>((set) => ({
         x: Math.min(Math.max(s.x + dx, 0), window.innerWidth - s.width),
         y: Math.min(Math.max(s.y + dy, 0), window.innerHeight - s.height),
     })),
+    webSearchTitle: "",
+    setWebSearchTitle: (webSearchTitle) => set({webSearchTitle}),
 }));

@@ -43,6 +43,10 @@ export interface InnerContainerProps {
     handleType: HandleType;
 }
 
+export interface WebSearchTopBarProps {
+    onExit: () => void;
+}
+
 export interface UIKit {
     highlightColor: string;
     handleSettings: HandleSettings;
@@ -62,4 +66,5 @@ export interface UIKit {
     InnerContainer: React.FC<InnerContainerProps>;
     Magnifier: React.FC;
     SizeIndicator: React.FC<SizeIndicatorProps>;
+    WebSearchTopBar: React.FC<WebSearchTopBarProps>;
 }

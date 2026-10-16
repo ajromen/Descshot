@@ -12,6 +12,7 @@ import "./MaterialUI.css"
 import {SharedHandle} from "@/screenshot/themes/shared/components/handles/SharedHandle.tsx";
 import {buildHandleLayout} from "@/screenshot/themes/shared/components/handles/layout.tsx";
 import {SizeIndicator} from "@/screenshot/themes/shared/components/SizeIndicator.tsx";
+import {MaterialWebSearchTopBar} from "@/screenshot/themes/MaterialUI/components/MaterialWebSearchTopBar.tsx";
 
 const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--md-sys-color-primary), transparent 50%)";
 const GUIDES_COLOR = "color-mix(in srgb, var(--md-sys-color-secondary) 20%, transparent)";
@@ -23,6 +24,7 @@ const MaterialUI = {
     InnerContainer: MaterialInnerContainer,
     WaitIndicator: MaterialWaitIndicator,
     Magnifier: MaterialMagnifier,
+    WebSearchTopBar: MaterialWebSearchTopBar,
 };
 
 

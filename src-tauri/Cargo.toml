@@ -21,7 +21,7 @@ force_settings = []
 force_setup = []
 
 [dependencies]
-tauri = { version = "2", features = ["macos-private-api", "protocol-asset", "image-png"] }
+tauri = { version = "2", features = ["macos-private-api", "protocol-asset", "image-png", "unstable"] }
 tauri-plugin-opener = "2"
 tray-icon = { version = "0.26.1", default-features = false, features = ["ksni"] }
 tao = "0.37"
@@ -41,6 +41,7 @@ tauri-plugin-dialog = { version = "2.5.0", default-features = false, features = 
 tauri-plugin-notification = "2.5.1 "
 notify-rust = "4.18.1"
 opener = "0.9.0"
+base64 = "0.22.1"
 
 
 [target.'cfg(target_os = "linux")'.dependencies]

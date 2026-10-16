@@ -9,20 +9,33 @@ import {executeAction} from "@/screenshot/actions";
 import {Action} from "../../src-tauri/bindings/Action.ts";
 import {OcrResultsOverlay} from "@/screenshot/components/OcrResultsOverlay/OcrResultsOverlay.tsx";
 import {ButtonConfig} from "../../src-tauri/bindings/ButtonConfig.ts";
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
+import {invoke} from "@tauri-apps/api/core";
 import {useActionsStore} from "@/screenshot/stores/ActionsStore.ts";
 import {useShallow} from "zustand/react/shallow";
 import {useNudgeSelection} from "@/screenshot/useNudgeSelection.ts";
+import {searchEngineTitles, searchEngineUrls} from "@/screenshot/searchEngineUrls.ts";
 
 interface ScreenshotAppProps {
     onComplete: () => void;
 }
 
 export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
-    const [showSecondScreen, setShowSecondScreen] = useState(false);
+    const lensSlotRef = useRef<HTMLDivElement>(null);
+    const pendingUrlRef = useRef<string | null>(null);
+
     const UI = useTheme();
-    useNudgeSelection()
-    const {x, y, width, height, showMenu} = useResizableBounds();
+    useNudgeSelection();
+
+    const {
+        x,
+        y,
+        width,
+        height,
+        setWebSearchTitle,
+        showMenu,
+    } = useResizableBounds();
+    const [showSecondScreen, setShowSecondScreen] = useState(false)
 
     const {waitingForAction, setWaitingForAction} = useActionsStore(
         useShallow(state => ({
@@ -31,13 +44,25 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
         }))
     );
 
-    useEffect(() => subscribeToast((toast) => {
-        if (toast) setWaitingForAction(false);
-    }), [setWaitingForAction]);
-
+    useEffect(
+        () => subscribeToast((toast) => {
+            if (toast) {
+                setWaitingForAction(false);
+            }
+        }),
+        [setWaitingForAction]
+    );
 
     async function runAction(action: Action, button: ButtonConfig) {
         setWaitingForAction(true);
+
+        if (action.type === "web_search") {
+            setWebSearchTitle(searchEngineTitles[action.search_engine])
+            pendingUrlRef.current = searchEngineUrls[action.search_engine];
+            setShowSecondScreen(true);
+            return;
+        }
+
         const actionPromise = executeAction(action, {
             id: button.id,
             imagePath: settings?.screenshot_tmp_location ?? "",
@@ -53,6 +78,39 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
         } else {
             void actionPromise;
         }
+    }
+
+    async function openWebsite(url: string) {
+        const rect = lensSlotRef.current?.getBoundingClientRect();
+
+        if (!rect || rect.width <= 0 || rect.height <= 0) {
+            console.error("Cannot open web overlay: invalid web search area.");
+            return;
+        }
+
+        await invoke("web_overlay_create", {
+            url,
+            x: Math.round(rect.x),
+            y: Math.round(rect.y),
+            width: Math.round(rect.width),
+            height: Math.round(rect.height),
+        });
+
+        const imagePath = settings?.screenshot_tmp_location ?? "";
+
+        if (imagePath) {
+            await invoke("web_overlay_upload_screenshot", {
+                imagePath,
+            }).catch(console.error);
+        }
+    }
+
+    function backToScreenshot() {
+        pendingUrlRef.current = null;
+
+        void invoke("web_overlay_hide").catch(console.error);
+        setShowSecondScreen(false);
+        setWaitingForAction(false);
     }
 
     useEffect(() => {
@@ -79,7 +137,6 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
         };
     }, [x, y, width, height]);
 
-
     return (
         <div className="absolute inset-0 overflow-hidden">
             {/* Screenshot screen */}
@@ -96,8 +153,9 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
                         showBlurred={UI.showBlurred}
                     />
 
-                    <UI.Guides showGuides={UI.showGuides} />
-                    <OcrResultsOverlay color={UI.highlightColor} />
+                    <UI.Guides showGuides={UI.showGuides}/>
+
+                    <OcrResultsOverlay color={UI.highlightColor}/>
 
                     <ResizableSelection
                         Handle={UI.Handle}
@@ -128,42 +186,44 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
                 </SelectionCreator>
 
                 {UI.showSizeIndicator && (
-                    <UI.SizeIndicator position={UI.sizeIndicatorPosition} />
+                    <UI.SizeIndicator position={UI.sizeIndicatorPosition}/>
                 )}
-                <UI.Magnifier />
-                <UI.Toast />
-                <UI.WaitIndicator waiting={waitingForAction} />
 
-                <button
-                    className="absolute bottom-6 right-6 z-[100] rounded-full bg-primary px-4 py-2 text-primary-foreground"
-                    onClick={() => setShowSecondScreen(true)}
-                >
-                    Go to next screen
-                </button>
+                <UI.Magnifier/>
+                <UI.Toast/>
+                <UI.WaitIndicator waiting={waitingForAction}/>
             </section>
 
-            {/* Second screen */}
+            {/* Web search screen */}
             <section
-                className="absolute left-0 h-screen w-screen bg-background p-8 text-foreground"
+                className="absolute left-0 flex h-screen w-screen flex-col bg-background text-foreground"
                 style={{
                     top: showSecondScreen ? "0" : "100%",
                     transition: "top 450ms cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
-            >
-                <button
-                    className="rounded-full bg-primary px-4 py-2 text-primary-foreground"
-                    onClick={() => setShowSecondScreen(false)}
-                >
-                    Back to screenshot
-                </button>
+                onTransitionEnd={(e) => {
+                    if (
+                        !showSecondScreen ||
+                        e.target !== e.currentTarget ||
+                        e.propertyName !== "top"
+                    ) {
+                        return;
+                    }
 
-                <iframe
-                src="https://www.google.com"
-                title="Google"
-                className="h-full w-full border-0"
-                />
+                    const url = pendingUrlRef.current;
+
+                    if (!url) {
+                        return;
+                    }
+
+                    pendingUrlRef.current = null;
+                    void openWebsite(url).catch(console.error);
+                }}
+            >
+                <UI.WebSearchTopBar onExit={backToScreenshot}/>
+
+                <div ref={lensSlotRef} className="min-h-0 flex-1"/>
             </section>
         </div>
     );
-
 }

@@ -7,6 +7,7 @@ mod screenshot;
 mod tray;
 mod webkit_env;
 mod window;
+mod web_overlay;
 
 use actions::commands::{copy, custom_command, ocr, save, save_as, web_search};
 use config::commands::{get_config, set_config, set_wallpaper_changed};
@@ -15,8 +16,10 @@ use config::themes::{
     restore_theme_defaults, save_theme_config,
 };
 use screenshot::get_screenshot_temp_dir;
+use tauri::AppHandle;
 use window::overlay::{close_overlay, show_overlay};
 use window::setup::{close_setup, show_setup};
+use crate::web_overlay::commands::{web_overlay_close, web_overlay_create, web_overlay_go_back, web_overlay_go_forward, web_overlay_hide, web_overlay_open_in_browser, web_overlay_show, web_overlay_to_normal_window, web_overlay_upload_screenshot};
 
 pub fn run() {
     webkit_env::apply();
@@ -50,6 +53,15 @@ pub fn run() {
             save_theme_config,
             read_theme_css,
             get_user_css_path,
+            web_overlay_create,
+            web_overlay_show,
+            web_overlay_hide,
+            web_overlay_close,
+            web_overlay_to_normal_window,
+            web_overlay_upload_screenshot,
+            web_overlay_go_back,
+            web_overlay_go_forward,
+            web_overlay_open_in_browser
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -1,5 +1,3 @@
-// Suggested location: src/settings/components/ButtonSettings.tsx
-
 import {Input} from "@/components/ui/input";
 import {Label} from "@/components/ui/label";
 import {Switch} from "@/components/ui/motion-switch";
@@ -12,11 +10,18 @@ import {
 } from "@/components/ui/select";
 import {ComplexLabel} from "@/settings/components/ComplexLabel.tsx";
 import {IconPicker} from "@/settings/components/IconPicker.tsx";
+import {IconCombobox} from "@/settings/components/IconCombobox.tsx";
 
-import type {ButtonConfig} from "@/../src-tauri/bindings/ButtonConfig"
-import type {Action} from "@/../src-tauri/bindings//Action";
-import {SearchEngine} from "../../../src-tauri/bindings/SearchEngine.ts";
+import type {ButtonConfig} from "@/../src-tauri/bindings/ButtonConfig";
+import type {Action} from "@/../src-tauri/bindings/Action";
+import type {SearchEngine} from "../../../src-tauri/bindings/SearchEngine.ts";
 
+import {
+    ScanText,
+    Globe,
+    Image,
+     ScanSearch, SearchCode, Images, Camera, Palette,
+} from "lucide-react";
 
 type ActionType = Action["type"];
 
@@ -29,17 +34,28 @@ const ACTION_TYPE_OPTIONS: { value: ActionType; label: string }[] = [
     {value: "custom_command", label: "Custom command"},
 ];
 
-const SEARCH_ENGINE_OPTIONS: { value: SearchEngine; label: string }[] = [
-    {value: "google_lens", label: "GoogleLens"},
-    {value: "bing_images", label: "BingImages"},
-    {value: "yandex_images", label: "YandexImages"},
-    {value: "lenso_a_i", label: "LensoAI"},
-];
+const SEARCH_ENGINE_OPTIONS = [
+    {value: "google_lens", label: "Google Lens", icon: <ScanSearch />},
+    {value: "bing_images", label: "Bing Images", icon: <Image />},
+    {value: "yandex_images", label: "Yandex Images", icon: <Globe />},
+    {value: "lenso_a_i", label: "Lenso AI", icon: <ScanText />},
+    {value: "baidu_image_search", label: "Baidu Image Search", icon: <SearchCode />},
+    {value: "getty_images", label: "Getty Images", icon: <Images />},
+    {value: "i_stock", label: "iStock", icon: <Camera />},
+    {value: "adobe_stock", label: "Adobe Stock", icon: <Palette />},
+] satisfies {
+    value: SearchEngine;
+    label: string;
+    icon: React.ReactNode;
+}[];
 
 function defaultActionFor(type: ActionType): Action {
     switch (type) {
         case "web_search":
-            return {type: "web_search", search_engine: SEARCH_ENGINE_OPTIONS[0].value};
+            return {
+                type: "web_search",
+                search_engine: SEARCH_ENGINE_OPTIONS[0].value,
+            };
         case "custom_command":
             return {type: "custom_command", command: ""};
         default:
@@ -53,7 +69,8 @@ interface ButtonSettingsProps {
 }
 
 export function ButtonSettings({config, onChange}: ButtonSettingsProps) {
-    const patch = (fields: Partial<ButtonConfig>) => onChange({...config, ...fields});
+    const patch = (fields: Partial<ButtonConfig>) =>
+        onChange({...config, ...fields});
 
     return (
         <div className="flex flex-col gap-4 p-3">
@@ -67,8 +84,14 @@ export function ButtonSettings({config, onChange}: ButtonSettingsProps) {
             </div>
 
             <div className="flex items-center justify-between gap-4">
-                <ComplexLabel label="Icon" description="Icon shown on the button."/>
-                <IconPicker value={config.icon} onChange={(icon) => patch({icon})}/>
+                <ComplexLabel
+                    label="Icon"
+                    description="Icon shown on the button."
+                />
+                <IconPicker
+                    value={config.icon}
+                    onChange={(icon) => patch({icon})}
+                />
             </div>
 
             <div className="flex items-center justify-between gap-4">
@@ -78,20 +101,27 @@ export function ButtonSettings({config, onChange}: ButtonSettingsProps) {
                 />
                 <Select
                     value={config.action.type}
-                    onValueChange={(value) => patch({action: defaultActionFor(value as ActionType)})}
+                    onValueChange={(value) =>
+                        patch({action: defaultActionFor(value as ActionType)})
+                    }
                 >
                     <SelectTrigger className="w-44">
                         <SelectValue/>
                     </SelectTrigger>
                     <SelectContent>
                         {ACTION_TYPE_OPTIONS.map(({value, label}) => (
-                            <SelectItem key={value} value={value}>{label}</SelectItem>
+                            <SelectItem key={value} value={value}>
+                                {label}
+                            </SelectItem>
                         ))}
                     </SelectContent>
                 </Select>
             </div>
 
-            <ActionFields action={config.action} onChange={(action) => patch({action})}/>
+            <ActionFields
+                action={config.action}
+                onChange={(action) => patch({action})}
+            />
 
             <div className="flex items-center justify-between gap-4">
                 <ComplexLabel
@@ -102,17 +132,23 @@ export function ButtonSettings({config, onChange}: ButtonSettingsProps) {
                     id={`${config.id}-close`}
                     size="md"
                     checked={config.close_on_action_completed}
-                    onCheckedChange={(checked: boolean) => patch({close_on_action_completed: checked})}
+                    onCheckedChange={(checked: boolean) =>
+                        patch({close_on_action_completed: checked})
+                    }
                     aria-label="Close on completion"
                 />
             </div>
 
             <div className="flex flex-col gap-1.5">
-                <Label htmlFor={`${config.id}-success`}>Success message</Label>
+                <Label htmlFor={`${config.id}-success`}>
+                    Success message
+                </Label>
                 <Input
                     id={`${config.id}-success`}
                     value={config.success_message}
-                    onChange={(e) => patch({success_message: e.target.value})}
+                    onChange={(e) =>
+                        patch({success_message: e.target.value})
+                    }
                 />
             </div>
 
@@ -121,7 +157,9 @@ export function ButtonSettings({config, onChange}: ButtonSettingsProps) {
                 <Input
                     id={`${config.id}-fail`}
                     value={config.fail_message}
-                    onChange={(e) => patch({fail_message: e.target.value})}
+                    onChange={(e) =>
+                        patch({fail_message: e.target.value})
+                    }
                 />
             </div>
         </div>
@@ -143,21 +181,20 @@ function ActionFields({
                         label="Search engine"
                         description="Engine used for the web search."
                     />
-                    <Select
-                        value={action.search_engine}
-                        onValueChange={(value) =>
-                            onChange({type: "web_search", search_engine: value as SearchEngine})
-                        }
-                    >
-                        <SelectTrigger className="w-40">
-                            <SelectValue/>
-                        </SelectTrigger>
-                        <SelectContent>
-                            {SEARCH_ENGINE_OPTIONS.map(({value, label}) => (
-                                <SelectItem key={value} value={value}>{label}</SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
+                    <div className="w-48">
+                        <IconCombobox<SearchEngine>
+                            value={action.search_engine}
+                            options={SEARCH_ENGINE_OPTIONS}
+                            onChange={(search_engine) =>
+                                onChange({
+                                    type: "web_search",
+                                    search_engine,
+                                })
+                            }
+                            placeholder="Search engines..."
+                            emptyText="No search engine found."
+                        />
+                    </div>
                 </div>
             );
 
@@ -169,7 +206,12 @@ function ActionFields({
                         id="custom-command"
                         placeholder="e.g. notify-send 'Screenshot saved'"
                         value={action.command}
-                        onChange={(e) => onChange({type: "custom_command", command: e.target.value})}
+                        onChange={(e) =>
+                            onChange({
+                                type: "custom_command",
+                                command: e.target.value,
+                            })
+                        }
                     />
                 </div>
             );

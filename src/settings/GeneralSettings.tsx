@@ -16,6 +16,7 @@ import {invoke} from "@tauri-apps/api/core";
 import {Config} from "../../src-tauri/bindings/Config.ts";
 import ThemeCombobox from "@/settings/components/ThemeCombobox.tsx";
 import {ScreenshotSavePathSettings} from "@/settings/components/ScreenshotSavePath.tsx";
+import {MaterialIcon} from "@/screenshot/themes/shared/components/icon/MaterialIcon.tsx";
 
 
 export function GeneralSettings() {
@@ -195,7 +196,8 @@ export function GeneralSettings() {
                                     <div
                                         className="border px-2 border-transparent rounded-md bg-background dark:border-input dark:bg-input/30 shadow-sm">
                                         <div className="flex items-center">
-                                            <AccordionButton className="text-md flex-1" showArrow={false}>
+                                            <AccordionButton className="text-md flex-1 gap-1.5 items-center justify-start" showArrow={false}>
+                                                <MaterialIcon name={button.icon}/>
                                                 {button.title}
                                             </AccordionButton>
 

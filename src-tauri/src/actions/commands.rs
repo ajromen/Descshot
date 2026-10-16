@@ -137,8 +137,10 @@ pub async fn web_search(
     height: u32,
 ) -> Result<(), String> {
     let id_copy = id.clone();
+    let app_clone = app.clone();
     let result = tauri::async_runtime::spawn_blocking(move || {
-        web_search_image(id_copy, image_path, x, y, width, height).map_err(|e| e.to_string())
+        web_search_image(app_clone, id_copy, image_path, x, y, width, height)
+            .map_err(|e| e.to_string())
     })
     .await
     .map_err(|e| e.to_string())?;
