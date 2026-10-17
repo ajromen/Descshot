@@ -1048,7 +1048,6 @@ dependencies = [
  "ocr-rs",
  "opener",
  "pollster 1.0.1",
- "raw-window-handle",
  "serde",
  "serde_json",
  "tao",

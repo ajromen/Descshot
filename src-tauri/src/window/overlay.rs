@@ -44,7 +44,7 @@ pub fn create_overlay(app: tauri::AppHandle) {
         return;
     }
 
-    let window = WebviewWindowBuilder::new(
+    let builder = WebviewWindowBuilder::new(
         &app,
         "overlay",
         tauri::WebviewUrl::App("overlay.html".into()),
@@ -52,9 +52,12 @@ pub fn create_overlay(app: tauri::AppHandle) {
     .transparent(true)
     .decorations(false)
     .visible(false)
-    .resizable(false)
-    .build()
-    .expect("failed to create overlay");
+    .resizable(false);
+
+    #[cfg(target_os = "windows")]
+    let builder = builder.shadow(false);
+
+    let window = builder.build().expect("failed to create overlay");
 
     #[cfg(target_os = "linux")]
     {
