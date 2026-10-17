@@ -1,6 +1,10 @@
 use tauri::WebviewWindow;
 use crate::web_overlay::Bounds;
+
+#[cfg(target_os = "linux")]
 use gtk::prelude::*;
+
+#[cfg(target_os = "linux")]
 use gtk_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 
 #[cfg(target_os = "linux")]

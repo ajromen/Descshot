@@ -4,6 +4,8 @@ pub mod commands;
 use std::sync::Mutex;
 use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent};
 use tauri_plugin_opener::OpenerExt;
+
+#[cfg(target_os = "linux")]
 use crate::web_overlay::linux::{init_layer, set_layer_bounds, use_layer_shell};
 
 const OVERLAY_LABEL: &str = "web_overlay";

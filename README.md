@@ -37,6 +37,10 @@ Install dependencies:
 
 ```cmd
 choco install llvm -y
+
+#or
+
+winget install LLVM.LLVM
 ```
 
 ## Debug
