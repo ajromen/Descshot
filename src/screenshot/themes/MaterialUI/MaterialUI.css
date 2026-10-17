@@ -1,3 +1,9 @@
+:root[data-theme="material"] {
+    --theme-font: "Roboto Flex", system-ui, sans-serif;
+    --md-ref-typeface-plain: var(--theme-font);
+    --md-ref-typeface-brand: var(--theme-font);
+}
+
 @keyframes material-menu-expand-up {
     from {
         opacity: 0;

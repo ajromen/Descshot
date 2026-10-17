@@ -1,6 +1,6 @@
 :root[data-theme="fluent"] {
     --theme-overlay-bg: rgb(0 0 0 / 0.4);
-    --fluent-font: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    --theme-font: "Segoe UI Variable", "Segoe UI", "Open Sans", system-ui, sans-serif;
 
     --fluent-text: #1a1a1a;
     --fluent-surface: #fcfcfc;
@@ -65,7 +65,6 @@
     border: 1px solid var(--fluent-stroke);
     border-radius: 8px;
     box-shadow: var(--fluent-shadow-16);
-    font-family: var(--fluent-font);
     font-size: 14px;
     transform-origin: top center;
 }
@@ -200,7 +199,6 @@
     background: var(--fluent-surface);
     color: var(--fluent-text);
     box-shadow: var(--fluent-shadow-16);
-    font-family: var(--fluent-font);
     font-size: 14px;
     animation: fluent-pop-in 167ms cubic-bezier(0, 0, 0, 1);
 }
@@ -247,7 +245,6 @@
     background: var(--fluent-surface);
     color: var(--fluent-text);
     border-bottom: 1px solid var(--fluent-stroke);
-    font-family: var(--fluent-font);
     font-size: 14px;
 }
 

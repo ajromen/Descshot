@@ -134,6 +134,10 @@ html, body {
     margin: 0;
 }
 
+:root[data-theme] {
+    font-family: var(--theme-font, ui-sans-serif, system-ui, sans-serif);
+}
+
 #root {
     width: 100%;
     height: 100%;

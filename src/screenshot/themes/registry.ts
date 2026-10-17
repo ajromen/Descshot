@@ -1,3 +1,4 @@
+import "@/screenshot/themes/shared/fonts.css";
 import type {ThemeConfig} from "@/../src-tauri/bindings/ThemeConfig.ts";
 import {buildFluentTheme} from "@/screenshot/themes/FluentUI/FluentUI.tsx";
 import {buildMaterialTheme} from "@/screenshot/themes/MaterialUI/MaterialUI.tsx";

@@ -2,6 +2,9 @@
  * Descshot user defined theme. Edit, save, take a new screenshot.
  * Delete this file to get the default back.
  *
+ * Fonts: set --theme-font in :root. Bundled and available offline:
+ * "Roboto Flex", "Manrope", "Open Sans"
+ *
  * Generated colors you can override in :root / :root.dark:
  * --background --foreground --card --popover --primary --secondary --muted
  * --accent --destructive --border --ring --handle-primary (each has a
@@ -24,6 +27,7 @@
  */
 
 :root {
+    --theme-font: "Open Sans", system-ui, sans-serif;
     --theme-overlay-bg: rgb(0 0 0 / 0.5);
     --highlight-color: rgb(140 140 140 / 0.5);
     --handle-color: #8c8c8c;
@@ -42,7 +46,6 @@
 
 /* Moved by the app, do not set position or transform */
 .buttons-container {
-    font-family: sans-serif;
     font-size: 14px;
 }
 
