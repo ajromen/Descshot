@@ -15,6 +15,7 @@
  * data-tone          success | error
  * data-orientation   vertical | horizontal
  * data-id            button id, e.g. .button[data-id="copy"]
+ * data-action        top bar button: back | forward | open-link | exit | new-window
  *
  * Set in user_defined.json, not here: borderRadius, handleType, handleWidth,
  * pillLength, pillThickness, allAxesResize, menuVertical, showGuides,
@@ -168,6 +169,57 @@
     animation: spin 1s linear infinite;
 }
 
+/* Bar above the web search page */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg);
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+.top-bar-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+}
+
+/* .top-bar-button[data-action="back"] styles a single button */
+.top-bar-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border: 0;
+    background-color: transparent;
+    color: var(--fg);
+    font: inherit;
+    cursor: pointer;
+}
+
+.top-bar-button:hover {
+    background-color: var(--bg-hover);
+}
+
+.top-bar-button-icon {
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+}
+
+/* Page title next to the open-link button */
+.top-bar-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 
 @keyframes spin {
     to {

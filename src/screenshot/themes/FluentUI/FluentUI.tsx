@@ -12,7 +12,7 @@ import type {UIKit} from "@/screenshot/themes/UIKit.ts";
 import "./FluentUI.css";
 import {buildHandleLayout} from "@/screenshot/themes/shared/components/handles/layout.tsx";
 import {SizeIndicator} from "@/screenshot/themes/shared/components/SizeIndicator.tsx";
-import {MaterialWebSearchTopBar} from "@/screenshot/themes/MaterialUI/components/MaterialWebSearchTopBar.tsx";
+import {FluentWebSearchTopBar} from "@/screenshot/themes/FluentUI/components/FluentWebSearchTopBar.tsx";
 
 const GUIDES_COLOR = "color-mix(in srgb, var(--fluent-accent) 40%, transparent)";
 const HIGHLIGHT_COLOR = "color-mix(in srgb, var(--fluent-accent), transparent 50%)";
@@ -24,7 +24,7 @@ const FluentUI = {
     ButtonsContainer: FluentButtonsContainer,
     WaitIndicator: FluentWaitIndicator,
     Magnifier: FluentMagnifier,
-    WebSearchTopBar: MaterialWebSearchTopBar
+    WebSearchTopBar: FluentWebSearchTopBar
 };
 
 export function buildFluentTheme(config: FluentThemeConfig): UIKit {

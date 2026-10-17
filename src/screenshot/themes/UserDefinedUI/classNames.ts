@@ -15,4 +15,9 @@ export const classNames = {
     waitIndicatorAnchor: "wait-indicator-anchor",
     waitIndicator: "wait-indicator",
     waitIndicatorSpinner: "wait-indicator-spinner",
+    topBar: "top-bar",
+    topBarGroup: "top-bar-group",
+    topBarButton: "top-bar-button",
+    topBarButtonIcon: "top-bar-button-icon",
+    topBarTitle: "top-bar-title",
 } as const;

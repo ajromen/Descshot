@@ -1,10 +1,10 @@
 import {SearchEngine} from "../../src-tauri/bindings/SearchEngine.ts";
 
 export const searchEngineUrls: Record<SearchEngine, string> = {
-    google_lens: "https://lens.google.com/",
-    lenso_a_i: "https://lenso.ai/",
-    bing_images: "https://www.bing.com/images",
-    yandex_images: "https://yandex.com/images/",
+    google_lens: "https://google.com/",
+    lenso_a_i: "https://lenso.ai/en",
+    bing_images: "https://www.bing.com/images/details/%7B0%7D",
+    yandex_images: "https://yandex.com/images/?lr=21414&redircnt=1792237267.1/",
     baidu_image_search: "https://image.baidu.com/",
     getty_images: "https://www.gettyimages.com/",
     i_stock: "https://www.istockphoto.com/",

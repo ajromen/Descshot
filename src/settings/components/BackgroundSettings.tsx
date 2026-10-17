@@ -1,4 +1,5 @@
-import {useState} from "react";
+import {useEffect, useRef, useState} from "react";
+import Color from "color";
 import {ImageIcon, PaletteIcon, XIcon} from "lucide-react";
 import {open} from "@tauri-apps/plugin-dialog";
 
@@ -16,10 +17,11 @@ import {
     ColorPickerHue,
     ColorPickerFormat,
 } from "@/components/ui/color-picker";
-import {convertFileSrc} from "@tauri-apps/api/core";
+import {convertFileSrc, invoke} from "@tauri-apps/api/core";
 import placeholderBg from "@/assets/dev/placeholder-bg.jpg";
 import placeholderBgLight from "@/assets/dev/placeholder-bg-light.jpg";
 import {useColorMode} from "@/setup/providers/ColorModeProvider.tsx";
+import type {Config} from "../../../src-tauri/bindings/Config.ts";
 
 type ImageInfo = {
     path: string;
@@ -29,9 +31,48 @@ type ImageInfo = {
     type: string;
 };
 
-export function BackgroundSettings() {
-    const [color] = useState("#521ABA");
-    const [image, setImage] = useState<ImageInfo | null>(null);
+type Tab = "image" | "color";
+
+const COLOR_COMMIT_DELAY_MS = 250;
+
+interface BackgroundSettingsProps {
+    wallpaperPath: string;
+    accentColor: string;
+    onChange: (config: Config) => void;
+}
+
+function imageInfoFromPath(path: string): ImageInfo {
+    const filename = path.split(/[\\/]/).pop() ?? "Unknown";
+
+    return {
+        path,
+        name: filename.replace(/\.[^/.]+$/, ""),
+        width: 0,
+        height: 0,
+        type: filename.split(".").pop()?.toUpperCase() ?? "UNKNOWN",
+    };
+}
+
+function loadImageInfo(path: string): Promise<ImageInfo | null> {
+    return new Promise((resolve) => {
+        const img = new Image();
+
+        img.onload = () => resolve({
+            ...imageInfoFromPath(path),
+            width: img.naturalWidth,
+            height: img.naturalHeight,
+        });
+        img.onerror = () => resolve(null);
+        img.src = convertFileSrc(path);
+    });
+}
+
+export function BackgroundSettings({wallpaperPath, accentColor, onChange}: BackgroundSettingsProps) {
+    const [tab, setTab] = useState<Tab>(wallpaperPath ? "image" : "color");
+    const [color, setColor] = useState(() => Color(accentColor).hex());
+    const [image, setImage] = useState<ImageInfo | null>(() => wallpaperPath ? imageInfoFromPath(wallpaperPath) : null);
+    const pickerTouched = useRef(false);
+    const commitTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
     const theme = useColorMode();
 
@@ -39,6 +80,62 @@ export function BackgroundSettings() {
         theme.resolvedColorMode === "light"
             ? placeholderBgLight
             : placeholderBg;
+
+    useEffect(() => {
+        if (wallpaperPath) {
+            void loadImageInfo(wallpaperPath).then((info) => info && setImage(info));
+        }
+    }, []);
+
+    function commit(nextTab: Tab, nextImage: ImageInfo | null, nextColor: string) {
+        clearTimeout(commitTimer.current);
+
+        const wallpaper = nextTab === "image" && nextImage ? nextImage.path : "";
+        const unchanged = wallpaper === wallpaperPath
+            && (wallpaper !== "" || nextColor.toLowerCase() === accentColor.toLowerCase());
+
+        if (unchanged) {
+            return;
+        }
+
+        const request = wallpaper
+            ? invoke<Config>("set_wallpaper", {path: wallpaper})
+            : invoke<Config>("set_accent", {accent: nextColor});
+
+        request.then(onChange).catch(console.error);
+    }
+
+    function commitColorLater(nextColor: string) {
+        clearTimeout(commitTimer.current);
+        commitTimer.current = setTimeout(() => commit("color", image, nextColor), COLOR_COMMIT_DELAY_MS);
+    }
+
+    function changeTab(value: string) {
+        const next = value as Tab;
+
+        setTab(next);
+        commit(next, image, color);
+    }
+
+    function changeColor(value: Parameters<typeof Color.rgb>[0]) {
+        if (!pickerTouched.current) {
+            return;
+        }
+
+        const next = Color.rgb(value).alpha(1).hex();
+
+        if (next === color) {
+            return;
+        }
+
+        setColor(next);
+        commitColorLater(next);
+    }
+
+    function clearImage() {
+        setImage(null);
+        commit("image", null, color);
+    }
 
     const selectImage = async () => {
         const selected = await open({
@@ -56,32 +153,19 @@ export function BackgroundSettings() {
             return;
         }
 
-        const src = convertFileSrc(selected);
+        const info = await loadImageInfo(selected);
 
-        const img = new Image();
+        if (!info) {
+            return;
+        }
 
-        img.onload = () => {
-            const filename = selected.split(/[\\/]/).pop() ?? "Unknown";
-            const name = filename.replace(/\.[^/.]+$/, "");
-
-            const extension =
-                filename.split(".").pop()?.toUpperCase() ?? "UNKNOWN";
-
-            setImage({
-                path: selected,
-                name,
-                width: img.naturalWidth,
-                height: img.naturalHeight,
-                type: extension,
-            });
-        };
-
-        img.src = src;
+        setImage(info);
+        commit("image", info, color);
     };
 
     return (
         <section className="flex flex-col gap-4">
-            <Tabs className="flex h-full flex-col gap-3">
+            <Tabs value={tab} onValueChange={changeTab} className="flex h-full flex-col gap-3">
                 <TabsList>
                     <TabsTrigger value="image" className="text-md">
                         <ImageIcon/>
@@ -127,7 +211,7 @@ export function BackgroundSettings() {
 
                                     {image && (
                                         <p className="text-xs text-muted-foreground">
-                                            {image.width} × {image.height} · {image.type}
+                                            {image.width > 0 && `${image.width} × ${image.height} · `}{image.type}
                                         </p>
                                     )}
 
@@ -137,7 +221,7 @@ export function BackgroundSettings() {
                                         </p>
                                     )}
                                 </div>
-                                {image && (<button onClick={()=>setImage(null)} className="text-muted-foreground hover:text-foreground cursor-pointer">
+                                {image && (<button onClick={clearImage} className="text-muted-foreground hover:text-foreground cursor-pointer">
                                     <XIcon/>
                                 </button>)}
 
@@ -146,8 +230,10 @@ export function BackgroundSettings() {
                     </TabsContent>
 
                     <TabsContent value="color" className="h-full overflow-auto">
-                        <div className="w-full rounded-lg border p-3">
-                            <ColorPicker value={color} className="h-auto">
+                        <div className="w-full rounded-lg border p-3"
+                             onPointerDownCapture={() => (pickerTouched.current = true)}
+                             onKeyDownCapture={() => (pickerTouched.current = true)}>
+                            <ColorPicker defaultValue={color} onChange={changeColor} className="h-auto">
                                 <ColorPickerSelection className="h-40"/>
                                 <ColorPickerHue/>
 

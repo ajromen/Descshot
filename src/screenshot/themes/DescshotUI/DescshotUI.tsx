@@ -12,13 +12,13 @@ import {DescshotButton} from "@/screenshot/themes/DescshotUI/components/buttons/
 import {DescshotToast} from "@/screenshot/themes/DescshotUI/components/DescshotToast.tsx";
 import "./DescshotUI.css"
 import {SizeIndicator} from "@/screenshot/themes/shared/components/SizeIndicator.tsx";
-import {MaterialWebSearchTopBar} from "@/screenshot/themes/MaterialUI/components/MaterialWebSearchTopBar.tsx";
+import {DescshotWebSearchTopBar} from "@/screenshot/themes/DescshotUI/components/DescshotWebSearchTopBar.tsx";
 
 const DescshotUI = {
     Toast: DescshotToast,
     InnerContainer: DescshotInnerContainer,
     Magnifier: DescshotMagnifier,
-    WebSearchTopBar: MaterialWebSearchTopBar
+    WebSearchTopBar: DescshotWebSearchTopBar
 };
 
 const GUIDES_COLOR = "color-mix(in srgb, var(--color-primary) 20%, transparent)";

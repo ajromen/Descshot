@@ -1,7 +1,7 @@
-mod theme_change;
+pub mod theme_change;
 
 use crate::cli::cli_commands::CliCommands;
-use crate::core::theme_change::{handle_accent_changed, handle_wallpaper_changed};
+use crate::core::theme_change::{set_accent, set_wallpaper};
 use crate::window::overlay::start_overlay;
 use crate::window::settings::start_settings;
 use crate::window::setup::create_setup;
@@ -17,10 +17,10 @@ fn handle_cli_commands(app: &AppHandle, args: Vec<String>) -> bool {
 
         match command {
             CliCommands::ChangeWallpaper { path } => {
-                handle_wallpaper_changed(path).expect("Failed to change config");
+                set_wallpaper(path).expect("Failed to change config");
             }
             CliCommands::ChangeAccent { accent } => {
-                handle_accent_changed(accent).expect("Failed to change config");
+                set_accent(accent).expect("Failed to change config");
             }
             CliCommands::RunSettings => {
                 opens_window = true;

@@ -160,7 +160,13 @@ export function GeneralSettings() {
 
                 <div className="h-px w-full bg-border"/>
 
-                <BackgroundSettings/>
+                {config && (
+                    <BackgroundSettings
+                        wallpaperPath={config.wallpaper_path}
+                        accentColor={config.accent_color}
+                        onChange={setConfig}
+                    />
+                )}
 
 
 

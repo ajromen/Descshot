@@ -19,6 +19,7 @@ use screenshot::get_screenshot_temp_dir;
 use tauri::AppHandle;
 use window::overlay::{close_overlay, show_overlay};
 use window::setup::{close_setup, show_setup};
+use crate::core::theme_change::{set_accent, set_wallpaper};
 use crate::web_overlay::commands::{web_overlay_close, web_overlay_create, web_overlay_go_back, web_overlay_go_forward, web_overlay_hide, web_overlay_open_in_browser, web_overlay_show, web_overlay_to_normal_window, web_overlay_upload_screenshot};
 
 pub fn run() {
@@ -36,6 +37,8 @@ pub fn run() {
             get_config,
             set_config,
             set_wallpaper_changed,
+            set_wallpaper,
+            set_accent,
             get_screenshot_temp_dir,
             show_overlay,
             close_overlay,

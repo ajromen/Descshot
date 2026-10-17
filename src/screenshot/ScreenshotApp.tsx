@@ -60,7 +60,6 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             setWebSearchTitle(searchEngineTitles[action.search_engine])
             pendingUrlRef.current = searchEngineUrls[action.search_engine];
             setShowSecondScreen(true);
-            return;
         }
 
         const actionPromise = executeAction(action, {

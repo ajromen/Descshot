@@ -64,17 +64,12 @@ export const ColorPicker = ({
                                 className,
                                 ...props
                             }: ColorPickerProps) => {
-    const selectedColor = Color(value)
-    const defaultColor = Color(defaultValue)
+    const initialColor = Color(value ?? defaultValue)
 
-    const [hue, setHue] = useState(selectedColor.hue() || defaultColor.hue() || 0)
-    const [saturation, setSaturation] = useState(
-        selectedColor.saturationl() || defaultColor.saturationl() || 100,
-    )
-    const [lightness, setLightness] = useState(
-        selectedColor.lightness() || defaultColor.lightness() || 50,
-    )
-    const [alpha, setAlpha] = useState(selectedColor.alpha() * 100 || defaultColor.alpha() * 100)
+    const [hue, setHue] = useState(initialColor.hue())
+    const [saturation, setSaturation] = useState(initialColor.saturationl())
+    const [lightness, setLightness] = useState(initialColor.lightness())
+    const [alpha, setAlpha] = useState(initialColor.alpha() * 100)
     const [mode, setMode] = useState("hex")
 
     // Update color when controlled value changes
@@ -121,12 +116,20 @@ export const ColorPicker = ({
 
 export type ColorPickerSelectionProps = HTMLAttributes<HTMLDivElement>
 
+function topLightnessAt(x: number) {
+    return x < 0.01 ? 100 : 50 + 50 * (1 - x)
+}
+
+function lightnessToPositionY(x: number, lightness: number) {
+    return Math.max(0, Math.min(1, 1 - lightness / topLightnessAt(x)))
+}
+
 export const ColorPickerSelection = memo(({className, ...props}: ColorPickerSelectionProps) => {
     const containerRef = useRef<HTMLDivElement>(null)
     const [isDragging, setIsDragging] = useState(false)
-    const [positionX, setPositionX] = useState(0)
-    const [positionY, setPositionY] = useState(0)
-    const {hue, setSaturation, setLightness} = useColorPicker()
+    const {hue, saturation, lightness, setSaturation, setLightness} = useColorPicker()
+    const [positionX, setPositionX] = useState(saturation / 100)
+    const [positionY, setPositionY] = useState(() => lightnessToPositionY(saturation / 100, lightness))
 
     const backgroundGradient = useMemo(() => {
         return `linear-gradient(0deg, rgba(0,0,0,1), rgba(0,0,0,0)),
@@ -145,10 +148,7 @@ export const ColorPickerSelection = memo(({className, ...props}: ColorPickerSele
             setPositionX(x)
             setPositionY(y)
             setSaturation(x * 100)
-            const topLightness = x < 0.01 ? 100 : 50 + 50 * (1 - x)
-            const lightness = topLightness * (1 - y)
-
-            setLightness(lightness)
+            setLightness(topLightnessAt(x) * (1 - y))
         },
         [isDragging, setSaturation, setLightness],
     )

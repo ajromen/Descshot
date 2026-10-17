@@ -13,7 +13,7 @@ import {UserDefinedToast} from "@/screenshot/themes/UserDefinedUI/components/Use
 import {UserDefinedWaitIndicator} from "@/screenshot/themes/UserDefinedUI/components/UserDefinedWaitIndicator.tsx";
 import {UserDefinedButtonsContainer} from "@/screenshot/themes/UserDefinedUI/containers/UserDefinedButtonsContainer.tsx";
 import {UserDefinedInnerContainer} from "@/screenshot/themes/UserDefinedUI/containers/UserDefinedInnerContainer.tsx";
-import {MaterialWebSearchTopBar} from "@/screenshot/themes/MaterialUI/components/MaterialWebSearchTopBar.tsx";
+import {UserDefinedWebSearchTopBar} from "@/screenshot/themes/UserDefinedUI/components/UserDefinedWebSearchTopBar.tsx";
 
 const HIGHLIGHT_COLOR = "var(--highlight-color, color-mix(in srgb, var(--primary), transparent 50%))";
 const HANDLE_COLOR = "var(--handle-color, var(--handle-primary))";
@@ -22,7 +22,7 @@ const UserDefinedUI = {
     InnerContainer: UserDefinedInnerContainer,
     Magnifier: UserDefinedMagnifier,
     WaitIndicator: UserDefinedWaitIndicator,
-    WebSearchTopBar: MaterialWebSearchTopBar
+    WebSearchTopBar: UserDefinedWebSearchTopBar
 };
 
 export function buildUserDefinedTheme(config: UserDefinedThemeConfig): UIKit {

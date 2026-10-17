@@ -236,3 +236,34 @@
     border-radius: 50%;
     animation: fluent-spin 800ms linear infinite;
 }
+
+
+.fluent-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px;
+    background: var(--fluent-surface);
+    color: var(--fluent-text);
+    border-bottom: 1px solid var(--fluent-stroke);
+    font-family: var(--fluent-font);
+    font-size: 14px;
+}
+
+.fluent-topbar > .fluent-button {
+    min-width: 0;
+}
+
+.fluent-topbar-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+}
+
+.fluent-topbar-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
