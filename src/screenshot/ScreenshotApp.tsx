@@ -15,6 +15,7 @@ import {useActionsStore} from "@/screenshot/stores/ActionsStore.ts";
 import {useShallow} from "zustand/react/shallow";
 import {useNudgeSelection} from "@/screenshot/useNudgeSelection.ts";
 import {searchEngineTitles, searchEngineUrls} from "@/screenshot/searchEngineUrls.ts";
+import {getImageScale, toImageRect} from "@/screenshot/utils/imageScale.ts";
 
 interface ScreenshotAppProps {
     onComplete: () => void;
@@ -54,6 +55,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     );
 
     async function runAction(action: Action, button: ButtonConfig) {
+        const scale = await getImageScale();
         setWaitingForAction(true);
 
         if (action.type === "web_search") {
@@ -65,10 +67,8 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
         const actionPromise = executeAction(action, {
             id: button.id,
             imagePath: settings?.screenshot_tmp_location ?? "",
-            x,
-            y,
-            width,
-            height,
+            scale,
+            ...toImageRect({x, y, width, height}, scale),
         });
 
         if (button.close_on_action_completed) {
