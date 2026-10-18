@@ -1,12 +1,14 @@
 pub mod theme_change;
 
+use std::path::Path;
 use crate::cli::cli_commands::CliCommands;
 use crate::core::theme_change::{set_accent, set_wallpaper};
 use crate::window::overlay::start_overlay;
 use crate::window::settings::start_settings;
 use crate::window::setup::create_setup;
-use crate::{cli, config, descshot_force_settings, descshot_force_setup, tray};
+use crate::{assets, cli, config, descshot_force_settings, descshot_force_setup, tray};
 use tauri::{AppHandle, Builder, Wry};
+use crate::config::config;
 
 fn handle_cli_commands(app: &AppHandle, args: Vec<String>) -> bool {
     let mut handled = false;
@@ -47,12 +49,18 @@ pub fn run_app(builder: Builder<Wry>) -> Builder<Wry> {
                 return Ok(());
             }
 
+            let config = config::config().read().unwrap();
+
+            if !config.wallpaper_path.is_empty() {
+                let _ = assets::allow_image(&app.handle(), Path::new(&config.wallpaper_path));
+            }
+
             if descshot_force_settings() {
                 start_settings(app.handle().clone());
                 return Ok(());
             }
 
-            let onboarding_complete = config::config().read().unwrap().onboarding_complete;
+            let onboarding_complete = config.onboarding_complete;
 
             if onboarding_complete && !descshot_force_setup() {
                 start_overlay(app.handle());

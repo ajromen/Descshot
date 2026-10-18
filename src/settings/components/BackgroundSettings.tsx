@@ -17,11 +17,12 @@ import {
     ColorPickerHue,
     ColorPickerFormat,
 } from "@/components/ui/color-picker";
-import {convertFileSrc, invoke} from "@tauri-apps/api/core";
+import {invoke} from "@tauri-apps/api/core";
 import placeholderBg from "@/assets/dev/placeholder-bg.jpg";
 import placeholderBgLight from "@/assets/dev/placeholder-bg-light.jpg";
 import {useColorMode} from "@/setup/providers/ColorModeProvider.tsx";
 import type {Config} from "../../../src-tauri/bindings/Config.ts";
+import {loadImageBlobUrl, useAssetUrl} from "@/settings/useAssetUrl.tsx";
 
 type ImageInfo = {
     path: string;
@@ -53,8 +54,14 @@ function imageInfoFromPath(path: string): ImageInfo {
     };
 }
 
-function loadImageInfo(path: string): Promise<ImageInfo | null> {
-    return new Promise((resolve) => {
+async function loadImageInfo(path: string): Promise<ImageInfo | null> {
+    const objectUrl = await loadImageBlobUrl(path).catch(() => null);
+
+    if (!objectUrl) {
+        return null;
+    }
+
+    return new Promise<ImageInfo | null>((resolve) => {
         const img = new Image();
 
         img.onload = () => resolve({
@@ -63,8 +70,8 @@ function loadImageInfo(path: string): Promise<ImageInfo | null> {
             height: img.naturalHeight,
         });
         img.onerror = () => resolve(null);
-        img.src = convertFileSrc(path);
-    });
+        img.src = objectUrl;
+    }).finally(() => URL.revokeObjectURL(objectUrl));
 }
 
 export function BackgroundSettings({wallpaperPath, accentColor, onChange}: BackgroundSettingsProps) {
@@ -75,6 +82,7 @@ export function BackgroundSettings({wallpaperPath, accentColor, onChange}: Backg
     const commitTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
     const theme = useColorMode();
+    const imageUrl = useAssetUrl(image?.path);
 
     const placeholderBackground =
         theme.resolvedColorMode === "light"
@@ -189,13 +197,13 @@ export function BackgroundSettings({wallpaperPath, accentColor, onChange}: Backg
                                 className="relative cursor-pointer h-40 w-full overflow-hidden rounded-lg border bg-muted"
                             >
 
-                                <img src={image ? convertFileSrc(image.path) : placeholderBackground} alt=""
+                                <img src={imageUrl ?? placeholderBackground} alt=""
                                      className="absolute inset-0 h-full w-full object-cover opacity-40"/>
                                 <div
                                     className="absolute inset-0 flex items-center justify-center bg-black/0 text-muted-foreground transition-colors duration-200 hover:text-foreground">
                                     <ImageIcon className="size-6"/></div>
-                                {image && <img src={image ? convertFileSrc(image.path) : placeholderBackground} alt=""
-                                               className="absolute inset-0 h-full w-full object-cover "/>} {image &&
+                                {imageUrl && <img src={imageUrl} alt=""
+                                                  className="absolute inset-0 h-full w-full object-cover "/>} {image &&
                                 <div
                                     className="absolute inset-0 flex items-center justify-center bg-black/0 text-transparent transition-colors duration-200 hover:bg-background/20 hover:backdrop-blur-xs hover:text-foreground">
                                     <ImageIcon className="size-6"/></div>}
