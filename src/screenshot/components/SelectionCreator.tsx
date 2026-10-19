@@ -19,14 +19,35 @@ export function SelectionCreator({children}: SelectionCreatorProps) {
     }
 
     function handleMouseDown(e: React.MouseEvent<HTMLDivElement>) {
-        if (!hidden) return;
+        if (e.button !== 0) return;
+
+        const target = e.target as HTMLElement;
+
+        if (target.closest(
+            "button, a, input, textarea, select, [role='button']"
+        )) {
+            return;
+        }
+
+        if (!hidden) {
+            const {x, y, width, height} = useResizableBounds.getState();
+
+            const insideSelection =
+                e.clientX >= x &&
+                e.clientX <= x + width &&
+                e.clientY >= y &&
+                e.clientY <= y + height;
+
+            if (insideSelection) return;
+        }
+
         anchorRef.current = {x: e.clientX, y: e.clientY};
         isDrawing.current = false;
+
         window.addEventListener("mousemove", handleMouseMove);
         window.addEventListener("mouseup", handleMouseUp);
         window.addEventListener("blur", cleanupListeners);
     }
-
     function handleMouseMove(e: MouseEvent) {
         const {x: ax, y: ay} = anchorRef.current;
         const dx = e.clientX - ax;

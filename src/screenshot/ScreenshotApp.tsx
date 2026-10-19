@@ -29,10 +29,8 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
     useNudgeSelection();
 
     const {
-        x,
-        y,
-        width,
-        height,
+        x, y,
+        width, height,
         setWebSearchTitle,
         showMenu,
     } = useResizableBounds();
