@@ -37,6 +37,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
         showMenu,
     } = useResizableBounds();
     const [showSecondScreen, setShowSecondScreen] = useState(false)
+    const [webButtonConfig, setWebButtonConfig] = useState<ButtonConfig | undefined>()
 
     const {waitingForAction, setWaitingForAction} = useActionsStore(
         useShallow(state => ({
@@ -62,6 +63,8 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             setWebSearchTitle(searchEngineTitles[action.search_engine])
             pendingUrlRef.current = searchEngineUrls[action.search_engine];
             setShowSecondScreen(true);
+            setWebButtonConfig(button);
+            return;
         }
 
         const actionPromise = executeAction(action, {
@@ -79,7 +82,8 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
         }
     }
 
-    async function openWebsite(url: string) {
+    async function openWebsite(url: string, button: ButtonConfig) {
+        const scale = await getImageScale();
         const rect = lensSlotRef.current?.getBoundingClientRect();
 
         if (!rect || rect.width <= 0 || rect.height <= 0) {
@@ -95,13 +99,20 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
             height: Math.round(rect.height),
         });
 
-        const imagePath = settings?.screenshot_tmp_location ?? "";
+        const imagePath = settings?.screenshot_tmp_location!;
 
-        if (imagePath) {
-            await invoke("web_overlay_upload_screenshot", {
-                imagePath,
-            }).catch(console.error);
+        if (button.close_on_action_completed) {
+            await invoke("web_overlay_to_normal_window")
         }
+
+        await invoke("web_search", {
+            id: button.id,
+            imagePath: imagePath,
+            scale,
+            ...toImageRect({x, y, width, height}, scale),
+        });
+
+
     }
 
     function backToScreenshot() {
@@ -216,7 +227,7 @@ export function ScreenshotApp({onComplete}: ScreenshotAppProps) {
                     }
 
                     pendingUrlRef.current = null;
-                    void openWebsite(url).catch(console.error);
+                    void openWebsite(url, webButtonConfig!).catch(console.error);
                 }}
             >
                 <UI.WebSearchTopBar onExit={backToScreenshot}/>
