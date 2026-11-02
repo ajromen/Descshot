@@ -1,14 +1,14 @@
 pub mod theme_change;
 
-use std::path::Path;
 use crate::cli::cli_commands::CliCommands;
+use crate::config::config;
 use crate::core::theme_change::{set_accent, set_wallpaper};
 use crate::window::overlay::start_overlay;
 use crate::window::settings::start_settings;
 use crate::window::setup::create_setup;
 use crate::{assets, cli, config, descshot_force_settings, descshot_force_setup, tray};
+use std::path::Path;
 use tauri::{AppHandle, Builder, Wry};
-use crate::config::config;
 
 fn handle_cli_commands(app: &AppHandle, args: Vec<String>) -> bool {
     let mut handled = false;
@@ -19,10 +19,10 @@ fn handle_cli_commands(app: &AppHandle, args: Vec<String>) -> bool {
 
         match command {
             CliCommands::ChangeWallpaper { path } => {
-                set_wallpaper(path).expect("Failed to change config");
+                set_wallpaper(app.clone(), path).expect("Failed to change config");
             }
             CliCommands::ChangeAccent { accent } => {
-                set_accent(accent).expect("Failed to change config");
+                set_accent(app.clone(), accent).expect("Failed to change config");
             }
             CliCommands::RunSettings => {
                 opens_window = true;
